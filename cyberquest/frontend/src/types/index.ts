@@ -32,6 +32,11 @@ export interface LocalizedText {
   ro: string;
 }
 
+export interface LocalizedStepList {
+  en: string[];
+  ro: string[];
+}
+
 export interface NetworkInfo {
   name: string;
   gatewayIp: string;
@@ -104,6 +109,8 @@ export interface SecurityFinding {
   recommendation: LocalizedText | null;
   /** Plain-language remediation supplied for Family mode. */
   familyRecommendation: LocalizedText | null;
+  /** Backend-provided step-by-step remediation guidance, when available. */
+  steps: LocalizedStepList | null;
 }
 
 /** Minimal list DTO used to select a scan before loading its details. */
