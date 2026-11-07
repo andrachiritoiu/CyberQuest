@@ -1,0 +1,590 @@
+export const en = {
+  "app.name": "CyberQuest",
+  "app.tagline": "Secure networks, simply explained.",
+
+  "nav.section": "Workspace",
+  "nav.dashboard": "Dashboard",
+  "nav.scan": "Network Scan",
+  "nav.devices": "Devices",
+  "nav.findings": "Security Findings",
+  "nav.history": "Scan History",
+  "nav.education": "Security Education",
+  "nav.settings": "Settings",
+  "nav.soon": "Soon",
+  "nav.aria": "Main navigation",
+
+  "header.menu": "Open navigation",
+  "header.mode": "Interface mode",
+  "header.language": "Language",
+  "header.familySpace": "Family workspace",
+  "header.enterpriseSpace": "Security operations",
+
+  "mode.family": "Family",
+  "mode.enterprise": "Enterprise",
+  "lang.ro": "Romanian",
+  "lang.en": "English",
+
+  "page.dashboard": "Dashboard",
+  "page.scan": "Network Scan",
+  "page.devices": "Devices",
+  "page.findings": "Security Findings",
+  "page.history": "Scan History",
+  "page.education": "Security Education",
+  "page.settings": "Settings",
+  "page.notFound": "Page not found",
+
+  "common.close": "Close",
+  "common.skipToContent": "Skip to main content",
+  "common.notProvided": "Not provided",
+  "common.demoBannerTitle": "Demo scan data",
+  "common.demoBannerBody":
+    "This dashboard shows a simulated scan of a sample home network. CyberQuest has not scanned a real network.",
+  "common.backToDashboard": "Back to dashboard",
+  "common.retry": "Try again",
+  "common.loading": "Loading the demo scan…",
+  "common.errorTitle": "We couldn't load the scan",
+  "common.errorBody": "The scan data could not be read. Please try again.",
+  "common.emptyTitle": "No scan data yet",
+  "common.emptyBody":
+    "Once a scan completes, the devices and findings will appear here.",
+
+  "sidebar.demoTitle": "Demo workspace",
+  "sidebar.demoBody": "Mock data only — no real network was scanned.",
+
+  "comingSoon.badge": "In development",
+  "comingSoon.title": "Coming soon",
+  "comingSoon.body":
+    "This area is part of the CyberQuest roadmap and will be shipped in an upcoming story.",
+  "comingSoon.hint":
+    "In the meantime, explore the demo dashboard to see the network overview in both modes.",
+
+  "notFound.title": "We couldn't find that page",
+  "notFound.body": "The address may be incorrect, or the page may have moved.",
+
+  "overview.title": "Network security overview",
+  "overview.subtitleCompleted": "{network} · last scan {time}",
+  "overview.subtitleRunning": "{network} · scan in progress",
+  "overview.subtitleFailed": "{network} · scan failed",
+  "overview.subtitleUnknown": "{network} · scan status unavailable",
+  "overview.metaDuration": "Duration {seconds}s",
+  "overview.metaSubnet": "Subnet {subnet}",
+  "overview.assetsCount": "Assets: {count}",
+  "overview.findingsCount": "Findings: {count}",
+  "overview.criticalCount": "Critical: {count}",
+
+  "dashboard.network": "Network",
+  "dashboard.lastScan": "Last scan",
+  "dashboard.duration": "Duration",
+  "dashboard.subnet": "Subnet",
+  "dashboard.scoreOutOf": "out of 100",
+
+  "score.kicker": "Security score",
+  "score.notAvailable": "Not available yet",
+  "score.notAvailableShort": "N/A",
+  "score.runningBody": "The score will appear when the scan finishes.",
+  "score.completedUnavailableBody":
+    "The scan engine did not return a score for this scan.",
+  "score.failedBody": "The scan failed before a score was available.",
+  "score.familyExplanation":
+    "This score comes from the scan engine. A higher score means fewer reported risks.",
+  "score.enterpriseExplanation":
+    "Reported by the scan engine on a 0–100 scale. CyberQuest does not calculate this value.",
+  "score.statusUnavailable": "Status not provided",
+
+  "risk.kicker": "Current risk level",
+  "risk.running": "Scan in progress",
+  "risk.runningFamily":
+    "Your network is being analyzed. Results will appear when the scan finishes.",
+  "risk.runningEnterprise":
+    "Scan is running. No risk assessment is available until results are returned.",
+  "risk.failed": "Scan failed",
+  "risk.failedFamily":
+    "The scan did not finish, so we cannot assess your network right now.",
+  "risk.failedEnterprise":
+    "Scan execution failed. No security classification is available for this run.",
+  "risk.unavailable": "Risk level unavailable",
+  "risk.unavailableBody":
+    "The scan engine did not return enough information to classify the network risk.",
+  "risk.secureFamily":
+    "No elevated risk was reported. Keep devices updated to stay this way.",
+  "risk.secureEnterprise":
+    "The scan engine classified the network as secure.",
+  "risk.attentionFamily":
+    "Some devices may be exposed to security risks. Review the findings below.",
+  "risk.attentionEnterprise":
+    "Security posture requires attention. Review the prioritized findings.",
+  "risk.criticalFamily":
+    "Your network needs urgent attention. Start with the first step below.",
+  "risk.criticalEnterprise":
+    "A critical risk classification was reported. Immediate remediation is advised.",
+  "risk.familyFooter":
+    "Based on {devices} devices and {findings} reported findings.",
+  "risk.enterpriseFooter":
+    "{devices} assets · {findings} findings in scope",
+  "risk.safe": "Protected",
+  "risk.attention": "Needs a check",
+  "risk.highRisk": "High risk",
+
+  "status.secure": "Secure",
+  "status.attention": "Needs attention",
+  "status.critical": "Critical",
+
+  "severity.critical": "Critical",
+  "severity.high": "High",
+  "severity.medium": "Medium",
+  "severity.low": "Low",
+  "severity.info": "Info",
+  "severity.unknown": "Unknown",
+  "severity.family.critical": "Urgent",
+  "severity.family.high": "Important",
+  "severity.family.medium": "Worth fixing",
+  "severity.family.low": "Minor",
+  "severity.family.info": "Information",
+
+  "device.category.router": "Router",
+  "device.category.laptop": "Laptop",
+  "device.category.smartphone": "Smartphone",
+  "device.category.tv": "Smart TV",
+  "device.category.camera": "Security camera",
+  "device.category.printer": "Printer",
+  "device.category.other": "Device",
+
+  "priority.kickerFamily": "Device that needs attention",
+  "priority.kickerEnterprise": "Priority asset",
+  "priority.familyBody":
+    "This device has a reported security issue that should be reviewed.",
+  "priority.highestSeverity": "Highest severity",
+  "priority.relatedFinding": "Related finding",
+  "priority.hostname": "Hostname",
+  "priority.ip": "IP address",
+  "priority.type": "Device type",
+  "priority.multiple.title": "Priority device unavailable",
+  "priority.multiple.body":
+    "Multiple devices share the highest reported severity ({severity}). The scan does not identify a single priority device.",
+  "priority.unavailable.title": "Priority device unavailable",
+  "priority.unavailable.body":
+    "The scan does not provide enough information to identify a single highest-risk device.",
+
+  "action.kickerFamily": "Your first step",
+  "action.kickerEnterprise": "Priority remediation",
+  "action.recommended": "Recommended action",
+  "action.unavailable.title": "No recommended action available",
+  "action.unavailable.body":
+    "This scan did not include remediation guidance for any finding.",
+  "action.noAutoNote":
+    "CyberQuest does not apply remediation automatically.",
+
+  "findings.title": "Security findings",
+  "findings.subtitle": "Reported findings: {count}",
+  "findings.severityBreakdown": "Severity breakdown",
+  "findings.empty.title": "No findings reported",
+  "findings.empty.body":
+    "This scan did not report any security findings. That does not by itself guarantee the network is fully secure.",
+  "findings.table.severity": "Severity",
+  "findings.table.finding": "Finding",
+  "findings.table.asset": "Asset",
+  "findings.table.code": "Code",
+  "findings.table.recommendation": "Recommendation",
+  "findings.noRecommendation": "No recommendation provided",
+  "findings.detailsUnavailable": "Details not provided",
+  "findings.noAsset": "No device associated",
+
+  "scan.running.title": "Scan in progress",
+  "scan.running.body":
+    "Your network is being analyzed. Security results will appear when available.",
+  "scan.failed.title": "The scan did not complete",
+  "scan.failed.bodyFamily":
+    "We could not finish analyzing your network. No security conclusions are available for this attempt.",
+  "scan.failed.bodyEnterprise":
+    "Scan execution did not complete. No security assessment is available for this run.",
+  "scan.failed.errorLabel": "Engine message",
+  "scan.unknown.title": "Scan status unavailable",
+  "scan.unknown.body":
+    "The scan returned a status this interface does not recognize. No security conclusions are shown.",
+
+  "devices.title": "Device inventory",
+  "devices.subtitle": "Devices discovered on {network}",
+  "devices.countLabel": "Devices reported: {count}",
+  "devices.detailsTitle": "Device details",
+  "devices.backToDevices": "Back to devices",
+  "devices.col.device": "Device",
+  "devices.col.ip": "IP address",
+  "devices.col.type": "Device type",
+  "devices.col.risk": "Risk level",
+  "devices.col.mac": "MAC address (masked)",
+  "devices.col.actions": "Actions",
+  "devices.viewDetails": "View details",
+  "devices.sortBy": "Sort by {column}",
+  "devices.riskUnknown": "Risk level not provided",
+  "devices.riskUnavailable":
+    "This scan does not include per-device risk levels.",
+  "devices.risk.safeFamily": "Looks protected.",
+  "devices.risk.attentionFamily": "Could use a check.",
+  "devices.risk.highRiskFamily": "Needs attention now.",
+  "devices.macMaskedNote": "Partially hidden for privacy",
+  "devices.noDevicesTitle": "No devices reported",
+  "devices.noDevicesBody":
+    "This scan completed without reporting any devices. This is not by itself a clean security result.",
+  "devices.noScansTitle": "No scans available",
+  "devices.noScansBody": "The backend did not return any scans to display.",
+  "devices.notFoundTitle": "Device not found",
+  "devices.notFoundBody":
+    "This device is not part of the selected scan.",
+  "devices.informationTitle": "Device information",
+  "devices.hostname": "Hostname",
+  "devices.ip": "IP address",
+  "devices.mac": "MAC address (masked)",
+  "devices.type": "Device type",
+  "devices.risk": "Risk level",
+  "devices.vendor": "Vendor",
+  "devices.model": "Model",
+  "devices.os": "Operating system",
+  "devices.lastSeen": "Last seen",
+  "devices.scan": "Scan",
+  "devices.portsTitle": "Open ports and services",
+  "devices.portsSubtitle": "Detected during this scan.",
+  "devices.portsEmpty": "No open ports were reported for this device.",
+  "devices.col.port": "Port",
+  "devices.col.protocol": "Protocol",
+  "devices.col.service": "Service",
+  "devices.col.version": "Version",
+  "devices.notDetected": "Not detected",
+  "devices.findingsTitle": "Findings for this device",
+  "devices.findingsSubtitle":
+    "Security findings associated with this device.",
+  "devices.findingsEmpty":
+    "No findings are associated with this device in this scan.",
+  "devices.explanation": "Why it matters",
+  "devices.noExplanation": "No explanation was provided.",
+  "devices.evidenceFamily": "What we noticed",
+  "devices.evidenceEnterprise": "Evidence",
+  "devices.remediation": "Remediation",
+  "devices.noRemediation": "No remediation guidance was provided.",
+  "devices.code": "Code",
+  "devices.description": "Description",
+  "devices.severity": "Severity",
+
+  "scan.page.titleFamily": "Check Your Network",
+  "scan.page.titleEnterprise": "Network scanning",
+  "scan.page.subtitleFamily":
+    "Import a scan report or start an authorized network check.",
+  "scan.page.subtitleEnterprise":
+    "Import XML scan results or start a backend-authorized assessment.",
+  "scan.mockNoticeTitle": "Demo mode",
+  "scan.mockNoticeBody":
+    "Imports and live scans are simulated in this browser. No network operations are performed and uploaded XML is not executed.",
+
+  "scan.import.title": "Import scan results",
+  "scan.import.subtitleFamily":
+    "Upload a CyberQuest XML report to see what was found on your network.",
+  "scan.import.subtitleEnterprise":
+    "Import a CyberQuest-compatible XML report. The backend validates and persists the results.",
+  "scan.import.dropTitle": "Drag and drop your XML file here",
+  "scan.import.dropHint": "XML files only · up to {size}",
+  "scan.import.choose": "Choose file",
+  "scan.import.replace": "Replace file",
+  "scan.import.remove": "Remove",
+  "scan.import.selected": "Selected file",
+  "scan.import.upload": "Import scan",
+  "scan.import.uploading": "Importing…",
+  "scan.import.successTitle": "Scan imported",
+  "scan.import.successBody":
+    "The scan was imported and the results are ready.",
+  "scan.import.successNoId":
+    "The scan was imported, but the server did not return a scan ID. The scan list has been refreshed.",
+  "scan.import.errorTitle": "Import failed",
+  "scan.import.errorBody":
+    "The scan could not be imported. Check the file and try again.",
+  "scan.import.forbidden":
+    "The server rejected this import (HTTP 403).",
+  "scan.import.invalidType": "Choose an .xml file.",
+  "scan.import.empty": "The selected file is empty.",
+  "scan.import.tooLarge": "The file is larger than {size}.",
+  "scan.import.invalidXml": "The file is not valid XML.",
+  "scan.import.readError": "The file could not be read.",
+  "scan.import.retryHint": "You can correct the file or retry.",
+
+  "scan.live.title": "Start a live scan",
+  "scan.live.subtitleFamily":
+    "We scan only after you confirm that this network is yours or that you are authorized to check it.",
+  "scan.live.subtitleEnterprise":
+    "Start a backend-authorized assessment. The backend enforces target validation and guardrails.",
+  "scan.live.start": "Start Scan",
+  "scan.live.demoLabel":
+    "Demo mode simulates an authorized live scan. No network operations are performed.",
+  "scan.live.unavailableTitle": "Live scanning not available",
+  "scan.live.unavailableBody":
+    "No verified live-scan endpoint is documented in this build. XML import remains available.",
+  "scan.live.confirmTitle": "Start an authorized scan?",
+  "scan.live.confirmDescription":
+    "This will ask the CyberQuest backend to assess the selected network.",
+  "scan.live.targetTitle": "Detected network",
+  "scan.live.target": "Target",
+  "scan.live.interface": "Interface",
+  "scan.live.ssid": "Wi-Fi name",
+  "scan.live.localIp": "Your IP address",
+  "scan.live.detecting": "Detecting the local network…",
+  "scan.live.targetUnavailable":
+    "Could not detect a scannable network. Check the backend and network connection.",
+  "scan.live.targetMissing":
+    "No scan target was reported. The backend guardrails cannot authorize a scan.",
+  "scan.live.targetHint":
+    "The backend validates this target against its guardrails and may reject it.",
+  "scan.live.pointAuthorized":
+    "A scan request is sent to the CyberQuest backend.",
+  "scan.live.pointOwnership":
+    "Only scan networks you own or are explicitly authorized to assess.",
+  "scan.live.pointGuardrails":
+    "The backend validates targets and may reject unauthorized scans.",
+  "scan.live.authorization":
+    "I confirm that I own this network or have permission to scan it.",
+  "scan.live.cancel": "Cancel",
+  "scan.live.confirm": "Confirm & Start Scan",
+  "scan.live.starting": "Starting…",
+  "scan.live.errorTitle": "Scan could not start",
+  "scan.live.errorBody": "The scan request failed. No scan was started.",
+  "scan.live.forbidden": "The backend rejected this scan (HTTP 403).",
+  "scan.live.startedTitle": "Live scan started",
+  "scan.live.startedBody":
+    "The scan is running. Results will appear when the backend finishes.",
+
+  "scan.list.title": "Recent scans",
+  "scan.list.subtitle": "Scans returned by the backend.",
+  "scan.list.refresh": "Refresh",
+  "scan.list.loading": "Loading scans…",
+  "scan.list.emptyTitle": "No scans yet",
+  "scan.list.emptyBody":
+    "Import an XML report or start an authorized live scan.",
+  "scan.list.errorTitle": "Scan list unavailable",
+  "scan.list.viewResults": "View results",
+  "scan.list.viewDevices": "View devices",
+
+  "scan.status.running": "Running",
+  "scan.status.completed": "Completed",
+  "scan.status.failed": "Failed",
+  "scan.status.unknown": "Unknown",
+  "scan.details.backToScan": "Back to scanning",
+
+  "theme.switchToDark": "Switch to dark theme",
+  "theme.switchToLight": "Switch to light theme",
+  "theme.dark": "Dark",
+  "theme.light": "Light",
+
+  "nav.notifications": "Notifications",
+  "nav.academy": "Kids Academy",
+  "nav.senior": "Senior Mode",
+  "page.notifications": "Notifications",
+  "page.academy": "Kids Academy",
+  "page.senior": "Senior Mode",
+
+  "academy.eyebrow": "Kids Academy",
+  "academy.welcomeTitle": "Hi! I'm CyberBot.",
+  "academy.welcomeBody":
+    "Ready for a cybersecurity adventure? Learn to spot tricks, build strong passwords, and keep your family safe online.",
+  "academy.demoBadge": "Demo preview",
+  "academy.demoProgressNote":
+    "Demo progress is illustrative and is not saved yet.",
+  "academy.level": "Level {level}",
+  "academy.xp": "40 / 100 XP",
+  "academy.exploreGames": "Explore mini-games",
+  "academy.backToFamily": "Family dashboard",
+  "academy.tipLabel": "CyberBot's tip",
+  "academy.tip":
+    "Never share your password — not even with a friend.",
+  "academy.missionsTitle": "Learning missions",
+  "academy.missionsSubtitle":
+    "Your adventure path. Missions open as mini-games arrive.",
+  "academy.game.phishing.title": "Phishing Detective",
+  "academy.game.phishing.description":
+    "Spot suspicious emails and choose what to do next.",
+  "academy.game.password.title": "Password Hero",
+  "academy.game.password.description":
+    "Learn what makes a password strong and safe.",
+  "academy.game.danger.title": "Spot the Danger",
+  "academy.game.danger.description":
+    "Find risky links, websites and online situations.",
+  "academy.mission": "Mission {number}",
+  "academy.missionXP": "+{xp} XP",
+  "academy.gamesTitle": "Available mini-games",
+  "academy.gamesSubtitle":
+    "Three adventures are being prepared for you.",
+  "academy.preview": "Preview",
+  "academy.comingSoon": "Coming soon",
+  "academy.achievementsTitle": "Achievement badges",
+  "academy.achievementsSubtitle":
+    "Locked until the mini-games launch.",
+  "academy.badge.firstSteps": "First Steps",
+  "academy.badge.phishingPro": "Phishing Pro",
+  "academy.badge.passwordMaster": "Password Master",
+  "academy.badge.safeExplorer": "Safe Explorer",
+  "academy.locked": "Locked",
+  "academy.completedTitle": "Completed lessons",
+  "academy.completedEmpty":
+    "No lessons completed yet. The mini-games are coming soon.",
+  "academy.preview.comingSoonTitle": "This mini-game is coming soon",
+  "academy.preview.comingSoonBody":
+    "The Academy layout, missions and navigation are ready. Full gameplay will arrive in a dedicated story.",
+  "academy.preview.learnTitle": "What you will learn",
+  "academy.preview.learnClues": "Read the clues carefully.",
+  "academy.preview.learnChoice": "Choose the safest action.",
+  "academy.preview.learnFeedback": "Learn from instant feedback.",
+  "academy.preview.back": "Back to Kids Academy",
+  "academy.preview.startDisabled": "Start mini-game",
+  "academy.notFoundTitle": "Mini-game not found",
+  "academy.notFoundBody": "This Academy adventure does not exist.",
+
+  "senior.brandEyebrow": "Senior Mode",
+  "senior.welcomeTitle": "Welcome. We're here to help.",
+  "senior.welcomeBody":
+    "Simple information and clear steps to help you stay safe online.",
+  "senior.backFamily": "Back to family dashboard",
+  "senior.openAcademy": "Visit Kids Academy",
+  "senior.message.title": "Check a suspicious message",
+  "senior.message.body":
+    "Paste an email or text message and see whether it looks like a scam.",
+  "senior.message.comingSoon": "Coming soon",
+  "senior.message.note":
+    "This checker is not available yet. We will not pretend to analyse a message.",
+  "senior.network.title": "My network safety",
+  "senior.network.loading": "Loading your latest scan…",
+  "senior.network.error": "We could not load your latest scan.",
+  "senior.network.retry": "Try again",
+  "senior.network.score": "Security score",
+  "senior.network.devices": "{count} devices were found.",
+  "senior.network.statusSecure": "Your network looks well protected.",
+  "senior.network.statusAttention": "Some devices need a check.",
+  "senior.network.statusCritical": "Some devices need attention soon.",
+  "senior.network.statusUnknown": "There is no risk summary for this scan.",
+  "senior.network.running":
+    "A scan is still running. Please check again soon.",
+  "senior.network.failed": "The last scan did not finish.",
+  "senior.network.noScan": "There is no scan to show yet.",
+  "senior.network.startScan": "Check my network",
+  "senior.network.viewDevices": "See my devices",
+  "senior.tips.title": "Safety tips",
+  "senior.tips.1":
+    "Never share your password or bank codes with anyone.",
+  "senior.tips.2":
+    "A real bank will never ask for your password by email.",
+  "senior.tips.3": "Keep your phone, computer and router updated.",
+  "senior.action.title": "What should I do?",
+  "senior.action.none":
+    "There is no urgent action in the latest scan.",
+  "senior.action.error": "We cannot suggest a next step right now.",
+  "senior.action.openDashboard": "Open my family dashboard",
+
+  "history.subtitle":
+    "Review previous scans, follow score trends and compare security findings.",
+  "history.totalCount": "{count} scans",
+  "history.completedCount": "{count} completed",
+  "history.allScans": "All scans",
+  "history.allScansSubtitle":
+    "Scans returned by the backend, newest first.",
+  "history.table.date": "Date",
+  "history.table.network": "Network",
+  "history.table.score": "Score",
+  "history.table.status": "Status",
+  "history.table.findings": "Findings",
+  "history.table.scanId": "Scan ID",
+  "history.table.actions": "Actions",
+  "history.scoreUnavailable": "Not available",
+  "history.viewDetails": "View details",
+  "history.compareAction": "Compare",
+  "history.notCompleted":
+    "Results will appear after the scan completes.",
+  "history.emptyTitle": "No scans yet",
+  "history.emptyBody":
+    "After a network scan or XML import, scans will appear here.",
+  "history.chart.titleFamily": "How your score changed",
+  "history.chart.titleEnterprise": "Security score evolution",
+  "history.chart.eyebrow": "Score trend",
+  "history.chart.subtitle":
+    "Completed scans with a reported score only. Missing scores are not shown.",
+  "history.chart.points": "{count} completed scans",
+  "history.chart.emptyTitle": "No score history yet",
+  "history.chart.emptyBody":
+    "Completed scans with a backend-provided score will appear here.",
+  "history.chart.findings": "Findings",
+  "history.compare.eyebrow": "Comparison",
+  "history.compare.title": "Before / After",
+  "history.compare.subtitle":
+    "Choose two completed scans. Only backend values are compared.",
+  "history.compare.selectBefore": "Earlier scan",
+  "history.compare.selectAfter": "Later scan",
+  "history.compare.before": "Before",
+  "history.compare.after": "After",
+  "history.compare.improvement": "Security improvement",
+  "history.compare.decline": "Security change",
+  "history.compare.noChange": "No score change",
+  "history.compare.points": "{points} points",
+  "history.compare.scoresUnavailable": "Score difference unavailable",
+  "history.compare.unavailableTitle": "Not enough completed scans",
+  "history.compare.unavailableBody":
+    "At least two completed scans are needed for a comparison.",
+  "history.compare.newCountOne": "1 new finding",
+  "history.compare.newCountOther": "{count} new findings",
+  "history.compare.noLongerCountOne":
+    "1 finding no longer reported",
+  "history.compare.noLongerCountOther":
+    "{count} findings no longer reported",
+  "history.compare.newTitle": "New findings",
+  "history.compare.persistentTitle": "Still detected",
+  "history.compare.noLongerTitle": "No longer detected",
+  "history.compare.newHintFamily":
+    "New problems found in the later scan.",
+  "history.compare.newHintEnterprise":
+    "Findings present only in the later scan.",
+  "history.compare.persistentHintFamily":
+    "Problems found in both scans.",
+  "history.compare.persistentHintEnterprise":
+    "Findings confirmed by both scans.",
+  "history.compare.noLongerHintFamily":
+    "Problems not found in the later scan. This does not always mean they were fixed.",
+  "history.compare.noLongerHintEnterprise":
+    "Present earlier, absent later. Absence is not proof of remediation.",
+  "history.compare.newEmpty": "No new findings.",
+  "history.compare.persistentEmpty":
+    "No findings remain in both scans.",
+  "history.compare.noLongerEmpty": "No findings dropped out.",
+  "history.compare.noLongerNote":
+    "A finding that is no longer detected is not proof that the vulnerability was fixed.",
+
+  "notifications.title": "Notifications",
+  "notifications.subtitle": "Alerts generated from your scan data.",
+  "notifications.aria": "Notifications, {count} unread",
+  "notifications.unreadLabel": "Unread",
+  "notifications.markAllRead": "Mark all as read",
+  "notifications.markRead": "Mark as read",
+  "notifications.viewAll": "View all notifications",
+  "notifications.viewScan": "View scan",
+  "notifications.loading": "Loading alerts…",
+  "notifications.emptyTitle": "You're all caught up",
+  "notifications.emptyBody": "No security alerts right now.",
+  "notifications.errorTitle": "Notifications unavailable",
+  "notifications.errorBody":
+    "We couldn't load alerts from the scan data.",
+  "notifications.generatedNoteTitle": "Generated from scan data",
+  "notifications.generatedNote":
+    "These alerts are created in this app from available scans. No emails or push notifications are sent.",
+  "notifications.backendNote":
+    "These alerts are generated by the CyberQuest backend from scan events. No emails or push notifications are sent.",
+  "notifications.typeAlert": "Alert",
+  "notifications.event.highFinding": "High-risk finding",
+  "notifications.event.scoreBelow": "Score below threshold",
+  "notifications.event.newDevice": "New device",
+  "notifications.event.newPort": "New open port",
+  "notifications.event.findingResolved": "Finding resolved",
+  "notifications.event.generic": "Security alert",
+  "notifications.findingTitleFamily":
+    "Your network has a new security issue.",
+  "notifications.findingTitleEnterprise":
+    "New {severity} finding detected.",
+  "notifications.scanCompletedTitle": "Scan completed",
+  "notifications.scanCompletedBody":
+    "A new scan of {network} is ready.",
+  "notifications.scanFailedTitle": "Scan failed",
+  "notifications.scanFailedBody":
+    "The scan of {network} did not complete.",
+  "notifications.typeCompleted": "Completed",
+  "notifications.typeFailed": "Failed",
+} as const;
