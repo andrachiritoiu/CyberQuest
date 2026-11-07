@@ -90,6 +90,9 @@ class A8SecurityHardeningTest {
         assertTrue(ScopeGuard.isTeamHotspot("RSH-2026", "2026"));
         NetworkContext numericHotspot =
                 new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), "2026");
+        String team = "devspark";
+        NetworkContext hotspot =
+                new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), team);
 
         assertTrue(ScopeGuard.check("192.168.1.5", numericHotspot, true).allowed());
         assertEquals(GuardCode.CONFIRM_REQUIRED,

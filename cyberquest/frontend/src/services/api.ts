@@ -56,11 +56,6 @@ export function localizedApiMessage(
   return message?.trim() || null;
 }
 
-export function isMockDataEnabled(): boolean {
-  const flag = import.meta.env.VITE_USE_MOCKS?.trim().toLowerCase();
-  return flag !== "false";
-}
-
 const MUTATING_METHODS = new Set(["POST", "PUT", "DELETE"]);
 
 interface ApiRequestOptions extends RequestInit {
