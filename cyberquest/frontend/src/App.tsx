@@ -19,6 +19,8 @@ import { ScanDetailsPage } from "./pages/ScanDetailsPage";
 import { ScanHistoryPage } from "./pages/ScanHistoryPage";
 import { ScanPage } from "./pages/ScanPage";
 import { SeniorPage } from "./pages/SeniorPage";
+import { AuthProvider } from "./auth/AuthContext";
+import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
@@ -36,7 +38,20 @@ export default function App() {
   return (
     <PreferencesProvider>
       <BrowserRouter>
-        <NotificationsProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<AuthScreen />} />
+            <Route path="/register" element={<AuthScreen register />} />
+            <Route path="/*" element={<RequireAuth><Workspace /></RequireAuth>} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
+    </PreferencesProvider>
+  );
+}
+
+function Workspace() {
+  return <NotificationsProvider>
           <Routes>
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="/education" element={<LegacyEducationRedirect />} />
@@ -75,8 +90,5 @@ export default function App() {
               <Route path="/senior" element={<SeniorPage />} />
             </Route>
           </Routes>
-        </NotificationsProvider>
-      </BrowserRouter>
-    </PreferencesProvider>
-  );
+        </NotificationsProvider>;
 }

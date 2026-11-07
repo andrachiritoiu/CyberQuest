@@ -389,9 +389,10 @@ export const ro: Record<TranslationKey, string> = {
     "Ești gata pentru o aventură în lumea securității online? Învață să observi trucurile, să creezi parole puternice și să-ți protejezi familia.",
   "academy.demoBadge": "Previzualizare demo",
   "academy.demoProgressNote":
-    "Progresul demo este ilustrativ și nu este salvat încă.",
+    "Niciun progres nu este salvat încă — urmărirea începe când se deschid mini-jocurile.",
   "academy.level": "Nivelul {level}",
-  "academy.xp": "40 / 100 XP",
+  "academy.xp": "0 / 100 XP",
+  "academy.progressLabel": "Progresul învățării",
   "academy.exploreGames": "Explorează mini-jocurile",
   "academy.backToFamily": "Panoul familiei",
   "academy.tipLabel": "Sfatul lui CyberBot",
@@ -410,7 +411,6 @@ export const ro: Record<TranslationKey, string> = {
   "academy.game.danger.description":
     "Găsește linkuri, site-uri și situații online riscante.",
   "academy.mission": "Misiunea {number}",
-  "academy.missionXP": "+{xp} XP",
   "academy.gamesTitle": "Mini-jocuri disponibile",
   "academy.gamesSubtitle":
     "Trei aventuri sunt pregătite pentru tine.",

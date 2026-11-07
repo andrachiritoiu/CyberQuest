@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create the RSH-<number> WPA2 hotspot used by the CyberQuest demo.
+# Create the exact "RSH-<team>" WPA2 hotspot used by the CyberQuest demo.
 # This intentionally disconnects the Wi-Fi interface from its current network.
 set -euo pipefail
 
@@ -8,7 +8,8 @@ usage() {
 Usage: hotspot.sh [wifi-interface]
 
 Environment:
-  RSH_SSID       Hotspot SSID (default: RSH-2026; must match ^RSH-[0-9]+$)
+  RSH_SSID       Hotspot SSID (default: RSH-<team>, i.e. RSH-devspark)
+  CYBERQUEST_TEAM_NAME  Team name (default: devspark)
   RSH_PASSWORD   WPA2 password; generated when omitted
   RSH_CONFIRM    Set to 1 to skip the interactive confirmation
 
@@ -24,11 +25,17 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 fi
 
 IFACE="${1:-wlp2s0}"
-SSID="${RSH_SSID:-RSH-2026}"
+TEAM_NAME="${CYBERQUEST_TEAM_NAME:-devspark}"
+EXPECTED_SSID="RSH-${TEAM_NAME}"
+SSID="${RSH_SSID:-$EXPECTED_SSID}"
 PASSWORD="${RSH_PASSWORD:-}"
 
-if [[ ! "$SSID" =~ ^RSH-[0-9]+$ ]]; then
-  echo "error: RSH_SSID must match ^RSH-[0-9]+\$ (for example RSH-2026)" >&2
+if [[ ! "$TEAM_NAME" =~ ^[A-Za-z0-9_-]{1,28}$ ]]; then
+  echo "error: CYBERQUEST_TEAM_NAME must contain 1-28 letters, digits, '-' or '_'" >&2
+  exit 1
+fi
+if [[ "$SSID" != "$EXPECTED_SSID" ]]; then
+  echo "error: RSH_SSID must be exactly '$EXPECTED_SSID' (team '$TEAM_NAME'); trailing spaces and unrelated names are rejected" >&2
   exit 1
 fi
 

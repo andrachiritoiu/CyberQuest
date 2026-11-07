@@ -80,26 +80,33 @@ class A8SecurityHardeningTest {
      * Hotspot-ul corect tot trebuie sa respecte toate celelalte conditii ale guardrail-ului.
      */
     @Test
-    void teamHotspotIsRshTeamNameButStillRequiresAllOtherGuardConditions() {
-        String team = ScopeGuard.DEFAULT_TEAM_NAME;
-
-        assertFalse(ScopeGuard.isTeamHotspot("RSH-2026", team));
-        assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check(
-                "192.168.1.5",
-                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), team),
-                true).code());
+    void hotspotSsidIsExactTeamNameAndStillRequiresAllOtherGuardConditions() {
+        String team = "devspark";
 
         assertTrue(ScopeGuard.isTeamHotspot("RSH-devspark", team));
-        NetworkContext teamHotspot =
+        assertFalse(ScopeGuard.isTeamHotspot("RSH-devspark ", team));
+        assertFalse(ScopeGuard.isTeamHotspot("RSH-2026", team));
+
+        NetworkContext hotspot =
                 new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), team);
 
-        assertTrue(ScopeGuard.check("192.168.1.5", teamHotspot, true).allowed());
+        assertTrue(ScopeGuard.check("192.168.1.5", hotspot, true).allowed());
         assertEquals(GuardCode.CONFIRM_REQUIRED,
-                ScopeGuard.check("192.168.1.5", teamHotspot, false).code());
+                ScopeGuard.check("192.168.1.5", hotspot, false).code());
         assertEquals(GuardCode.OUT_OF_SCOPE,
-                ScopeGuard.check("192.168.50.5", teamHotspot, true).code());
+                ScopeGuard.check("192.168.50.5", hotspot, true).code());
         assertEquals(GuardCode.TOO_LARGE,
-                ScopeGuard.check("192.168.0.0/16", teamHotspot, true).code());
+                ScopeGuard.check("192.168.0.0/16", hotspot, true).code());
+
+        NetworkContext trailingSpace =
+                new NetworkContext("192.168.1.0/24", "RSH-devspark ", List.of(), team);
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT,
+                ScopeGuard.check("192.168.1.5", trailingSpace, true).code());
+
+        NetworkContext numericSsid =
+                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), team);
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT,
+                ScopeGuard.check("192.168.1.5", numericSsid, true).code());
     }
 
     private void importLab() throws Exception {
