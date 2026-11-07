@@ -958,7 +958,7 @@ export const en = {
   "senior.home.subtitle": "Choose one of the three options below.",
   "senior.home.action.message.title": "I received a suspicious message",
   "senior.home.action.message.description":
-    "Learn how to check a suspicious message safely.",
+    "Check a suspicious message safely. It stays on this device.",
   "senior.message.pageSubtitle":
     "This tool is not ready yet. When it is available, it will explain how to check a message safely.",
   "senior.home.action.network.title": "Is my network safe?",
@@ -966,7 +966,7 @@ export const en = {
     "See a simple summary of your home network.",
   "senior.home.action.learn.title": "Learn how to stay safe online",
   "senior.home.action.learn.description":
-    "Simple lessons about scams and passwords.",
+    "Practice realistic scam situations at your own pace.",
   "senior.page.backHome": "Back to Senior Home",
   "senior.network.pageSubtitle":
     "A simple look at your home network.",
@@ -1008,7 +1008,7 @@ export const en = {
   "senior.learn.title":
     "Simple lessons for staying safe online",
   "senior.learn.subtitle":
-    "Read one tip at a time. You do not need to remember everything at once.",
+    "Practice realistic situations and choose the safest response.",
   "senior.learn.tip": "Tip {number}",
   "senior.learn.moreComing": "More lessons are coming soon.",
   "senior.guide.title": "Let's improve your network safety",
@@ -1036,4 +1036,128 @@ export const en = {
   "senior.guide.notFoundTitle": "We could not find that problem",
   "senior.guide.notFoundBody":
     "The problem is not in the selected scan. Return to the network summary and try again.",
+
+  "phishingCheck.subtitle":
+    "Paste a suspicious message below. It is checked on this device and is not sent anywhere.",
+  "phishingCheck.instructionsTitle": "How to check a message",
+  "phishingCheck.instructions":
+    "Paste the whole message, then choose Check message. Do not add your password or private details.",
+  "phishingCheck.label": "Message to check",
+  "phishingCheck.placeholder": "Paste the suspicious message here.",
+  "phishingCheck.counter": "{count} / {max} characters",
+  "phishingCheck.hint":
+    "The message is checked only in this browser. It is not sent, saved or logged.",
+  "phishingCheck.check": "Check message",
+  "phishingCheck.clear": "Clear message",
+  "phishingCheck.examplesTitle": "Examples you can try",
+  "phishingCheck.examplesNote":
+    "These messages are made up for practice. Do not use a real message.",
+  "phishingCheck.example.badge": "Example",
+  "phishingCheck.example.bank.label": "Bank message",
+  "phishingCheck.example.bank.text":
+    "URGENT: Your bank account will be blocked today. Verify your account now at bank-verify.example and confirm your password and the SMS code. Act now.",
+  "phishingCheck.example.parcel.label": "Parcel message",
+  "phishingCheck.example.parcel.text":
+    "Your parcel could not be delivered. Pay a 3 lei delivery fee within 2 hours at delivery-pay.example to receive it.",
+  "phishingCheck.example.prize.label": "Prize message",
+  "phishingCheck.example.prize.text":
+    "Congratulations! You have won a 500 lei gift card. Claim your prize now at prize.example/claim, pay a 10 lei fee and send your card number to receive it.",
+  "phishingCheck.error.empty": "Enter or paste a message to check.",
+  "phishingCheck.truncated":
+    "This message is very long. Only the first 5,000 characters were checked.",
+  "phishingCheck.privacy":
+    "The message stays on this device. It is not sent to a server, saved or logged.",
+  "phishingCheck.resultsHeading": "What we noticed",
+  "phishingCheck.count": "Warning signs found: {count}",
+  "phishingCheck.assessment.several": "Several warning signs detected",
+  "phishingCheck.assessment.some": "Some warning signs detected",
+  "phishingCheck.assessment.none": "No obvious warning signs detected",
+  "phishingCheck.disclaimer":
+    "No checker can guarantee that a message is safe. If anything feels wrong, check with the organization using a phone number or website you already know.",
+  "phishingCheck.findingsTitle": "Warning signs",
+  "phishingCheck.findingsEmpty":
+    "We did not find the warning signs this checker looks for. That does not mean the message is safe.",
+  "phishingCheck.evidenceLabel": "Text noticed",
+  "phishingCheck.linkNotOpened":
+    "Link-like text was found but not opened.",
+  "phishingCheck.recommendationsTitle": "What should you do?",
+  "phishingCheck.rec.doNotClick":
+    "Do not click links in this message.",
+  "phishingCheck.rec.doNotShare":
+    "Do not share passwords, PINs or verification codes.",
+  "phishingCheck.rec.doNotSendMoney":
+    "Do not send money or gift cards based only on this message.",
+  "phishingCheck.rec.slowDown":
+    "Slow down. Urgent messages are a common trick.",
+  "phishingCheck.rec.verifyOfficial":
+    "Check the request using the organization's official website or a phone number you already know.",
+  "phishingCheck.rec.askTrusted":
+    "Ask someone you trust for help if you are unsure.",
+  "phishingCheck.rec.noGuarantee":
+    "No checker can promise that a message is safe. If anything feels wrong, do not reply or click.",
+  "phishingCheck.rule.urgency.title":
+    "It asks you to act urgently",
+  "phishingCheck.rule.urgency.explanation":
+    "Scammers use short deadlines and fear to stop you thinking carefully.",
+  "phishingCheck.rule.sensitiveInfo.title":
+    "It asks for private information",
+  "phishingCheck.rule.sensitiveInfo.explanation":
+    "A real organization will not ask for your password, PIN or verification code by message.",
+  "phishingCheck.rule.links.title": "It contains a link",
+  "phishingCheck.rule.links.explanation":
+    "Links can lead to a fake website. We found link-like text but did not open it. A link alone does not prove a message is fake.",
+  "phishingCheck.rule.financial.title":
+    "It asks for money or payment",
+  "phishingCheck.rule.financial.explanation":
+    "Unexpected fees or money requests are common in scams.",
+  "phishingCheck.rule.reward.title": "It offers a surprising prize",
+  "phishingCheck.rule.reward.explanation":
+    "Unexpected prizes are often used to get money or private details.",
+
+  "antiScam.category.banking": "Banking",
+  "antiScam.category.parcel": "Parcel delivery",
+  "antiScam.category.prize": "Prize or lottery",
+  "antiScam.category.family": "Family impersonation",
+  "antiScam.introTitle": "Practice spotting a scam",
+  "antiScam.introBody":
+    "Read a short fictional situation, choose the safest response, and see practical advice.",
+  "antiScam.instructions1": "Take your time. Read the whole situation.",
+  "antiScam.instructions2": "Choose the response that feels safest.",
+  "antiScam.instructions3":
+    "Read the explanation and advice after each choice.",
+  "antiScam.fictionalNote":
+    "All situations, people and organizations here are fictional. Do not enter real personal details.",
+  "antiScam.start": "Start learning",
+  "antiScam.progress": "Scenario {current} of {total}",
+  "antiScam.progressLabel": "Learning progress",
+  "antiScam.situationLabel": "Situation",
+  "antiScam.answerHint": "Choose one response.",
+  "antiScam.feedback.correctTitle":
+    "That is the safest response.",
+  "antiScam.feedback.incorrectTitle":
+    "That choice could be risky.",
+  "antiScam.feedback.yourChoice": "You chose: {answer}",
+  "antiScam.feedback.correctChoice": "Safest response: {answer}",
+  "antiScam.explanationTitle": "Why this matters",
+  "antiScam.adviceTitle": "What to do",
+  "antiScam.next": "Next scenario",
+  "antiScam.seeRecap": "See recap",
+  "antiScam.recapTitle": "Practice complete",
+  "antiScam.recapSubtitle":
+    "You finished all the situations. These ideas can help, but no one can guarantee that every scam will be caught.",
+  "antiScam.recapCount":
+    "{correct} of {total} answers chose the safest response.",
+  "antiScam.principlesTitle": "Five ideas to remember",
+  "antiScam.principle1":
+    "Do not rush when someone demands immediate action.",
+  "antiScam.principle2":
+    "Never share passwords, PINs or verification codes.",
+  "antiScam.principle3":
+    "Do not send money based only on an unexpected message.",
+  "antiScam.principle4":
+    "Check requests through official or previously trusted contacts.",
+  "antiScam.principle5":
+    "Ask a trusted person for help if you are unsure.",
+  "antiScam.practiceAgain": "Practice again",
+  "antiScam.backHome": "Back to Senior Home",
 } as const;

@@ -29,8 +29,8 @@ import { ScanPage } from "./pages/ScanPage";
 import { SeniorGuidePage } from "./pages/SeniorGuidePage";
 import { SeniorHomePage } from "./pages/SeniorHomePage";
 import { SeniorLearnPage } from "./pages/SeniorLearnPage";
-import { SeniorMessagePage } from "./pages/SeniorMessagePage";
 import { SeniorNetworkPage } from "./pages/SeniorNetworkPage";
+import { SeniorPhishingCheckerPage } from "./pages/SeniorPhishingCheckerPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
@@ -121,7 +121,10 @@ function Workspace() {
           <Route path="/senior" element={<SeniorHomePage />} />
           <Route path="/senior/network" element={<SeniorNetworkPage />} />
           <Route path="/senior/guide" element={<SeniorGuidePage />} />
-          <Route path="/senior/message" element={<SeniorMessagePage />} />
+          <Route
+            path="/senior/message"
+            element={<SeniorPhishingCheckerPage />}
+          />
           <Route path="/senior/learn" element={<SeniorLearnPage />} />
         </Route>
       </Routes>
