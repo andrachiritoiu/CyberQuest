@@ -1,0 +1,126 @@
+# CyberQuest
+
+CyberQuest is a 24-hour hackathon project with a Java 21 + Spring Boot 3 backend
+and a React frontend. The detection engine is a plain Java library, deliberately
+free of Spring, so it can be built and tested on any teammate laptop and run from
+the command line.
+
+## Prerequisites
+
+- **JDK 21** (`java -version` must report 21).
+- **No global Maven install required** — use the committed Maven Wrapper.
+- **Node.js 20+ and npm** — only needed to build the frontend.
+- **Docker + Docker Compose** — only needed for the local laboratory targets.
+- **nmap** — only needed for live scanning.
+- **gitleaks** — for the secret scan required before merge and upload.
+
+## Build and test
+
+From this directory (`cyberquest/`):
+
+```bash
+# Linux / macOS
+./mvnw -q test
+
+# Windows
+mvnw.cmd -q test
+```
+
+`test` builds and tests both Maven modules:
+
+- `engine/` — plain Java 21 and JUnit 5; no Spring dependency.
+- `app/` — Spring Boot 3 API and persistence.
+
+The wrapper downloads Maven 3.9.9 on first use, so the first run needs network
+access. Later runs can use the local Maven cache (important for the offline demo).
+
+## Run the application
+
+```bash
+./mvnw -q package
+java -jar app/target/cyberquest.jar
+```
+
+The server deliberately binds only to localhost:
+
+```
+http://127.0.0.1:8080
+```
+
+For local frontend development against the Vite dev server:
+
+```bash
+./mvnw -q install -DskipTests
+./mvnw -pl app spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+The `dev` profile allows `http://localhost:5173` and `http://127.0.0.1:5173`
+in addition to same-origin requests. Production/demo runs use the default
+profile and only accept localhost origins.
+
+## Frontend
+
+The frontend lives in `frontend/` (React + Vite + TypeScript + Tailwind).
+Build it and place the output in the Spring static resources:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+The built application is served by Spring; the demo uses a single jar and a
+single process. See the team runbook for the final one-command startup script.
+
+## Configuration and secrets
+
+- `app/src/main/resources/application.properties` contains non-secret defaults.
+- Copy `.env.example` to `.env` for local values, then export them before
+  starting the app. `.env` is gitignored.
+- API keys belong only in environment variables — never in source, prompts,
+  fixtures, or commit messages.
+- The API listens on `127.0.0.1` only. `Origin` and `Host` are validated, and
+  live scans plus history deletion require explicit confirmation.
+
+## Security checks
+
+Run gitleaks before every merge and before the final upload:
+
+```bash
+# Scan the working tree
+gitleaks dir . --config .gitleaks.toml
+
+# Scan git history as well
+gitleaks git --config .gitleaks.toml
+```
+
+The configuration extends gitleaks' default rules and currently has no
+path-wide allowlists.
+
+## Project layout
+
+```
+cyberquest/
+├── engine/                  # Plain Java: parser, rules, scoring, CSV, CLI, guard
+├── app/                     # Spring Boot: API, history, live scan, security, reports
+├── frontend/                # React + Vite + TypeScript + Tailwind
+├── content/                 # explanations.json, missions.json, phishing.json
+├── fixtures/validation/     # Official Validation Set fixtures and expected CSVs
+├── lab/                     # Docker targets and real nmap XML captures
+├── docs/                    # api.md, technical-summary.md, RUNBOOK-LIVE.md
+├── .env.example
+├── .gitattributes
+├── .gitignore
+├── .gitleaks.toml
+├── mvnw / mvnw.cmd
+└── pom.xml
+```
+
+## Cross-platform notes
+
+- `.gitattributes` enforces LF for text files and CRLF for Windows scripts.
+- All files are UTF-8; the JVM runs with `-Dfile.encoding=UTF-8`.
+- CSV output always uses `\n` and explicit `Locale.ROOT` sorting so Windows and
+  Ubuntu produce byte-identical files.
+- Do not add new dependencies without team agreement; the demo laptop may be
+  offline.

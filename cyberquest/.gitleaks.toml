@@ -1,0 +1,11 @@
+# CyberQuest gitleaks configuration.
+# Extends the default rule set so common credential patterns are always checked.
+
+title = "CyberQuest gitleaks configuration"
+
+[extend]
+useDefault = true
+
+# No path-wide allowlists by default: lab captures, fixtures, content and docs
+# must remain secret-free. If a generated test value triggers a confirmed false
+# positive, add a narrow [[allowlists]] entry with a regexp and a comment.
