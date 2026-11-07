@@ -1,0 +1,5 @@
+[
+  {"dst":"default","gateway":"172.17.0.1","dev":"docker0","metric":0},
+  {"dst":"default","gateway":"192.168.1.1","dev":"wlp2s0","metric":600},
+  {"dst":"172.17.0.0/16","dev":"docker0","scope":"link"}
+]

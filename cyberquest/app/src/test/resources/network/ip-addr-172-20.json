@@ -1,0 +1,5 @@
+[
+  {"ifindex":3,"ifname":"wlp2s0","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"operstate":"UP","addr_info":[
+    {"family":"inet","local":"172.20.10.12","prefixlen":28,"broadcast":"172.20.10.15","scope":"global"}
+  ]}
+]

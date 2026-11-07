@@ -1,0 +1,2 @@
+*:OtherSSID:wlan1
+ :RSH-12:wlp2s0
