@@ -231,7 +231,7 @@ documented. Starting from another directory changes the SQLite path and the XML
 output directory.
 
 ```bash
-./mvnw -q test                      # 226 tests, no real nmap
+./mvnw -q test                      # full suite, no real nmap
 ./mvnw -q -DskipTests package       # builds app/target/cyberquest.jar
 java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar
 ```
@@ -953,5 +953,48 @@ Run these after preparing the laptop:
 - [ ] `lab/before.xml` → `lab/after.xml` comparison returns 5 resolved,
       0 unverified, 0 new, score 0 → 55.
 - [ ] `lab-remediate.sh` leaves `cyberquest-banners` running at `172.28.0.15`.
-- [ ] `./mvnw -q test` passes (226 tests) and `./mvnw -q -DskipTests package` succeeds.
+- [ ] `./mvnw -q test` passes (full suite) and `./mvnw -q -DskipTests package` succeeds.
 - [ ] Gitleaks status is recorded, including the known `AgentTest.java` findings.
+
+---
+
+## 15. Pre-merge check (A12)
+
+Run from any directory; the script resolves the repository root itself:
+
+```bash
+bash scripts/check.sh
+```
+
+| Gate | What it verifies |
+|---|---|
+| Maven tests | `./mvnw -q test` succeeds (process exit code, not printed text) |
+| Maven package | `./mvnw -q -DskipTests package`; the app, engine and agent JARs exist |
+| Validation Set | the real engine (`CyberQuestCli`) analyzes V1–V7; `findings.csv` and `scores.csv` match the official expected CSVs |
+| Determinism | the same input is analyzed twice; both output CSVs have identical SHA-256 |
+| Gitleaks | `gitleaks dir . --config .gitleaks.toml`; real findings, values redacted |
+
+Advisory checks: `git diff --check`, Bash syntax, Python syntax, required files, and
+the official CSV headers.
+
+The Validation Set is discovered in this order: `$CYBERQUEST_VALIDATION_DIR`,
+`fixtures/validation/`, then the sibling
+`../RSH2026_public_validation_set/public_validation_set/`. If none is present, that
+gate fails; point `CYBERQUEST_VALIDATION_DIR` at the official directory.
+
+Exit codes: `0` only when all five mandatory gates pass; `1` when any fails. Advisory
+failures are printed but do not change the exit code.
+
+Dependencies: Java 21, the Maven wrapper, Gitleaks 8.x, Python 3 (already required by
+the lab scripts), and the official Validation Set. Docker, Nmap, the backend, the
+frontend, and network access are intentionally not required. No container is started,
+no Wi-Fi setting is changed, and no scan is performed.
+
+Known issue: Gitleaks currently fails with the two synthetic-token findings in
+`agent/src/test/java/ro/cyberquest/agent/AgentTest.java`, plus any additional
+findings it reports (the current tree also has a frontend `STORAGE_KEY` match in
+`frontend/src/contexts/MissionProgressContext.tsx`). The gate must stay red until the
+owners fix them; do not allowlist or suppress them.
+
+Generated validation output goes to a `mktemp` directory that is deleted on exit.
+Official fixtures are only copied, never modified.
