@@ -44,6 +44,11 @@ public final class NmapXmlParser {
             throw new NmapParseException("An XML file path is required.");
         }
         try {
+            // Do not block on named pipes or read devices such as /dev/zero.
+            // Follow symlinks to regular files, as ordinary scan-file inputs do.
+            if (!Files.isRegularFile(file)) {
+                throw new NmapParseException("Input must be a readable regular XML file.");
+            }
             byte[] bytes;
             try (var input = Files.newInputStream(file)) {
                 bytes = input.readNBytes(MAX_XML_BYTES + 1);
