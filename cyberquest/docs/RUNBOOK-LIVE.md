@@ -154,6 +154,29 @@ All passes use `--max-rate 100`. `lab/merge_nmap_xml.py` merges hosts by IPv4
 and combines their ports into one `nmaprun` XML document. The script validates
 the merged document and prints every open/open|filtered port.
 
+## A7 — Before/after remediation demonstration
+
+Full details and actual engine results: [`lab/A7-BEFORE-AFTER.md`](../lab/A7-BEFORE-AFTER.md).
+
+```bash
+./scripts/lab-up.sh
+./scripts/scan-lab.sh 172.28.0.11-15 before
+./scripts/lab-remediate.sh
+./scripts/scan-lab.sh 172.28.0.11-15 after
+./scripts/lab-restore.sh
+```
+
+The real engine score increases **0 -> 60** and these findings disappear:
+
+- `HTTP_ADMIN_CLEARTEXT` — nginx admin page replaced with `CyberQuest Status`
+- `TELNET_OPEN` — banner service stopped
+- `FTP_CLEARTEXT` — banner service stopped
+- `OUTDATED_SERVICE` — banner service stopped
+- `UPNP_EXPOSED` — banner service stopped
+
+`DB_EXPOSED`, `SSH_OPEN`, and `UNKNOWN_DEVICE` remain. Existing captures
+`scan_01.xml`, `scan_02.xml`, and `scan_03.xml` are not overwritten.
+
 ## Hotspot (A2)
 
 **Warning:** this disconnects the Wi-Fi interface from its current network.
