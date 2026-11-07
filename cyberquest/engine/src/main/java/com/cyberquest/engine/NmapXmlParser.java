@@ -32,6 +32,9 @@ public final class NmapXmlParser {
      * secondary addresses cannot be preserved in the current Device contract.
      * Missing optional text is null; findings are always empty.
      * Service version combines product, version, and extrainfo, in that order.
+     * Structured service metadata comes only from service attributes. HTTP title
+     * comes only from the first nonblank output of a direct port-level script
+     * whose id is http-title. No network requests or metadata inference occur.
      * MAC addresses retain only their first three octets; invalid MACs are omitted.
      *
      * @throws NmapParseException if input cannot be safely read or parsed
@@ -202,7 +205,9 @@ public final class NmapXmlParser {
                 }
                 ports.add(new Port(number, protocol, attribute(state, "state"),
                         attribute(service, "name"),
-                        version.isEmpty() ? null : String.join(" ", version)));
+                        version.isEmpty() ? null : String.join(" ", version),
+                        httpTitle(port), attribute(service, "tunnel"),
+                        attribute(service, "product"), attribute(service, "version")));
             }
         }
         String ip = ipv4 != null ? ipv4 : ipv6;
@@ -215,6 +220,18 @@ public final class NmapXmlParser {
         }
         String[] octets = mac.split("[:-]");
         return String.join(":", octets[0], octets[1], octets[2], "**", "**", "**");
+    }
+
+    private static String httpTitle(Element port) {
+        for (var script : children(port, "script")) {
+            if ("http-title".equals(attribute(script, "id"))) {
+                String output = attribute(script, "output");
+                if (output != null) {
+                    return output;
+                }
+            }
+        }
+        return null;
     }
 
     private static String attribute(Element element, String name) {
