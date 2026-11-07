@@ -7,11 +7,20 @@
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId></dependency>
     <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-test</artifactId><scope>test</scope></dependency>
   </dependencies>
+  <!-- Jar-ul executabil si cyberquest-agent.zip se construiesc in process-test-classes, nu in package:
+       LocalPairingTest (app) le foloseste, iar suita echipei este `./mvnw -q test`, care nu ajunge la package.
+       Reactorul construieste agent inaintea lui app (ordinea modulelor din pom.xml-ul radacina).
+       Executiile sunt mutate, nu dublate: `package` nu le mai ruleaza a doua oara. -->
   <build><finalName>cyberquest-agent</finalName><plugins>
-    <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin>
+    <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId>
+      <executions><execution><id>default-jar</id><phase>process-test-classes</phase></execution></executions>
+    </plugin>
+    <plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId>
+      <executions><execution><id>repackage</id><phase>process-test-classes</phase></execution></executions>
+    </plugin>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-assembly-plugin</artifactId><version>3.7.1</version>
       <configuration><descriptors><descriptor>src/assembly/distribution.xml</descriptor></descriptors><appendAssemblyId>false</appendAssemblyId></configuration>
-      <executions><execution><id>agent-distribution</id><phase>package</phase><goals><goal>single</goal></goals></execution></executions>
+      <executions><execution><id>agent-distribution</id><phase>process-test-classes</phase><goals><goal>single</goal></goals></execution></executions>
     </plugin>
   </plugins></build>
 </project>
