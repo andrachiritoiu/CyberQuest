@@ -41,6 +41,12 @@ public final class NmapXmlParserTest {
         run("empty scan and host without IP", NmapXmlParserTest::emptyScan);
         run("invalid MAC is omitted", NmapXmlParserTest::invalidMac);
         run("immutable result", NmapXmlParserTest::immutableResult);
+        run("backward-compatible Port constructor", NmapXmlParserTest::legacyPort);
+        run("HTTP metadata on nonstandard port", NmapXmlParserTest::httpMetadata);
+        run("HTTPS tunnel and title on nonstandard port", NmapXmlParserTest::httpsMetadata);
+        run("missing and blank metadata is never inferred", NmapXmlParserTest::missingMetadata);
+        run("HTTP title comes only from correct port script output", NmapXmlParserTest::titleSource);
+        run("script title XML entities and repeatability", NmapXmlParserTest::escapedTitle);
         System.out.println("Passed " + passed + " tests.");
     }
 
@@ -63,7 +69,90 @@ public final class NmapXmlParserTest {
         equal("AA:BB:CC:**:**:**", device.macMasked());
         equal(null, device.deviceType());
         equal(List.of(), device.findings());
-        equal(List.of(new Port(22, "tcp", "open", "ssh", "OpenSSH 9.0 protocol 2.0")), device.ports());
+        equal(List.of(new Port(22, "tcp", "open", "ssh", "OpenSSH 9.0 protocol 2.0",
+                null, null, "OpenSSH", "9.0")), device.ports());
+    }
+
+    private static void legacyPort() {
+        Port legacy = new Port(8081, "tcp", "open", "http", "Apache httpd 2.2.34");
+        equal(new Port(8081, "tcp", "open", "http", "Apache httpd 2.2.34",
+                null, null, null, null), legacy);
+        equal("Apache httpd 2.2.34", legacy.version());
+    }
+
+    private static void httpMetadata() throws Exception {
+        var parsed = parse(scan("""
+                <ports><port protocol="tcp" portid="8081"><state state="open"/>
+                  <service name="http" product="Apache httpd" version="2.2.34" extrainfo="Unix"/>
+                  <script id="http-title" output="Router Login"/>
+                </port></ports>
+                """)).getFirst().ports().getFirst();
+        equal(new Port(8081, "tcp", "open", "http", "Apache httpd 2.2.34 Unix",
+                "Router Login", null, "Apache httpd", "2.2.34"), parsed);
+    }
+
+    private static void httpsMetadata() throws Exception {
+        var ports = parse(scan("""
+                <ports><port protocol="tcp" portid="8443"><state state="open"/>
+                  <service name="http" tunnel="ssl" product="Example Server" version="1.0"/>
+                  <script id="http-title" output="Admin Settings"/>
+                </port>
+                <port protocol="tcp" portid="443"><state state="open"/>
+                  <service name="https"/>
+                </port></ports>
+                """)).getFirst().ports();
+        equal(new Port(8443, "tcp", "open", "http", "Example Server 1.0",
+                "Admin Settings", "ssl", "Example Server", "1.0"), ports.getFirst());
+        // Do not synthesize a tunnel or title based on service name or port.
+        equal(new Port(443, "tcp", "open", "https", null), ports.get(1));
+    }
+
+    private static void missingMetadata() throws Exception {
+        var ports = parse(scan("""
+                <ports><port protocol="tcp" portid="80"><state state="filtered"/>
+                  <service name="http" tunnel=" " product="" version=" " extrainfo="description only"/>
+                  <script id="http-title" output=" "/>
+                </port>
+                <port protocol="tcp" portid="22"><service name="ssh" version="7.4"/></port>
+                <port protocol="tcp" portid="21"><service name="ftp" product="vsftpd"/></port>
+                <port protocol="udp" portid="53"/>
+                </ports>
+                """)).getFirst().ports();
+        equal(new Port(80, "tcp", "filtered", "http", "description only"), ports.get(0));
+        equal(new Port(22, "tcp", null, "ssh", "7.4", null, null, null, "7.4"), ports.get(1));
+        equal(new Port(21, "tcp", null, "ftp", "vsftpd", null, null, "vsftpd", null), ports.get(2));
+        equal(new Port(53, "udp", null, null, null), ports.get(3));
+    }
+
+    private static void titleSource() throws Exception {
+        var ports = parse(scan("""
+                <hostscript><script id="http-title" output="Host-level title"/></hostscript>
+                <ports><port protocol="tcp" portid="8080">
+                  <service name="http" product="Admin Login"/>
+                  <script id="http-headers" output="Admin Settings"/>
+                  <script id="http-title"><elem key="title">Nested title</elem></script>
+                </port>
+                <port protocol="tcp" portid="8081">
+                  <script id="http-title" output=""/>
+                  <script id="http-title" output="First supplied title"/>
+                  <script id="http-title" output="Later title"/>
+                </port></ports>
+                """)).getFirst().ports();
+        equal(null, ports.get(0).httpTitle());
+        equal("First supplied title", ports.get(1).httpTitle());
+    }
+
+    private static void escapedTitle() throws Exception {
+        String xml = "<!DOCTYPE nmaprun>" + scan("""
+                <ports><port protocol="tcp" portid="8081"><state state="closed"/>
+                  <service name="http"/>
+                  <script id="http-title" output="Router &amp; Settings &lt;Login&gt;"/>
+                </port></ports>
+                """);
+        var first = parse(xml);
+        equal("Router & Settings <Login>", first.getFirst().ports().getFirst().httpTitle());
+        equal("closed", first.getFirst().ports().getFirst().state());
+        equal(first, parse(xml));
     }
 
     private static void multipleHosts() throws Exception {
