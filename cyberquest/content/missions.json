@@ -5,43 +5,43 @@
     "xp": 20,
     "ro": {
       "title": "Parola în siguranță",
-      "question": "De ce este SSH o alegere mai sigură decât Telnet pentru administrare, dacă dispozitivul îl acceptă?",
+      "question": "Telnet este o metodă de control de la distanță care, în mod obișnuit, nu ascunde datele trimise. De ce ai alege SSH, o altă metodă de control, dacă este disponibilă?",
       "options": [
         {
           "id": "a",
-          "text": "SSH ascunde numele dispozitivului de toată lumea."
+          "text": "Ascunde doar numele dispozitivului."
         },
         {
           "id": "b",
-          "text": "SSH criptează comunicația, inclusiv parolele trimise."
+          "text": "Ascunde datele trimise, inclusiv parolele."
         },
         {
           "id": "c",
-          "text": "SSH face orice parolă imposibil de ghicit."
+          "text": "Înlocuiește nevoia unei parole lungi și unice."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exact! Telnet obișnuit nu criptează comunicația, dar SSH o criptează. Parolele puternice și accesul limitat rămân importante."
+      "feedback": "SSH ascunde datele trimise, nu numele dispozitivului, și nu înlocuiește o parolă bună. Cere unui adult să oprească Telnet dacă nu este necesar sau să aleagă o metodă protejată."
     },
     "en": {
       "title": "Keep passwords safe",
-      "question": "Why is SSH a safer choice than Telnet for administration when the device supports it?",
+      "question": "Telnet is a way to control a device remotely that normally does not hide data being sent. Why choose SSH, another remote-control method, when available?",
       "options": [
         {
           "id": "a",
-          "text": "SSH hides the device name from everyone."
+          "text": "It hides only the device name."
         },
         {
           "id": "b",
-          "text": "SSH encrypts communication, including passwords being sent."
+          "text": "It hides data being sent, including passwords."
         },
         {
           "id": "c",
-          "text": "SSH makes any password impossible to guess."
+          "text": "It replaces the need for a long, unique password."
         }
       ],
       "correct_answer": "b",
-      "feedback": "That's right! Regular Telnet does not encrypt communication, while SSH does. Strong passwords and restricted access still matter."
+      "feedback": "SSH hides data being sent, not the device name, and does not replace a good password. Ask an adult to turn off Telnet if it is unnecessary or choose a protected method."
     }
   },
   "HTTP_ADMIN_CLEARTEXT": {
@@ -50,43 +50,43 @@
     "xp": 20,
     "ro": {
       "title": "Protejează pagina de setări",
-      "question": "Împreună cu un adult care administrează rețeaua, confirmi că o pagină de autentificare folosește HTTP. Ce alegere protejează mai bine parola trimisă?",
+      "question": "Verifici cu un adult o pagină de conectare care folosește HTTP, o legătură fără protejarea datelor trimise. Cum protejezi mai bine parola?",
       "options": [
         {
           "id": "a",
-          "text": "Activezi HTTPS, dacă este disponibil, și folosești adresa HTTPS."
+          "text": "Folosești HTTPS, varianta care ascunde datele trimise."
         },
         {
           "id": "b",
-          "text": "Schimbi doar titlul paginii."
+          "text": "Alegi o parolă lungă, dar o trimiți tot prin pagina HTTP."
         },
         {
           "id": "c",
-          "text": "Tastezi parola mai repede."
+          "text": "Intri pe aceeași pagină HTTP dintr-o fereastră privată."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Corect! HTTPS criptează datele în timpul transmiterii. Regula găsește doar un indiciu în titlul unei pagini HTTP fără tunel marcat SSL/TLS, așa că scopul paginii trebuie verificat."
+      "feedback": "HTTPS protejează datele trimise; o parolă lungă sau o fereastră privată nu oferă această protecție pe HTTP. Verifică pagina cu un adult: scanarea doar sugerează că ar putea fi pentru conectare sau setări."
     },
     "en": {
       "title": "Protect the settings page",
-      "question": "With an adult who manages the network, you confirm that a sign-in page uses HTTP. Which choice better protects the password being sent?",
+      "question": "You check a sign-in page with an adult and find it uses HTTP, a connection without protection for data being sent. How can you better protect the password?",
       "options": [
         {
           "id": "a",
-          "text": "Enable HTTPS if available and use the HTTPS address."
+          "text": "Use HTTPS, the version that hides data being sent."
         },
         {
           "id": "b",
-          "text": "Change only the page title."
+          "text": "Choose a long password but still send it through the HTTP page."
         },
         {
           "id": "c",
-          "text": "Type the password faster."
+          "text": "Open the same HTTP page in a private browsing window."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Correct! HTTPS encrypts data in transit. The rule only finds a title clue on an HTTP page with no tunnel marked SSL/TLS, so the page's purpose needs checking."
+      "feedback": "HTTPS protects data being sent; a long password or private browsing window does not provide that protection over HTTP. Check the page with an adult: the scan only suggests it may be for signing in or changing settings."
     }
   },
   "DB_EXPOSED": {
@@ -95,43 +95,43 @@
     "xp": 20,
     "ro": {
       "title": "Păzește colecția de date",
-      "question": "O bază de date trebuie să comunice cu o aplicație din rețea. Cum ar trebui administratorul să îi configureze accesul?",
+      "question": "O aplicație folosește o bază de date, adică un program care păstrează informații. Cui ar trebui adultul care o configurează să îi permită conectarea?",
       "options": [
         {
           "id": "a",
-          "text": "Permite accesul tuturor dispozitivelor, fără autentificare."
+          "text": "Oricărui dispozitiv de acasă."
         },
         {
           "id": "b",
-          "text": "Oprește copiile de siguranță pentru a limita accesul."
+          "text": "Oricui știe unde se află programul."
         },
         {
           "id": "c",
-          "text": "Permite accesul doar aplicațiilor necesare și activează autentificarea."
+          "text": "Doar aplicațiilor care au nevoie, cu verificarea accesului."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Bine ales! Accesul limitat și autentificarea ajută la protejarea datelor. Un serviciu de bază de date deschis nu dovedește că datele au fost citite sau furate."
+      "feedback": "Doar programele care au nevoie de date ar trebui să se poată conecta, iar accesul trebuie verificat, de exemplu prin parolă. Faptul că programul răspunde în rețea nu arată că datele au fost citite sau furate."
     },
     "en": {
       "title": "Guard the data collection",
-      "question": "A database needs to communicate with an application on the network. How should the administrator configure access?",
+      "question": "An app uses a database, a program that stores information. Who should the adult setting it up allow to connect?",
       "options": [
         {
           "id": "a",
-          "text": "Allow every device to connect without authentication."
+          "text": "Any device at home."
         },
         {
           "id": "b",
-          "text": "Turn off backups to limit access."
+          "text": "Anyone who knows where the program is."
         },
         {
           "id": "c",
-          "text": "Allow access only to the applications that need it and enable authentication."
+          "text": "Only apps that need it, with an access check."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Good choice! Restricted access and authentication help protect data. An open database service does not prove that data has been read or stolen."
+      "feedback": "Only programs that need the data should be able to connect, and access should be checked, for example with a password. A program responding on the network does not show that data has been read or stolen."
     }
   },
   "SMB_EXPOSED": {
@@ -140,43 +140,43 @@
     "xp": 20,
     "ro": {
       "title": "Partajează cu grijă",
-      "question": "Familia folosește un folder partajat prin SMB. Cine ar trebui să primească acces la el?",
+      "question": "Familia folosește un folder ale cărui fișiere pot fi văzute de pe alte dispozitive. Cine ar trebui să primească acces?",
       "options": [
         {
           "id": "a",
-          "text": "Oricine se conectează la rețea, indiferent de nevoie."
+          "text": "Toți cei conectați acasă, inclusiv musafirii care nu îl folosesc."
         },
         {
           "id": "b",
-          "text": "Doar utilizatorii care au nevoie, cu permisiuni potrivite."
+          "text": "Doar persoanele care au nevoie de fișiere."
         },
         {
           "id": "c",
-          "text": "Oricine cunoaște numele folderului."
+          "text": "Oricui află numele folderului."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exact! Permisiunile potrivite limitează cine poate citi sau modifica fișiere. Regula detectează un serviciu asociat partajării, fără să testeze permisiunile folderelor."
+      "feedback": "Împreună cu un adult, alege cine poate vedea fișierele și cine le poate modifica. Numele folderului nu ține loc de permisiune, iar scanarea nu verifică aceste setări."
     },
     "en": {
       "title": "Share with care",
-      "question": "Your family uses a folder shared through SMB. Who should be allowed to access it?",
+      "question": "Your family uses a folder whose files can be viewed from other devices. Who should be given access?",
       "options": [
         {
           "id": "a",
-          "text": "Anyone who joins the network, whether they need it or not."
+          "text": "Everyone connected at home, including guests who do not use it."
         },
         {
           "id": "b",
-          "text": "Only users who need it, with suitable permissions."
+          "text": "Only people who need the files."
         },
         {
           "id": "c",
-          "text": "Anyone who knows the folder name."
+          "text": "Anyone who learns the folder name."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exactly! Suitable permissions limit who can read or change files. The rule detects a service associated with sharing without testing folder permissions."
+      "feedback": "With an adult, choose who can view files and who can change them. Knowing the folder name is not permission, and the scan does not check these settings."
     }
   },
   "CAMERA_STREAM_EXPOSED": {
@@ -185,43 +185,43 @@
     "xp": 20,
     "ro": {
       "title": "Detectivul transmisiilor",
-      "question": "Ce poți spune sigur când apare CAMERA_STREAM_EXPOSED?",
+      "question": "Scanarea a găsit o funcție folosită adesea pentru imagini sau sunet în direct. Ce poți spune pe baza acestui indiciu?",
       "options": [
         {
           "id": "a",
-          "text": "A fost găsit un serviciu RTSP deschis; accesul la transmisii trebuie verificat."
+          "text": "Trebuie verificat ce transmite și cine are acces."
         },
         {
           "id": "b",
-          "text": "Oricine de pe internet poate vedea imaginile."
+          "text": "Imaginile unei camere sunt sigur vizibile oricui de pe internet."
         },
         {
           "id": "c",
-          "text": "Dispozitivul este sigur o cameră fără parolă."
+          "text": "Dispozitivul găsit este sigur o cameră fără parolă."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Corect! RTSP este folosit adesea pentru transmisii audio sau video. Regula nu confirmă tipul dispozitivului sau accesul fără parolă; verifică protecțiile cu proprietarul dispozitivului."
+      "feedback": "Funcția poate fi folosită pentru transmisii, dar indiciul nu dovedește că există o cameră sau acces fără parolă. Verifică împreună cu proprietarul dispozitivului și limitați vizionarea la persoanele de încredere."
     },
     "en": {
       "title": "Stream detective",
-      "question": "What can you say for sure when CAMERA_STREAM_EXPOSED appears?",
+      "question": "The scan found a feature often used for live pictures or sound. What can you say based on this clue?",
       "options": [
         {
           "id": "a",
-          "text": "An open RTSP service was found; access to streams should be checked."
+          "text": "What it sends and who has access need checking."
         },
         {
           "id": "b",
-          "text": "Anyone on the internet can see the images."
+          "text": "A camera's pictures are definitely visible to everyone on the internet."
         },
         {
           "id": "c",
-          "text": "The device is definitely a camera without a password."
+          "text": "The detected device is definitely a camera without a password."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Correct! RTSP is often used for audio or video streams. The rule does not confirm the device type or password-free access; review the protections with the device owner."
+      "feedback": "The feature can be used for streams, but this clue does not prove there is a camera or password-free access. Check with the device owner and limit viewing to trusted people."
     }
   },
   "UPNP_EXPOSED": {
@@ -230,43 +230,43 @@
     "xp": 20,
     "ro": {
       "title": "Ajutorul automat al rețelei",
-      "question": "Familia verifică setările UPnP ale routerului. Ce alegere reduce accesul inutil?",
+      "question": "UPnP ajută dispozitivele să se găsească și să se configureze automat. Familia nu folosește această funcție; ce ar trebui să faceți împreună cu un adult?",
       "options": [
         {
           "id": "a",
-          "text": "Permite UPnP din orice rețea."
+          "text": "O lăsați activă pentru musafiri."
         },
         {
           "id": "b",
-          "text": "Păstrează orice regulă creată automat, chiar dacă nu mai este folosită."
+          "text": "Ascundeți doar numele rețelei."
         },
         {
           "id": "c",
-          "text": "Dezactivează UPnP dacă nu este necesar; altfel, limitează-l la rețeaua locală de încredere."
+          "text": "O dezactivați din setări, cu ajutorul adultului."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Bine ales! UPnP poate ajuta la descoperirea și configurarea automată a dispozitivelor, dar accesul trebuie limitat. Detectarea serviciului UPnP prin UDP nu dovedește că routerul a permis accesul din internet."
+      "feedback": "O funcție nefolosită poate fi oprită pentru a reduce accesul inutil; ascunderea numelui rețelei nu o dezactivează. Dacă aveți nevoie de UPnP, limitați-l la dispozitivele de încredere de acasă; scanarea nu dovedește acces din internet."
     },
     "en": {
       "title": "The network's automatic helper",
-      "question": "Your family is reviewing the router's UPnP settings. Which choice reduces unnecessary access?",
+      "question": "UPnP helps devices find and set up each other automatically. Your family does not use this feature; what should you do with an adult?",
       "options": [
         {
           "id": "a",
-          "text": "Allow UPnP from any network."
+          "text": "Leave it enabled for guests."
         },
         {
           "id": "b",
-          "text": "Keep every automatically created rule even when it is no longer used."
+          "text": "Hide only the network name."
         },
         {
           "id": "c",
-          "text": "Disable UPnP if unnecessary; otherwise, limit it to the trusted local network."
+          "text": "Turn it off in the settings with the adult's help."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Good choice! UPnP can help discover and configure devices automatically, but access should be limited. Detecting UPnP over UDP does not prove that the router has allowed access from the internet."
+      "feedback": "An unused feature can be turned off to reduce unnecessary access; hiding the network name does not disable it. If you need UPnP, limit it to trusted home devices; the scan does not prove internet access."
     }
   },
   "RDP_EXPOSED": {
@@ -275,43 +275,43 @@
     "xp": 20,
     "ro": {
       "title": "Cine primește telecomanda?",
-      "question": "Remote Desktop este necesar pentru ajutor de la distanță. Cum poate administratorul să protejeze mai bine accesul?",
+      "question": "Familia are nevoie de controlul calculatorului de la distanță pentru ajutor. Cum ar trebui un adult să protejeze accesul?",
       "options": [
         {
           "id": "a",
-          "text": "Permite accesul tuturor și folosește o parolă scurtă."
+          "text": "Permiteți tuturor dispozitivelor conectate acasă să îl controleze fără verificări."
         },
         {
           "id": "b",
-          "text": "Limitează accesul la utilizatorii și rețelele de încredere și folosește autentificare puternică."
+          "text": "Alegeți cine se poate conecta și cereți o parolă lungă, unică."
         },
         {
           "id": "c",
-          "text": "Publică parola într-un grup de discuții."
+          "text": "Schimbați numele calculatorului, dar păstrați aceeași parolă scurtă și comună."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exact! Remote Desktop permite controlul calculatorului de la distanță, deci accesul merită protejat. Un serviciu deschis nu dovedește că cineva s-a conectat fără permisiune."
+      "feedback": "Accesul limitat și o parolă bună protejează controlul de la distanță; numele calculatorului nu înlocuiește verificarea accesului. Cere unui adult și o confirmare suplimentară la conectare, dacă există."
     },
     "en": {
       "title": "Who gets the remote control?",
-      "question": "Remote Desktop is needed for remote support. How can the administrator better protect access?",
+      "question": "Your family needs remote control of the computer for support. How should an adult protect access?",
       "options": [
         {
           "id": "a",
-          "text": "Allow everyone to connect and use a short password."
+          "text": "Let all devices connected at home control it without checks."
         },
         {
           "id": "b",
-          "text": "Limit access to trusted users and networks and use strong authentication."
+          "text": "Choose who can connect and require a long, unique password."
         },
         {
           "id": "c",
-          "text": "Post the password in a group chat."
+          "text": "Rename the computer but keep the same short, shared password."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exactly! Remote Desktop allows remote control of a computer, so access needs protection. An open service does not prove that anyone connected without permission."
+      "feedback": "Restricted access and a good password protect remote control; the computer's name does not replace access checks. Ask an adult to enable an extra sign-in check when available."
     }
   },
   "VNC_EXPOSED": {
@@ -320,43 +320,43 @@
     "xp": 20,
     "ro": {
       "title": "Ecranul sub control",
-      "question": "Familia nu mai folosește serviciul VNC pentru controlul ecranului de la distanță. Ce pas simplu reduce accesul inutil?",
+      "question": "Familia nu mai folosește funcția pentru a vedea și controla ecranul de pe alt dispozitiv. Ce pas reduce accesul inutil?",
       "options": [
         {
           "id": "a",
-          "text": "Dezactivează VNC cu ajutorul persoanei care administrează dispozitivul."
+          "text": "Opriți funcția cu ajutorul unui adult."
         },
         {
           "id": "b",
-          "text": "Schimbă imaginea de fundal."
+          "text": "Închideți doar fereastra de control, lăsând funcția să accepte legături."
         },
         {
           "id": "c",
-          "text": "Lasă VNC activ fără să îi verifice setările."
+          "text": "Micșorați luminozitatea ecranului, fără să schimbați setările de acces."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Corect! Oprirea unui serviciu nefolosit elimină o cale inutilă de acces. Regula VNC verifică serviciul deschis, fără să testeze autentificarea sau criptarea."
+      "feedback": "Închiderea unei ferestre sau schimbarea ecranului nu oprește neapărat controlul de la distanță. Un adult poate dezactiva funcția din setări dacă nu este necesară."
     },
     "en": {
       "title": "Keep the screen under control",
-      "question": "Your family no longer uses VNC to control the screen remotely. What simple step reduces unnecessary access?",
+      "question": "Your family no longer uses the feature for viewing and controlling the screen from another device. What step reduces unnecessary access?",
       "options": [
         {
           "id": "a",
-          "text": "Disable VNC with help from the person who manages the device."
+          "text": "Turn off the feature with an adult's help."
         },
         {
           "id": "b",
-          "text": "Change the desktop wallpaper."
+          "text": "Close only the control window, leaving the feature accepting connections."
         },
         {
           "id": "c",
-          "text": "Leave VNC enabled without checking its settings."
+          "text": "Lower the screen brightness without changing access settings."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Correct! Turning off an unused service removes an unnecessary access route. The VNC rule checks for an open service without testing authentication or encryption."
+      "feedback": "Closing a window or changing the screen does not necessarily stop remote control. An adult can disable the feature in its settings if it is unnecessary."
     }
   },
   "OUTDATED_SERVICE": {
@@ -365,43 +365,43 @@
     "xp": 20,
     "ro": {
       "title": "Planul de actualizare",
-      "question": "Ce pas este potrivit când apare OUTDATED_SERVICE?",
+      "question": "Scanarea arată că un program pare să fie o versiune veche. Care este un prim pas potrivit?",
       "options": [
         {
           "id": "a",
-          "text": "Presupui că dispozitivul a fost deja compromis."
+          "text": "Ștergi imediat toate fișierele."
         },
         {
           "id": "b",
-          "text": "Instalezi primul fișier de actualizare primit de la un necunoscut."
+          "text": "Instalezi orice actualizare primită într-un mesaj."
         },
         {
           "id": "c",
-          "text": "Confirmi versiunea și remedierile instalate, apoi planifici o actualizare oficială cu administratorul."
+          "text": "Verifici cu un adult versiunea și actualizările oficiale."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Bine ales! Regula compară produsul și versiunea raportate cu o listă fixă de versiuni vechi. Pot exista remedieri de la furnizor, așa că verificarea și o copie de siguranță ajută înaintea actualizării."
+      "feedback": "Un program care pare vechi merită verificat, fără să presupui că cineva l-a folosit fără permisiune. Salvați o copie a datelor importante înainte de actualizare și folosiți sursa oficială a producătorului."
     },
     "en": {
       "title": "The update plan",
-      "question": "What is a suitable step when OUTDATED_SERVICE appears?",
+      "question": "The scan suggests that a program may be an old version. What is a suitable first step?",
       "options": [
         {
           "id": "a",
-          "text": "Assume the device has already been compromised."
+          "text": "Delete every file immediately."
         },
         {
           "id": "b",
-          "text": "Install the first update file sent by a stranger."
+          "text": "Install any update received in a message."
         },
         {
           "id": "c",
-          "text": "Confirm the version and installed fixes, then plan an official update with the administrator."
+          "text": "Check the version and official updates with an adult."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Good choice! The rule compares the reported product and version with a fixed list of old versions. Vendor fixes may already be installed, so verification and a backup help before updating."
+      "feedback": "A program that appears old needs checking without assuming anyone has misused it. Save a copy of important data before updating and use the maker's official source."
     }
   },
   "FTP_CLEARTEXT": {
@@ -414,19 +414,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Redenumești fișierele înainte de a le trimite prin FTP obișnuit."
+          "text": "Redenumești fișierul înainte de transfer."
         },
         {
           "id": "b",
-          "text": "Folosești SFTP sau FTPS configurat să impună criptarea, dacă este disponibil."
+          "text": "Alegi un transfer care ascunde datele trimise."
         },
         {
           "id": "c",
-          "text": "Alegi fișiere mai mici pentru transfer prin FTP obișnuit."
+          "text": "Pui parola în numele fișierului ca destinatarul să o găsească mai ușor."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exact! FTP obișnuit nu criptează transferul, dar SFTP sau FTPS cu criptare obligatorie îl poate proteja. Regula detectează numele serviciului FTP, fără să testeze dacă protecția TLS este folosită."
+      "feedback": "Numele fișierului nu protejează conținutul sau parola în timpul trimiterii. Cere unui adult o metodă care ascunde datele și impune această protecție; scanarea nu verifică dacă transferurile existente o folosesc."
     },
     "en": {
       "title": "Files on a protected path",
@@ -434,19 +434,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Rename files before sending them through regular FTP."
+          "text": "Rename the file before sending it."
         },
         {
           "id": "b",
-          "text": "Use SFTP or FTPS configured to require encryption when available."
+          "text": "Choose a transfer that hides data being sent."
         },
         {
           "id": "c",
-          "text": "Choose smaller files for transfer through regular FTP."
+          "text": "Put the password in the file name so the recipient can find it easily."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exactly! Regular FTP does not encrypt transfers, while SFTP or FTPS with required encryption can protect them. The rule detects the FTP service name without testing whether TLS protection is used."
+      "feedback": "The file name does not protect its contents or password during transfer. Ask an adult for a method that hides data and requires that protection; the scan does not check whether existing transfers use it."
     }
   },
   "MQTT_EXPOSED": {
@@ -455,43 +455,43 @@
     "xp": 20,
     "ro": {
       "title": "Mesaje cu permisiune",
-      "question": "Cum poate administratorul să protejeze mesajele schimbate prin MQTT?",
+      "question": "Dispozitivele de acasă folosesc o funcție pentru a-și trimite mesaje. Ce alegere protejează mai bine aceste mesaje?",
       "options": [
         {
           "id": "a",
-          "text": "Activează autentificarea și permite fiecărui dispozitiv doar mesajele de care are nevoie."
+          "text": "Verifici cine se conectează și limitezi mesajele permise."
         },
         {
           "id": "b",
-          "text": "Permite oricui să citească și să trimită orice mesaj."
+          "text": "Permiți oricui să trimită mesaje."
         },
         {
           "id": "c",
-          "text": "Oprește afișarea numelor dispozitivelor, fără alte schimbări."
+          "text": "Folosești aceeași parolă afișată pe toate dispozitivele, inclusiv cele ale musafirilor."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Corect! Autentificarea verifică cine se conectează, iar permisiunile limitează ce poate face. Regula nu testează aceste setări; criptarea TLS, dacă este disponibilă, poate proteja și datele transmise."
+      "feedback": "Un adult poate permite fiecărui dispozitiv doar mesajele de care are nevoie și poate verifica accesul prin parolă sau altă metodă. Numele greu de ghicit nu ține loc de protecție; scanarea nu verifică aceste setări."
     },
     "en": {
       "title": "Messages with permission",
-      "question": "How can the administrator protect messages exchanged through MQTT?",
+      "question": "Your home devices use a feature to send each other messages. Which choice better protects those messages?",
       "options": [
         {
           "id": "a",
-          "text": "Enable authentication and allow each device only the messages it needs."
+          "text": "Check who connects and limit the messages they can use."
         },
         {
           "id": "b",
-          "text": "Let anyone read and send any message."
+          "text": "Let anyone send messages."
         },
         {
           "id": "c",
-          "text": "Hide device names without making other changes."
+          "text": "Use the same displayed password on every device, including guests' devices."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Correct! Authentication checks who connects, and permissions limit what they can do. The rule does not test these settings; TLS encryption, when available, can also protect data in transit."
+      "feedback": "An adult can allow each device only the messages it needs and check access with a password or another method. Hard-to-guess names do not replace protection; the scan does not check these settings."
     }
   },
   "SNMP_EXPOSED": {
@@ -500,43 +500,43 @@
     "xp": 20,
     "ro": {
       "title": "Monitorizare cu protecție",
-      "question": "Un dispozitiv acceptă mai multe opțiuni SNMP pentru monitorizare. Care oferă autentificare și criptare când este configurată corespunzător?",
+      "question": "O funcție permite verificarea stării dispozitivului și uneori schimbarea setărilor. Un program trebuie doar să citească informații; ce acces îi dai?",
       "options": [
         {
           "id": "a",
-          "text": "Orice versiune SNMP doar pentru că folosește UDP."
+          "text": "Acces la toate setările, chiar dacă trebuie doar să citească informații."
         },
         {
           "id": "b",
-          "text": "SNMP cu valorile implicite de acces, fără verificări."
+          "text": "Acces pentru orice dispozitiv care cunoaște numele programului."
         },
         {
           "id": "c",
-          "text": "SNMPv3 cu autentificarea și criptarea activate."
+          "text": "Doar citire, cu verificarea accesului."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Bine ales! SNMPv3 configurat astfel protejează accesul și datele de monitorizare. Regula găsește un serviciu SNMP deschis prin UDP, fără să confirme versiunea sau setările sale."
+      "feedback": "Doar citirea permite verificarea stării fără dreptul de a schimba setările. Cere unui adult să limiteze accesul și să protejeze datele trimise; scanarea nu verifică aceste protecții."
     },
     "en": {
       "title": "Monitoring with protection",
-      "question": "A device supports several SNMP options for monitoring. Which provides authentication and encryption when configured appropriately?",
+      "question": "A feature allows device status checks and sometimes settings changes. A program only needs to read information; what access should it get?",
       "options": [
         {
           "id": "a",
-          "text": "Any SNMP version just because it uses UDP."
+          "text": "Access to all settings even though it only needs to read information."
         },
         {
           "id": "b",
-          "text": "SNMP with default access credentials and no checks."
+          "text": "Access for any device that knows the program's name."
         },
         {
           "id": "c",
-          "text": "SNMPv3 with authentication and encryption enabled."
+          "text": "Read-only access, with an access check."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Good choice! SNMPv3 configured this way protects access and monitoring data. The rule finds an open SNMP service over UDP without confirming its version or settings."
+      "feedback": "Read-only access allows status checks without permission to change settings. Ask an adult to limit access and protect data being sent; the scan does not check these protections."
     }
   },
   "PRINTER_RAW_EXPOSED": {
@@ -545,43 +545,43 @@
     "xp": 20,
     "ro": {
       "title": "Imprimanta cu invitație",
-      "question": "Familia folosește imprimarea directă JetDirect. Cine ar trebui să poată trimite lucrări către imprimantă?",
+      "question": "Familia folosește imprimarea directă, adică trimite fișiere de pe dispozitiv la imprimantă. Cine ar trebui să poată trimite lucrări?",
       "options": [
         {
           "id": "a",
-          "text": "Orice dispozitiv, indiferent cui aparține."
+          "text": "Oricine știe numele imprimantei."
         },
         {
           "id": "b",
-          "text": "Doar dispozitivele sau serverele autorizate care trebuie să imprime."
+          "text": "Doar dispozitivele aprobate care trebuie să imprime."
         },
         {
           "id": "c",
-          "text": "Doar dispozitivele care trimit fișiere mari."
+          "text": "Toate dispozitivele musafirilor, chiar dacă aceștia nu cer să imprime."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exact! Limitarea accesului poate preveni tipăririle nedorite. Serviciul JetDirect deschis nu dovedește că imprimanta a fost folosită abuziv."
+      "feedback": "Limitarea accesului ajută la evitarea tipăririlor nedorite. Verifică setările cu un adult; funcția găsită de scanare nu arată că imprimanta a fost deja folosită fără permisiune."
     },
     "en": {
       "title": "Printing by invitation",
-      "question": "Your family uses direct JetDirect printing. Who should be able to send jobs to the printer?",
+      "question": "Your family uses direct printing, sending files from a device to the printer. Who should be able to send jobs?",
       "options": [
         {
           "id": "a",
-          "text": "Any device, whoever owns it."
+          "text": "Anyone who knows the printer name."
         },
         {
           "id": "b",
-          "text": "Only authorized devices or servers that need to print."
+          "text": "Only approved devices that need to print."
         },
         {
           "id": "c",
-          "text": "Only devices that send large files."
+          "text": "Every guest's device, even when the guest does not ask to print."
         }
       ],
       "correct_answer": "b",
-      "feedback": "Exactly! Restricting access can help prevent unwanted printing. An open JetDirect service does not prove that the printer has been misused."
+      "feedback": "Limiting access helps avoid unwanted printing. Review the settings with an adult; the feature found by the scan does not show the printer has already been used without permission."
     }
   },
   "UNKNOWN_DEVICE": {
@@ -590,43 +590,43 @@
     "xp": 20,
     "ro": {
       "title": "Detectivul dispozitivelor",
-      "question": "Scanarea găsește un port deschis, dar nici numele gazdei, nici producătorul asociat adresei MAC. Ce faci mai întâi?",
+      "question": "Scanarea nu a aflat numele sau producătorul unui dispozitiv care răspunde în rețea. Ce faci mai întâi?",
       "options": [
         {
           "id": "a",
-          "text": "Compari dispozitivul cu echipamentele cunoscute și verifici lista routerului cu proprietarul rețelei."
+          "text": "Întrebi familia și verificați lista dispozitivelor conectate."
         },
         {
           "id": "b",
-          "text": "Presupui că dispozitivul aparține unui atacator."
+          "text": "Deconectezi toate dispozitivele fără să verifici cui îi aparține cel necunoscut."
         },
         {
           "id": "c",
-          "text": "Încerci parole la întâmplare pe dispozitiv."
+          "text": "Încerci să te conectezi cu parole ghicite ca să afli ce dispozitiv este."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Corect! Lipsa informațiilor de identificare cere verificări, fără să dovedească un pericol. Proprietarul rețelei sau administratorul te poate ajuta să identifici dispozitivul."
+      "feedback": "Lipsa unui nume nu înseamnă că dispozitivul este periculos. Verifică împreună cu proprietarul rețelei și notați cui îi aparține după ce îl identificați."
     },
     "en": {
       "title": "Device detective",
-      "question": "The scan finds an open port but neither a hostname nor a vendor associated with the MAC address. What do you do first?",
+      "question": "The scan could not learn the name or maker of a device responding on the network. What do you do first?",
       "options": [
         {
           "id": "a",
-          "text": "Compare the device with known equipment and review the router's list with the network owner."
+          "text": "Ask your family and review the connected-device list."
         },
         {
           "id": "b",
-          "text": "Assume the device belongs to an attacker."
+          "text": "Disconnect every device without checking who owns the unknown one."
         },
         {
           "id": "c",
-          "text": "Try random passwords on the device."
+          "text": "Try to connect using guessed passwords to discover what the device is."
         }
       ],
       "correct_answer": "a",
-      "feedback": "Correct! Missing identification calls for checking, without proving danger. The network owner or administrator can help identify the device."
+      "feedback": "A missing name does not mean the device is dangerous. Check with the network owner and record who owns it once it is identified."
     }
   },
   "SSH_OPEN": {
@@ -635,43 +635,43 @@
     "xp": 20,
     "ro": {
       "title": "Citește indiciul corect",
-      "question": "Ce înseamnă constatarea informativă SSH_OPEN?",
+      "question": "Scanarea găsește o funcție de control de la distanță care ascunde datele trimise. Ce înseamnă prezența acestei funcții?",
       "options": [
         {
           "id": "a",
-          "text": "Cineva a ghicit deja parola."
+          "text": "Cineva s-a conectat fără permisiune, chiar dacă nu există alte dovezi."
         },
         {
           "id": "b",
-          "text": "Serviciul nu mai are nevoie de actualizări."
+          "text": "Toate setările sunt sigure și nu mai trebuie verificate niciodată."
         },
         {
           "id": "c",
-          "text": "A fost găsit un serviciu SSH deschis; configurația și accesul trebuie verificate separat."
+          "text": "Poate fi utilă; trebuie verificat cine are acces."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Bine ales! SSH oferă conexiuni criptate, dar un serviciu deschis nu confirmă o vulnerabilitate și nici că setările sunt sigure. Accesul limitat, autentificarea puternică și actualizările rămân utile."
+      "feedback": "O legătură care ascunde datele poate ajuta la administrare, dar tot are nevoie de acces limitat și parole bune. Verifică necesitatea funcției și actualizările cu un adult; simpla ei prezență nu arată un atac."
     },
     "en": {
       "title": "Read the clue correctly",
-      "question": "What does the informational SSH_OPEN finding mean?",
+      "question": "The scan finds a remote-control feature that hides data being sent. What does the presence of this feature mean?",
       "options": [
         {
           "id": "a",
-          "text": "Someone has already guessed the password."
+          "text": "Someone connected without permission even though there is no other evidence."
         },
         {
           "id": "b",
-          "text": "The service no longer needs updates."
+          "text": "Every setting is safe and never needs checking again."
         },
         {
           "id": "c",
-          "text": "An open SSH service was found; settings and access need separate checks."
+          "text": "It may be useful; who has access needs checking."
         }
       ],
       "correct_answer": "c",
-      "feedback": "Good choice! SSH provides encrypted connections, but an open service confirms neither a vulnerability nor secure settings. Restricted access, strong authentication, and updates still help."
+      "feedback": "A connection that hides data can help manage a device, but it still needs restricted access and good passwords. Check the need for the feature and updates with an adult; its presence alone does not show an attack."
     }
   }
 }
