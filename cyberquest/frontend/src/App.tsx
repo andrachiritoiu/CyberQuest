@@ -1,0 +1,82 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AppLayout } from "./components/layout/AppLayout";
+import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
+import { NAV_ITEMS } from "./config/navigation";
+import { NotificationsProvider } from "./contexts/NotificationsContext";
+import {
+  PreferencesProvider,
+  usePreferences,
+} from "./contexts/PreferencesContext";
+import { AcademyGamePreviewPage } from "./pages/AcademyGamePreviewPage";
+import { ComingSoonPage } from "./pages/ComingSoonPage";
+import { DashboardPage } from "./pages/DashboardPage";
+import { DeviceDetailsPage } from "./pages/DeviceDetailsPage";
+import { DevicesPage } from "./pages/DevicesPage";
+import { KidsAcademyPage } from "./pages/KidsAcademyPage";
+import { NotFoundPage } from "./pages/NotFoundPage";
+import { NotificationsPage } from "./pages/NotificationsPage";
+import { ScanDetailsPage } from "./pages/ScanDetailsPage";
+import { ScanHistoryPage } from "./pages/ScanHistoryPage";
+import { ScanPage } from "./pages/ScanPage";
+import { SeniorPage } from "./pages/SeniorPage";
+
+const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
+
+function LegacyEducationRedirect() {
+  const { mode } = usePreferences();
+  return (
+    <Navigate
+      to={mode === "family" ? "/academy" : "/dashboard"}
+      replace
+    />
+  );
+}
+
+export default function App() {
+  return (
+    <PreferencesProvider>
+      <BrowserRouter>
+        <NotificationsProvider>
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/education" element={<LegacyEducationRedirect />} />
+
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/scan" element={<ScanPage />} />
+              <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
+              <Route path="/devices" element={<DevicesPage />} />
+              <Route
+                path="/devices/:deviceId"
+                element={<DeviceDetailsPage />}
+              />
+              <Route path="/history" element={<ScanHistoryPage />} />
+              <Route path="/notifications" element={<NotificationsPage />} />
+
+              <Route element={<FamilyOnlyRoute />}>
+                <Route path="/academy" element={<KidsAcademyPage />} />
+                <Route
+                  path="/academy/games/:gameId"
+                  element={<AcademyGamePreviewPage />}
+                />
+              </Route>
+
+              {comingSoonRoutes.map((item) => (
+                <Route
+                  key={item.path}
+                  path={item.path}
+                  element={<ComingSoonPage titleKey={item.labelKey} />}
+                />
+              ))}
+              <Route path="*" element={<NotFoundPage />} />
+            </Route>
+
+            <Route element={<FamilyOnlyRoute />}>
+              <Route path="/senior" element={<SeniorPage />} />
+            </Route>
+          </Routes>
+        </NotificationsProvider>
+      </BrowserRouter>
+    </PreferencesProvider>
+  );
+}
