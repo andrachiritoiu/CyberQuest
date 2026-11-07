@@ -62,6 +62,15 @@ services:
   banners:
     build: ./banners
     container_name: cyberquest-banners
+    environment:
+      BANNERS_FTP_ENABLED: "${BANNERS_FTP_ENABLED:-1}"
+      BANNERS_TELNET_ENABLED: "${BANNERS_TELNET_ENABLED:-1}"
+      BANNERS_UPNP_ENABLED: "${BANNERS_UPNP_ENABLED:-1}"
+      BANNERS_SAFE_HTTP_ENABLED: "${BANNERS_SAFE_HTTP_ENABLED:-0}"
+      BANNERS_SAFE_HTTP_PORT: "${BANNERS_SAFE_HTTP_PORT:-8080}"
+    # Safe HTTP/8080 is reachable only on the lab network (not host-published).
+    expose:
+      - "8080"
     ports:
       - "${LAB_BIND_IP:-127.0.0.1}:21:21"
       - "${LAB_BIND_IP:-127.0.0.1}:2323:2323"

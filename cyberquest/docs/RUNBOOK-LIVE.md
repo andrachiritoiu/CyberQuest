@@ -166,16 +166,20 @@ Full details and actual engine results: [`lab/A7-BEFORE-AFTER.md`](../lab/A7-BEF
 ./scripts/lab-restore.sh
 ```
 
-The real engine score increases **0 -> 60** and these findings disappear:
+The real engine score increases **0 -> 55** and these findings disappear:
 
 - `HTTP_ADMIN_CLEARTEXT` — nginx admin page replaced with `CyberQuest Status`
-- `TELNET_OPEN` — banner service stopped
-- `FTP_CLEARTEXT` — banner service stopped
-- `OUTDATED_SERVICE` — banner service stopped
-- `UPNP_EXPOSED` — banner service stopped
+- `TELNET_OPEN` — Telnet/2323 listener disabled
+- `FTP_CLEARTEXT` — FTP/21 listener disabled
+- `OUTDATED_SERVICE` — FTP/21 listener disabled
+- `UPNP_EXPOSED` — UPnP/1900 listener disabled
 
-`DB_EXPOSED`, `SSH_OPEN`, and `UNKNOWN_DEVICE` remain. Existing captures
-`scan_01.xml`, `scan_02.xml`, and `scan_03.xml` are not overwritten.
+The banners container stays **running at `172.28.0.15`** with a harmless
+HTTP status listener on 8080/tcp; the device is present in both scans. The real
+comparison API reports **5 resolved** and **0 unverified** findings. Remaining
+findings are `DB_EXPOSED`, `SSH_OPEN`, and `UNKNOWN_DEVICE`. Existing captures
+`scan_01.xml`, `scan_02.xml`, and `scan_03.xml` are not overwritten, and
+`lab/before.xml` is not modified.
 
 ## Hotspot (A2)
 
