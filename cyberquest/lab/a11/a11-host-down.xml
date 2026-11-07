@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- A11 SYNTHETIC FIXTURE, not a real Nmap capture: a host reported down with no open ports. -->
+<nmaprun scanner="nmap" args="nmap -sS -n -sV 198.51.100.12" start="1700000200" version="7.98" xmloutputversion="1.05">
+  <host starttime="1700000200" endtime="1700000210">
+    <status state="down" reason="no-response"/>
+    <address addr="198.51.100.12" addrtype="ipv4"/>
+    <ports><extraports state="filtered" count="1000"/></ports>
+  </host>
+  <runstats><finished time="1700000210" timestr="Tue Nov 14 22:16:50 2023"/><hosts up="0" down="1" total="1"/></runstats>
+</nmaprun>
