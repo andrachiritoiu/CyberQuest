@@ -1,0 +1,182 @@
+# CyberQuest API
+
+Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JSON sunt în `snake_case`.
+
+> **Stare:** importul, lista și detaliul scanărilor sunt **reale**: parser-ul lui B, cele 15 reguli
+> oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
+> `most_dangerous` / `first_fix_code` sunt o alegere **provizorie** până la B6; `network` și `type` sunt încă `null`.
+> Compare, trace și notificările sunt încă mock (marcate *(mock)*; compare și trace au în plus `"mock": true`).
+> Guardrail-ul folosește `ScopeGuard` real, pe o rețea mock (`192.168.1.0/24`, SSID `RSH-12`).
+>
+> **Pentru UI cu date complete:** porniți cu profilul `dev`. Dacă istoricul e gol, se încarcă două scanări
+> demonstrative (60 → 100, 3 findings rezolvate).
+
+## Reguli pentru client (D)
+
+1. **Orice `POST`/`PUT`/`DELETE` pe `/api/**` trimite antetul `X-CyberQuest-Confirm: 1`.**
+   Fără el: `403 CONFIRM_HEADER_REQUIRED`. (Protecție CSRF, nu confirmarea utilizatorului.)
+2. Cererile vin de pe aceeași origine. În dezvoltare, Vite pe `localhost:5173` este permis doar cu
+   profilul `dev` (vezi mai jos) sau prin proxy `/api` → `http://127.0.0.1:8080`.
+3. Tot textul care vine din scanări (`hostname`, `title`, `evidence`, `file`...) este **nesigur**:
+   se afișează doar ca text, fără `dangerouslySetInnerHTML`. Mock-ul are intenționat
+   `"hostname": "<b>evil</b>"` ca să testați asta.
+4. Câmpurile pot fi `null` (ex. `most_dangerous` și `first_fix_code` când scorul e 100).
+
+## Formatul erorilor
+
+Toate erorile, inclusiv 404 și refuzurile de securitate:
+
+```json
+{ "error_code": "PARSE_ERROR", "message_ro": "…", "message_en": "…" }
+```
+
+| HTTP | `error_code` | Când |
+|---|---|---|
+| 400 | `BAD_REQUEST` | JSON stricat, id nenumeric |
+| 400 | `FILE_REQUIRED` | import fără fișier |
+| 400 | `INVALID_TARGET`, `IPV6_NOT_SUPPORTED`, `TOO_LARGE`, `CONFIRM_REQUIRED` | guardrail: cerere greșită |
+| 400 | `SAME_SCAN`, `INVALID_CODE`, `INVALID_PREFERENCE` | validări |
+| 403 | `PUBLIC_IP`, `RESERVED_IP`, `OUT_OF_SCOPE`, `NOT_TEAM_HOTSPOT` | guardrail: țintă nepermisă |
+| 403 | `FORBIDDEN_HOST`, `FORBIDDEN_ORIGIN`, `CONFIRM_HEADER_REQUIRED` | filtrul localhost |
+| 404 | `NOT_FOUND` | scanare sau rută inexistentă |
+| 405 | `METHOD_NOT_ALLOWED` | |
+| 413 | `FILE_TOO_LARGE` | fișier > 10 MB |
+| 415 | `UNSUPPORTED_MEDIA_TYPE` | |
+| 422 | `PARSE_ERROR` | fișierul nu e nmap XML valid (ex. V7) |
+| 500 | `INTERNAL_ERROR` | orice altceva, fără stack trace |
+| 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă (`/api/reports/{id}`, `/api/ask`) |
+
+Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
+
+## Endpoint-uri
+
+### `GET /api/network/info`
+
+```json
+{ "interface_name": "wlan0", "local_ip": "192.168.1.42", "subnet": "192.168.1.0/24",
+  "gateway": "192.168.1.1", "ssid": "RSH-12", "is_team_hotspot": true }
+```
+
+### `POST /api/scans/import`
+
+`multipart/form-data`, câmpul `file`. Răspuns `201` cu scanarea (forma de la `GET /api/scans/{id}`).
+Erori: `422 PARSE_ERROR` (XML stricat, gol, alt document decât `nmaprun`, DOCTYPE cu entități),
+`413 FILE_TOO_LARGE`, `400 FILE_REQUIRED`. Un fișier refuzat nu se salvează; următorul import merge normal.
+
+### `POST /api/scans/live`
+
+Corp: `{ "target": "192.168.1.0/24", "confirm": true }`.
+Răspuns `202`: `{ "scan_id": 1, "status": "running", "target": "192.168.1.0/24" }`.
+UI-ul face apoi polling pe `GET /api/scans/{scan_id}` până când `status` ≠ `running`.
+Până la C8, scanarea se creează în istoric și devine imediat `failed` cu `error: "LIVE_SCAN_NOT_READY"`.
+Refuzuri: vezi tabelul de erori (codurile guardrail).
+
+Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fără nume de gazdă) →
+nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID `RSH-<număr>` → `confirm: true`.
+
+### `GET /api/scans`
+
+Cele mai noi primele:
+
+```json
+[ { "scan_id": 2, "file": "lab_after.xml", "network_score": 100,
+    "created_at": "2026-11-07T12:00:00Z", "source": "import", "status": "done" } ]
+```
+
+`source`: `import` | `live`. `status`: `running` | `done` | `failed`.
+
+### `GET /api/scans/{id}`
+
+```json
+{
+  "scan_id": 1, "status": "done", "source": "import", "file": "lab_before.xml",
+  "network": "192.168.1.0/24", "created_at": "…", "network_score": 60,
+  "most_dangerous": { "ip": "192.168.1.1", "code": "TELNET_OPEN" },
+  "first_fix_code": "TELNET_OPEN",
+  "devices": [ { "ip": "…", "mac_masked": "AA:BB:CC:xx:xx:xx", "vendor": "…", "hostname": "…", "type": "router",
+                 "ports": [ { "port": 80, "protocol": "tcp", "state": "open", "service": "http",
+                              "product": "nginx", "version": "1.18", "title": "Admin Login", "tunnel": null } ] } ],
+  "findings": [ { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN",
+                  "severity": "high", "points": 20, "evidence_id": "TELNET_OPEN:11:192.168.1.1:3:tcp:23",
+                  "evidence_line": null, "evidence": "state=open; service=telnet" } ]
+}
+```
+
+- `severity`: `high` | `medium` | `low` | `info` (litere mici, ca în `findings.csv` din brief).
+- Port: `version` = versiunea serviciului nmap, `title` = `http-title`, `tunnel` = ex. `ssl` (HTTPS).
+- Ordinea e mereu aceeași: dispozitive după IP numeric; findings după IP, port, protocol, cod.
+  Pentru lista „după risc” sortați în UI după `points`.
+- `most_dangerous` și `first_fix_code` vin din backend, nu se calculează în UI. Sunt `null` când nu există
+  niciun finding cu puncte (ex. doar `SSH_OPEN`). Alegerea provizorie (până la B6): dispozitivul cu cele mai
+  multe puncte pierdute; primul pas = finding-ul lui cu cele mai multe puncte.
+- `evidence_line` este `null` până la Scan Trace (C7).
+
+Răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
+altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
+Cât timp `status` este `running`, `devices` și `findings` sunt liste goale și `network_score` este `null`.
+
+### `GET /api/scans/{id}/compare/{other}` *(mock)*
+
+```json
+{ "before_scan_id": 1, "after_scan_id": 2, "score_before": 60, "score_after": 100, "score_delta": 40,
+  "devices_new": [], "devices_gone": [], "devices_possible_change": [],
+  "ports_opened": [], "ports_closed": [ { "ip": "…", "port": 23, "protocol": "tcp", "service": "telnet" } ],
+  "findings_resolved": [ { "ip": "…", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20 } ],
+  "findings_new": [] }
+```
+
+`devices_possible_change`: același IP, dar vendor/hostname diferit (nu presupunem că e același dispozitiv).
+
+### `GET /api/scans/{id}/trace` *(mock)*
+
+`steps`: 6 etape, în ordine: `start`, `xml_read`, `rules`, `score`, `history_compared`, `report`,
+fiecare cu `ts` și `detail`. `findings`: `evidence_id`, `code`, `ip`, `port`, `protocol`, `evidence_line`, `evidence`.
+
+### `GET /api/findings/{code}/explanation?lang=ro|en`
+
+Din `content/explanations.json` (E). Dacă textul lipsește: `"fallback": true` cu un text generic.
+
+```json
+{ "code": "TELNET_OPEN", "lang": "ro", "title": "…", "explanation": "…",
+  "steps": ["…"], "references": ["…"], "fallback": false }
+```
+
+### `GET /api/notifications` *(mock)* · `POST /api/notifications/{id}/read` → `204`
+
+```json
+[ { "id": 2, "scan_id": 1, "event_type": "HIGH_FINDING", "subject_key": "192.168.1.1|TELNET_OPEN|23|tcp",
+    "severity": "high", "category": "risk", "read": false, "created_at": "…",
+    "message_ro": "…", "message_en": "…" } ]
+```
+
+`event_type`: `SCORE_BELOW_THRESHOLD`, `NEW_DEVICE`, `NEW_PORT`, `HIGH_FINDING`, `FINDING_RESOLVED`.
+
+### `GET /api/preferences` · `PUT /api/preferences` *(în memorie până la C13)*
+
+```json
+{ "notification_threshold": 70, "mode": "family", "language": "ro" }
+```
+
+`PUT` acceptă câmpuri parțiale. `mode`: `family` | `enterprise`. `language`: `ro` | `en`.
+
+### `DELETE /api/history?confirm=true` → `204` (șterge tot istoricul din SQLite)
+
+Fără `confirm=true`: `400 CONFIRM_REQUIRED`.
+
+### `GET /api/reports/{id}` · `POST /api/ask` → `501 NOT_IMPLEMENTED` (C9, E6)
+
+## Pornire
+
+```bash
+./mvnw -q test                                   # toate testele
+./mvnw -q -DskipTests install                    # construiește app/target/cyberquest.jar
+java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar
+# cu Vite pe 5173:
+java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar --spring.profiles.active=dev   # + date demo
+```
+
+Verificare offline a guardrail-ului (verificarea live nr. 4):
+
+```bash
+java -cp engine/target/classes ro.cyberquest.engine.guard.GuardCheckCommand 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-12 --confirm
+```

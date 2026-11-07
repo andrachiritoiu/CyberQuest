@@ -1,0 +1,24 @@
+{
+  "before_scan_id": 1,
+  "after_scan_id": 2,
+  "score_before": 60,
+  "score_after": 100,
+  "score_delta": 40,
+  "devices_new": [],
+  "devices_gone": [
+    { "ip": "192.168.1.77", "hostname": "<b>evil</b>", "vendor": null }
+  ],
+  "devices_possible_change": [],
+  "ports_opened": [],
+  "ports_closed": [
+    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "service": "telnet" },
+    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "service": "http" },
+    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "service": "microsoft-ds" }
+  ],
+  "findings_resolved": [
+    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20 },
+    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "code": "HTTP_ADMIN_CLEARTEXT", "severity": "medium", "points": 10 },
+    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "code": "SMB_EXPOSED", "severity": "medium", "points": 10 }
+  ],
+  "findings_new": []
+}

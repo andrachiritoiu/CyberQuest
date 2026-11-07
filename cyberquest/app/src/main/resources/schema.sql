@@ -1,0 +1,79 @@
+CREATE TABLE IF NOT EXISTS scans (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    file              TEXT,
+    network           TEXT,
+    status            TEXT    NOT NULL,
+    network_score     INTEGER,
+    most_dangerous_ip TEXT,
+    first_fix_code    TEXT,
+    source            TEXT    NOT NULL,
+    error             TEXT,
+    raw_xml           TEXT,
+    result_json       TEXT,
+    created_at        TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS devices (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    scan_id     INTEGER NOT NULL REFERENCES scans (id) ON DELETE CASCADE,
+    ip          TEXT    NOT NULL,
+    hostname    TEXT,
+    vendor      TEXT,
+    mac_masked  TEXT,
+    device_type TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_devices_scan ON devices (scan_id);
+
+CREATE TABLE IF NOT EXISTS ports (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id INTEGER NOT NULL REFERENCES devices (id) ON DELETE CASCADE,
+    port      INTEGER NOT NULL,
+    protocol  TEXT,
+    state     TEXT,
+    service   TEXT,
+    product   TEXT,
+    version   TEXT,
+    title     TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_ports_device ON ports (device_id);
+
+CREATE TABLE IF NOT EXISTS findings (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    scan_id       INTEGER NOT NULL REFERENCES scans (id) ON DELETE CASCADE,
+    device_ip     TEXT    NOT NULL,
+    code          TEXT    NOT NULL,
+    port          INTEGER,
+    protocol      TEXT,
+    severity      TEXT    NOT NULL,
+    points        INTEGER NOT NULL,
+    evidence_id   TEXT,
+    evidence_line INTEGER,
+    evidence_json TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_findings_scan ON findings (scan_id);
+
+CREATE TABLE IF NOT EXISTS notifications (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    scan_id     INTEGER NOT NULL,
+    event_type  TEXT    NOT NULL,
+    subject_key TEXT    NOT NULL,
+    severity    TEXT,
+    category    TEXT,
+    read        INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT    NOT NULL,
+    UNIQUE (scan_id, event_type, subject_key)
+);
+
+CREATE TABLE IF NOT EXISTS audit_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    scan_id     INTEGER NOT NULL REFERENCES scans (id) ON DELETE CASCADE,
+    step        TEXT    NOT NULL,
+    ts          TEXT    NOT NULL,
+    detail_json TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_audit_scan ON audit_events (scan_id);
+
+CREATE TABLE IF NOT EXISTS preferences (
+    key   TEXT PRIMARY KEY,
+    value TEXT
+);
