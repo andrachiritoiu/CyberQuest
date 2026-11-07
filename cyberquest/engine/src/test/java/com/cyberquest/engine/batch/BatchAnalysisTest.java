@@ -19,6 +19,7 @@ import java.util.Objects;
 /** Synthetic local examples only; these are not official validation fixtures. */
 public final class BatchAnalysisTest {
     private static int passed;
+    private static int skipped;
 
     public static void main(String[] args) throws Exception {
         Files.createDirectories(Path.of("target"));
@@ -32,7 +33,7 @@ public final class BatchAnalysisTest {
         run("unreadable XML entry emits ERROR", BatchAnalysisTest::unreadable);
         run("empty input directory emits headers only", BatchAnalysisTest::empty);
         run("CSV escapes comma, quote, CR, LF and Unicode filenames", BatchAnalysisTest::escaping);
-        run("stable file, device and numeric port ordering", BatchAnalysisTest::ordering);
+        run("stable file, numeric IP and numeric port ordering", BatchAnalysisTest::ordering);
         run("repeated CLI exports are byte-identical", BatchAnalysisTest::repeatability);
         run("input directory selection is nonrecursive and XML-only", BatchAnalysisTest::selection);
         run("existing output symlink and hard link cannot overwrite XML", BatchAnalysisTest::links);
@@ -40,7 +41,7 @@ public final class BatchAnalysisTest {
         run("CLI reports usage and fatal path errors", BatchAnalysisTest::cliErrors);
         run("synthetic end-to-end XML to official CSV", BatchAnalysisTest::endToEnd);
         run("protocol-distinct findings retain separate official rows", BatchAnalysisTest::protocolRows);
-        System.out.println("Passed " + passed + " batch/scoring/CSV test groups (synthetic inputs).");
+        System.out.println("Passed " + passed + " batch/scoring/CSV test groups (synthetic inputs), skipped " + skipped + ".");
     }
 
     private static void scoring(Path root) {
@@ -79,16 +80,16 @@ public final class BatchAnalysisTest {
         Path input = input(root);
         Files.writeString(input.resolve("scan.xml"), scan(host("192.0.2.1", true, portXml(2323, "open", "telnet"))));
         export(input, root.resolve("out"));
-        equal("file,ip,port,finding_code,severity\r\nscan.xml,192.0.2.1,2323,TELNET_OPEN,high\r\n", findings(root));
-        equal("file,network_score\r\nscan.xml,80\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\nscan.xml,192.0.2.1,2323,TELNET_OPEN,high\n", findings(root));
+        equal("file,network_score\nscan.xml,80\n", scores(root));
     }
 
     private static void unknown(Path root) throws Exception {
         Path input = input(root);
         Files.writeString(input.resolve("unknown.xml"), scan(host("2001:db8::1", false, portXml(6000, "open", "unrecognized"))));
         export(input, root.resolve("out"));
-        equal("file,ip,port,finding_code,severity\r\nunknown.xml,2001:db8::1,,UNKNOWN_DEVICE,low\r\n", findings(root));
-        equal("file,network_score\r\nunknown.xml,95\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\nunknown.xml,2001:db8::1,,UNKNOWN_DEVICE,low\n", findings(root));
+        equal("file,network_score\nunknown.xml,95\n", scores(root));
     }
 
     private static void malformed(Path root) throws Exception {
@@ -101,33 +102,40 @@ public final class BatchAnalysisTest {
         equal(List.of(), results.getFirst().devices());
         require(results.getFirst().error() != null);
         new OfficialCsvExporter().write(results, root.resolve("out"));
-        equal("file,network_score\r\na-broken.xml,ERROR\r\nz-good.xml,80\r\n", scores(root));
-        equal("file,ip,port,finding_code,severity\r\nz-good.xml,192.0.2.1,23,TELNET_OPEN,high\r\n", findings(root));
+        equal("file,network_score\na-broken.xml,ERROR\nz-good.xml,80\n", scores(root));
+        equal("file,ip,port,finding_code,severity\nz-good.xml,192.0.2.1,23,TELNET_OPEN,high\n", findings(root));
     }
 
     private static void unreadable(Path root) throws Exception {
         Path input = input(root);
-        Files.createSymbolicLink(input.resolve("missing.xml"), input.resolve("does-not-exist"));
+        symlinkOrSkip(input.resolve("missing.xml"), input.resolve("does-not-exist"));
         Files.writeString(input.resolve("valid.xml"), "<nmaprun/>");
         export(input, root.resolve("out"));
-        equal("file,network_score\r\nmissing.xml,ERROR\r\nvalid.xml,100\r\n", scores(root));
-        equal("file,ip,port,finding_code,severity\r\n", findings(root));
+        equal("file,network_score\nmissing.xml,ERROR\nvalid.xml,100\n", scores(root));
+        equal("file,ip,port,finding_code,severity\n", findings(root));
     }
 
     private static void empty(Path root) throws Exception {
         export(input(root), root.resolve("out"));
-        equal("file,ip,port,finding_code,severity\r\n", findings(root));
-        equal("file,network_score\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\n", findings(root));
+        equal("file,network_score\n", scores(root));
     }
 
     private static void escaping(Path root) throws Exception {
         Path input = input(root);
         String name = "a,\"șcan\r\nname.xml";
-        Files.writeString(input.resolve(name), scan(host("192.0.2.1", true, portXml(21, "open", "ftp"))));
-        export(input, root.resolve("out"));
         String quoted = "\"a,\"\"șcan\r\nname.xml\"";
-        equal("file,ip,port,finding_code,severity\r\n" + quoted + ",192.0.2.1,21,FTP_CLEARTEXT,medium\r\n", findings(root));
-        equal("file,network_score\r\n" + quoted + ",90\r\n", scores(root));
+        try {
+            Files.writeString(input.resolve(name), scan(host("192.0.2.1", true, portXml(21, "open", "ftp"))));
+        } catch (java.nio.file.InvalidPathException | java.io.IOException windowsForbidsName) {
+            // Windows nu permite " CR LF in nume de fisier; pastram virgula si diacriticele.
+            name = "a,șcan name.xml";
+            quoted = "\"a,șcan name.xml\"";
+            Files.writeString(input.resolve(name), scan(host("192.0.2.1", true, portXml(21, "open", "ftp"))));
+        }
+        export(input, root.resolve("out"));
+        equal("file,ip,port,finding_code,severity\n" + quoted + ",192.0.2.1,21,FTP_CLEARTEXT,medium\n", findings(root));
+        equal("file,network_score\n" + quoted + ",90\n", scores(root));
     }
 
     private static void ordering(Path root) throws Exception {
@@ -135,16 +143,18 @@ public final class BatchAnalysisTest {
         Files.writeString(input.resolve("z.xml"), scan(host("192.0.2.2", true, portXml(23, "open", "telnet"))));
         Files.writeString(input.resolve("a.xml"), scan(
                 host("192.0.2.2", true, portXml(100, "open", "telnet") + portXml(9, "open", "telnet"))
+                + host("192.0.2.10", true, portXml(23, "open", "telnet"))
                 + host("192.0.2.1", true, portXml(23, "open", "telnet"))));
         var results = new ArrayList<>(new BatchAnalyzer().analyze(input));
         Collections.reverse(results);
         new OfficialCsvExporter().write(results, root.resolve("out"));
-        equal("file,ip,port,finding_code,severity\r\n"
-                + "a.xml,192.0.2.1,23,TELNET_OPEN,high\r\n"
-                + "a.xml,192.0.2.2,9,TELNET_OPEN,high\r\n"
-                + "a.xml,192.0.2.2,100,TELNET_OPEN,high\r\n"
-                + "z.xml,192.0.2.2,23,TELNET_OPEN,high\r\n", findings(root));
-        equal("file,network_score\r\na.xml,40\r\nz.xml,80\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\n"
+                + "a.xml,192.0.2.1,23,TELNET_OPEN,high\n"
+                + "a.xml,192.0.2.2,9,TELNET_OPEN,high\n"
+                + "a.xml,192.0.2.2,100,TELNET_OPEN,high\n"
+                + "a.xml,192.0.2.10,23,TELNET_OPEN,high\n"
+                + "z.xml,192.0.2.2,23,TELNET_OPEN,high\n", findings(root));
+        equal("file,network_score\na.xml,20\nz.xml,80\n", scores(root));
     }
 
     private static void repeatability(Path root) throws Exception {
@@ -174,7 +184,7 @@ public final class BatchAnalysisTest {
         Path source = input.resolve("original.xml");
         Files.writeString(source, xml);
         Path output = Files.createDirectory(root.resolve("out"));
-        Files.createSymbolicLink(output.resolve("findings.csv"), source);
+        symlinkOrSkip(output.resolve("findings.csv"), source);
         Files.createLink(output.resolve("scores.csv"), source);
         export(input, output);
         equal(xml, Files.readString(source));
@@ -189,7 +199,7 @@ public final class BatchAnalysisTest {
         equal(0, cli(input, input));
         equal(0, cli(input, input));
         equal(xml, Files.readString(input.resolve("scan.xml")));
-        equal("file,network_score\r\nscan.xml,100\r\n", Files.readString(input.resolve("scores.csv")));
+        equal("file,network_score\nscan.xml,100\n", Files.readString(input.resolve("scores.csv")));
     }
 
     private static void cliErrors(Path root) throws Exception {
@@ -218,13 +228,13 @@ public final class BatchAnalysisTest {
                         """) + host("192.0.2.2", false, portXml(9999, "open", "unrecognized"))));
         Files.writeString(input.resolve("truncated.xml"), "<nmaprun><host>");
         equal(0, cli(input, root.resolve("out")));
-        equal("file,ip,port,finding_code,severity\r\n"
-                + "synthetic.xml,192.0.2.1,22,SSH_OPEN,info\r\n"
-                + "synthetic.xml,192.0.2.1,2121,FTP_CLEARTEXT,medium\r\n"
-                + "synthetic.xml,192.0.2.1,2121,OUTDATED_SERVICE,high\r\n"
-                + "synthetic.xml,192.0.2.1,8081,HTTP_ADMIN_CLEARTEXT,medium\r\n"
-                + "synthetic.xml,192.0.2.2,,UNKNOWN_DEVICE,low\r\n", findings(root));
-        equal("file,network_score\r\nsynthetic.xml,55\r\ntruncated.xml,ERROR\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\n"
+                + "synthetic.xml,192.0.2.1,22,SSH_OPEN,info\n"
+                + "synthetic.xml,192.0.2.1,2121,FTP_CLEARTEXT,medium\n"
+                + "synthetic.xml,192.0.2.1,2121,OUTDATED_SERVICE,high\n"
+                + "synthetic.xml,192.0.2.1,8081,HTTP_ADMIN_CLEARTEXT,medium\n"
+                + "synthetic.xml,192.0.2.2,,UNKNOWN_DEVICE,low\n", findings(root));
+        equal("file,network_score\nsynthetic.xml,55\ntruncated.xml,ERROR\n", scores(root));
     }
 
     private static void protocolRows(Path root) throws Exception {
@@ -233,10 +243,10 @@ public final class BatchAnalysisTest {
                 portXml(2323, "open", "telnet")
                 + "<port protocol='udp' portid='2323'><state state='open'/><service name='telnet'/></port>")));
         export(input, root.resolve("out"));
-        equal("file,ip,port,finding_code,severity\r\n"
-                + "scan.xml,192.0.2.1,2323,TELNET_OPEN,high\r\n"
-                + "scan.xml,192.0.2.1,2323,TELNET_OPEN,high\r\n", findings(root));
-        equal("file,network_score\r\nscan.xml,60\r\n", scores(root));
+        equal("file,ip,port,finding_code,severity\n"
+                + "scan.xml,192.0.2.1,2323,TELNET_OPEN,high\n"
+                + "scan.xml,192.0.2.1,2323,TELNET_OPEN,high\n", findings(root));
+        equal("file,network_score\nscan.xml,60\n", scores(root));
     }
 
     private static Path input(Path root) throws Exception {
@@ -303,6 +313,9 @@ public final class BatchAnalysisTest {
             test.run(root);
             passed++;
             System.out.println("PASS: " + name);
+        } catch (Skip skip) {
+            skipped++;
+            System.out.println("SKIP: " + name + " (" + skip.getMessage() + ")");
         } finally {
             // Delete only this test's generated directory, never repository inputs.
             try (var entries = Files.walk(root)) {
@@ -310,6 +323,21 @@ public final class BatchAnalysisTest {
                     Files.delete(entry);
                 }
             }
+        }
+    }
+
+    /** Pe Windows, symlink-urile cer drepturi de administrator sau Developer Mode. */
+    private static void symlinkOrSkip(Path link, Path target) throws Exception {
+        try {
+            Files.createSymbolicLink(link, target);
+        } catch (UnsupportedOperationException | java.nio.file.FileSystemException e) {
+            throw new Skip("symlink-uri indisponibile pe acest sistem");
+        }
+    }
+
+    private static final class Skip extends RuntimeException {
+        Skip(String message) {
+            super(message);
         }
     }
 

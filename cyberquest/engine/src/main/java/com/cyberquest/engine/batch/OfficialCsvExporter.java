@@ -1,6 +1,8 @@
 package com.cyberquest.engine.batch;
 
 import com.cyberquest.engine.Finding;
+import com.cyberquest.engine.export.CsvWriter;
+import com.cyberquest.engine.export.IpOrder;
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -11,13 +13,18 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Official columns only, UTF-8 without BOM, RFC 4180 quoting and CRLF records. */
+/**
+ * Official columns only, UTF-8 without BOM, RFC 4180 quoting.
+ * Records end with "\n" (CsvWriter.EOL) on every OS: team rule for byte-identical CSVs on Windows and
+ * Ubuntu, consistent with .gitattributes (*.csv eol=lf).
+ * TODO(confirm cu B): daca expected_*.csv oficiale folosesc CRLF, se schimba doar CsvWriter.EOL.
+ */
 public final class OfficialCsvExporter {
     private static final Comparator<String> TEXT = Comparator.nullsFirst(Comparator.naturalOrder());
     private record Row(String file, String ip, Finding finding) { }
 
     /**
-     * Orders files lexically; findings by filename, textual IP, numeric port
+     * Orders files lexically; findings by filename, numeric IP (IpOrder), numeric port
      * (device-level first), code, severity, then protocol as a stable tie-break.
      * Every finding is exported, even when distinct protocols yield identical
      * visible rows because the official schema has no protocol column.
@@ -57,7 +64,7 @@ public final class OfficialCsvExporter {
             }
         }
         rows.sort(Comparator.comparing(Row::file)
-                .thenComparing(Row::ip, TEXT)
+                .thenComparing(Row::ip, IpOrder.COMPARATOR)
                 .thenComparing(row -> row.finding().port(), Comparator.nullsFirst(Comparator.naturalOrder()))
                 .thenComparing(row -> row.finding().code(), TEXT)
                 .thenComparing(row -> row.finding().severity(), TEXT)
@@ -96,6 +103,6 @@ public final class OfficialCsvExporter {
                 writer.write(field);
             }
         }
-        writer.write("\r\n");
+        writer.write(CsvWriter.EOL);
     }
 }

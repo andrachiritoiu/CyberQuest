@@ -37,9 +37,13 @@ access. Later runs can use the local Maven cache (important for the offline demo
 ## Run the application
 
 ```bash
-./mvnw -q package
-java -jar app/target/cyberquest.jar
+./mvnw -q -DskipTests install
+java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar
+# Windows PowerShell: java "-Dfile.encoding=UTF-8" -jar app\target\cyberquest.jar
 ```
+
+The app refuses to start if `file.encoding` is not UTF-8 (`spring.mandatory-file-encoding`).
+Add `--spring.profiles.active=dev` to load two demo scans into an empty history.
 
 The server deliberately binds only to localhost:
 
