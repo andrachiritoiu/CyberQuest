@@ -984,4 +984,91 @@ export const ro: Record<TranslationKey, string> = {
   "password.playAgain": "Joacă din nou",
   "password.cyberBotResults":
     "Antrenament reușit! O passfrază lungă și unică este un obicei puternic.",
+
+  "senior.home.title": "Cu ce ai nevoie de ajutor?",
+  "senior.home.subtitle": "Alege una dintre cele trei opțiuni de mai jos.",
+  "senior.home.action.message.title": "Am primit un mesaj suspect",
+  "senior.home.action.message.description":
+    "Învață cum să verifici în siguranță un mesaj suspect.",
+  "senior.message.pageSubtitle":
+    "Acest instrument nu este încă disponibil. Când va fi gata, va explica modul sigur de verificare a unui mesaj.",
+  "senior.home.action.network.title": "Este rețeaua mea sigură?",
+  "senior.home.action.network.description":
+    "Vezi un rezumat simplu al rețelei casei.",
+  "senior.home.action.learn.title":
+    "Învață să te protejezi online",
+  "senior.home.action.learn.description":
+    "Lecții simple despre înșelăciuni și parole.",
+  "senior.page.backHome": "Înapoi la Modul senior",
+  "senior.network.pageSubtitle":
+    "O privire simplă asupra rețelei casei tale.",
+  "senior.network.simpleSafe": "Rețeaua ta pare în siguranță.",
+  "senior.network.simpleAttention":
+    "Rețeaua ta are nevoie de puțină atenție.",
+  "senior.network.simpleCritical":
+    "Rețeaua ta are nevoie de ajutor curând.",
+  "senior.network.statusUnavailable":
+    "Scanarea nu a oferit o evaluare de siguranță.",
+  "senior.network.heading": "Rețeaua casei tale",
+  "senior.network.safetyScore":
+    "Scor de siguranță: {score} din 100",
+  "senior.network.scanTime": "Ultima verificare: {time}",
+  "senior.network.devicesLabel": "Dispozitive",
+  "senior.network.problemsLabel": "Probleme găsite",
+  "senior.network.devicesFoundOne": "1 dispozitiv găsit",
+  "senior.network.devicesFoundOther": "{count} dispozitive găsite",
+  "senior.network.problemsFoundOne":
+    "1 problemă de securitate găsită",
+  "senior.network.problemsFoundOther":
+    "{count} probleme de securitate găsite",
+  "senior.network.devicesAttentionOne":
+    "1 dispozitiv poate avea nevoie de o verificare.",
+  "senior.network.devicesAttentionOther":
+    "{count} dispozitive pot avea nevoie de o verificare.",
+  "senior.network.recommendedTitle": "Ce recomandăm",
+  "senior.network.noAction":
+    "Nu există o problemă specifică de rezolvat acum.",
+  "senior.network.seeWhatToDo": "Vezi ce ar trebui să fac",
+  "senior.network.checkAgain": "Verifică din nou rețeaua",
+  "senior.network.simpleNote":
+    "Acest rezumat folosește ultima scanare a rețelei. Nu îți arată adrese tehnice.",
+  "senior.network.runningTitle":
+    "Verificarea rețelei este încă în curs",
+  "senior.network.failedTitle":
+    "Verificarea rețelei nu s-a încheiat",
+  "senior.message.comingSoonTitle":
+    "Verificatorul de mesaje nu este încă disponibil",
+  "senior.learn.title":
+    "Lecții simple pentru siguranța online",
+  "senior.learn.subtitle":
+    "Citește un sfat pe rând. Nu este nevoie să reții totul deodată.",
+  "senior.learn.tip": "Sfatul {number}",
+  "senior.learn.moreComing":
+    "Mai multe lecții vor apărea în curând.",
+  "senior.guide.title": "Să îmbunătățim siguranța rețelei",
+  "senior.guide.problemTitle": "Problema",
+  "senior.guide.problemFallback": "O problemă de securitate",
+  "senior.guide.deviceType": "Acesta este {type}.",
+  "senior.guide.stepProgress": "Pasul {current} din {total}",
+  "senior.guide.progressLabel": "Progresul ghidului",
+  "senior.guide.back": "Înapoi",
+  "senior.guide.next": "Pasul următor",
+  "senior.guide.finish": "Finalizează",
+  "senior.guide.exit": "Ieși din ghid",
+  "senior.guide.sourceBackend":
+    "Acești pași provin din ghidul CyberQuest pentru această problemă.",
+  "senior.guide.sourceScan":
+    "Scanarea a oferit această recomandare. S-ar putea să ai nevoie de ajutorul cuiva care cunoaște dispozitivul.",
+  "senior.guide.noSteps":
+    "Scanarea nu a oferit un ghid pas cu pas pentru această problemă.",
+  "senior.guide.doneTitle":
+    "Ai terminat de citit pașii recomandați.",
+  "senior.guide.doneBody":
+    "Rulează o nouă scanare pentru a verifica dacă problema mai există.",
+  "senior.guide.rescan": "Verifică din nou rețeaua",
+  "senior.guide.backOverview": "Înapoi la rezumatul rețelei",
+  "senior.guide.notFoundTitle":
+    "Nu am găsit această problemă",
+  "senior.guide.notFoundBody":
+    "Problema nu apare în scanarea selectată. Reîntoarce-te la rezumatul rețelei și încearcă din nou.",
 };

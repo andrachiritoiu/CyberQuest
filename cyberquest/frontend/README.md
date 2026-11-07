@@ -20,7 +20,7 @@ In another terminal:
 ```bash
 cd cyberquest/frontend
 npm install --legacy-peer-deps
-VITE_USE_MOCKS=false npm run dev
+npm run dev
 ```
 
 `--legacy-peer-deps` works around the npm peer graph failure encountered with this
@@ -40,10 +40,10 @@ expired sessions do not produce fake logins. Passwords/tokens are never written 
 browser storage. Shared authentication components are under `src/auth/`; auth CSS
 is scoped to `.cq-auth` to preserve the existing dashboard styles and themes.
 
-With `VITE_USE_MOCKS=false` the dashboard uses actual backend scan data. An empty
-history is expected until XML is imported or a real authorized scan runs. For
-production, build with `VITE_USE_MOCKS=false npm run build`; serve built files via
-the backend as described by the team's existing packaging workflow.
+The dashboard uses actual backend scan data; no bundled mock scans remain. An
+empty history is expected until XML is imported or a real authorized scan runs.
+For production, build with `npm run build` and serve the built files via the
+backend as described by the team's existing packaging workflow.
 
 ## Verify
 

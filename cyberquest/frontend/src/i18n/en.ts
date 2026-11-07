@@ -951,4 +951,87 @@ export const en = {
   "password.playAgain": "Play again",
   "password.cyberBotResults":
     "Great training! A long, unique passphrase is a strong habit.",
+
+  "senior.home.title": "What would you like help with?",
+  "senior.home.subtitle": "Choose one of the three options below.",
+  "senior.home.action.message.title": "I received a suspicious message",
+  "senior.home.action.message.description":
+    "Learn how to check a suspicious message safely.",
+  "senior.message.pageSubtitle":
+    "This tool is not ready yet. When it is available, it will explain how to check a message safely.",
+  "senior.home.action.network.title": "Is my network safe?",
+  "senior.home.action.network.description":
+    "See a simple summary of your home network.",
+  "senior.home.action.learn.title": "Learn how to stay safe online",
+  "senior.home.action.learn.description":
+    "Simple lessons about scams and passwords.",
+  "senior.page.backHome": "Back to Senior Home",
+  "senior.network.pageSubtitle":
+    "A simple look at your home network.",
+  "senior.network.simpleSafe": "Your network looks safe.",
+  "senior.network.simpleAttention":
+    "Your network needs a little attention.",
+  "senior.network.simpleCritical":
+    "Your network needs help soon.",
+  "senior.network.statusUnavailable":
+    "The scan did not give a safety rating.",
+  "senior.network.heading": "Your home network",
+  "senior.network.safetyScore":
+    "Safety score: {score} out of 100",
+  "senior.network.scanTime": "Last check: {time}",
+  "senior.network.devicesLabel": "Devices",
+  "senior.network.problemsLabel": "Problems found",
+  "senior.network.devicesFoundOne": "1 device found",
+  "senior.network.devicesFoundOther": "{count} devices found",
+  "senior.network.problemsFoundOne": "1 security problem found",
+  "senior.network.problemsFoundOther":
+    "{count} security problems found",
+  "senior.network.devicesAttentionOne":
+    "1 device may need a check.",
+  "senior.network.devicesAttentionOther":
+    "{count} devices may need a check.",
+  "senior.network.recommendedTitle": "What we recommend",
+  "senior.network.noAction":
+    "There is no specific problem to fix right now.",
+  "senior.network.seeWhatToDo": "See what I should do",
+  "senior.network.checkAgain": "Check my network again",
+  "senior.network.simpleNote":
+    "This summary uses your latest network check. It does not show technical addresses.",
+  "senior.network.runningTitle":
+    "Your network check is still running",
+  "senior.network.failedTitle":
+    "Your network check did not finish",
+  "senior.message.comingSoonTitle":
+    "The message checker is not available yet",
+  "senior.learn.title":
+    "Simple lessons for staying safe online",
+  "senior.learn.subtitle":
+    "Read one tip at a time. You do not need to remember everything at once.",
+  "senior.learn.tip": "Tip {number}",
+  "senior.learn.moreComing": "More lessons are coming soon.",
+  "senior.guide.title": "Let's improve your network safety",
+  "senior.guide.problemTitle": "The problem",
+  "senior.guide.problemFallback": "A security problem",
+  "senior.guide.deviceType": "This is your {type}.",
+  "senior.guide.stepProgress": "Step {current} of {total}",
+  "senior.guide.progressLabel": "Guide progress",
+  "senior.guide.back": "Back",
+  "senior.guide.next": "Next step",
+  "senior.guide.finish": "Finish",
+  "senior.guide.exit": "Exit guide",
+  "senior.guide.sourceBackend":
+    "These steps come from CyberQuest's guidance for this problem.",
+  "senior.guide.sourceScan":
+    "The scan provided this recommendation. You may need help from someone who knows this device.",
+  "senior.guide.noSteps":
+    "The scan did not provide a step-by-step guide for this problem.",
+  "senior.guide.doneTitle":
+    "You have finished reading the recommended steps.",
+  "senior.guide.doneBody":
+    "Run another scan to check whether the problem is still present.",
+  "senior.guide.rescan": "Check my network again",
+  "senior.guide.backOverview": "Back to network overview",
+  "senior.guide.notFoundTitle": "We could not find that problem",
+  "senior.guide.notFoundBody":
+    "The problem is not in the selected scan. Return to the network summary and try again.",
 } as const;

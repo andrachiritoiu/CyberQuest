@@ -25,7 +25,11 @@ import { PhishingDetectivePage } from "./pages/PhishingDetectivePage";
 import { ScanDetailsPage } from "./pages/ScanDetailsPage";
 import { ScanHistoryPage } from "./pages/ScanHistoryPage";
 import { ScanPage } from "./pages/ScanPage";
-import { SeniorPage } from "./pages/SeniorPage";
+import { SeniorGuidePage } from "./pages/SeniorGuidePage";
+import { SeniorHomePage } from "./pages/SeniorHomePage";
+import { SeniorLearnPage } from "./pages/SeniorLearnPage";
+import { SeniorMessagePage } from "./pages/SeniorMessagePage";
+import { SeniorNetworkPage } from "./pages/SeniorNetworkPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
@@ -112,7 +116,11 @@ function Workspace() {
         </Route>
 
         <Route element={<FamilyOnlyRoute />}>
-          <Route path="/senior" element={<SeniorPage />} />
+          <Route path="/senior" element={<SeniorHomePage />} />
+          <Route path="/senior/network" element={<SeniorNetworkPage />} />
+          <Route path="/senior/guide" element={<SeniorGuidePage />} />
+          <Route path="/senior/message" element={<SeniorMessagePage />} />
+          <Route path="/senior/learn" element={<SeniorLearnPage />} />
         </Route>
       </Routes>
     </NotificationsProvider>

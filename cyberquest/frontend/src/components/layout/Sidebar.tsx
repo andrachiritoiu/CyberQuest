@@ -1,11 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
-import {
-  Building2,
-  ShieldCheck,
-  Sparkles,
-  Users,
-  X,
-} from "lucide-react";
+import { Building2, ShieldCheck, Users, X } from "lucide-react";
 import { getNavItems } from "../../config/navigation";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
@@ -119,26 +113,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         </ul>
       </nav>
 
-      <div className="border-t border-line/60 p-3">
-        <div className="rounded-2xl border border-line/70 bg-gradient-to-br from-aqua-400/10 via-night-800/40 to-violette-500/10 p-4">
-          <div className="flex items-center gap-2">
-            <span className="grid h-7 w-7 place-items-center rounded-lg bg-aqua-400/15 text-aqua-300">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            </span>
-            <p className="text-xs font-semibold text-ink-100">
-              {t("sidebar.demoTitle")}
-            </p>
-          </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-500">
-            {t("sidebar.demoBody")}
-          </p>
-          <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-aqua-400 cq-live-dot" />
-            <span className="h-1.5 w-1.5 rounded-full bg-violette-400" />
-            <span className="h-1.5 w-1.5 rounded-full bg-mint-400" />
-          </div>
-        </div>
-      </div>
     </div>
   );
 }
