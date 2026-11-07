@@ -1,4 +1,3 @@
-import scanFixture from "../mocks/scan.json";
 import type {
   Device,
   DeviceCategory,
@@ -15,16 +14,9 @@ import type {
   SecurityFinding,
   SecurityScore,
 } from "../types";
-import { ApiError, apiRequest, isMockDataEnabled } from "./api";
+import { ApiError, apiRequest } from "./api";
 
 type ScanFixture = Omit<ScanResult, "deviceSummary" | "findingSummary">;
-
-export type MockScanState =
-  | "completed"
-  | "running"
-  | "failed"
-  | "empty"
-  | "noDevices";
 
 /** Confirmed endpoints from cyberquest/docs/api.md. */
 export const SCAN_LIST_ENDPOINT = "/api/scans";
@@ -128,28 +120,6 @@ export interface NetworkInfoResult {
   ssid: string | null;
   isTeamHotspot: boolean;
 }
-
-const MOCK_STATES: MockScanState[] = [
-  "completed",
-  "running",
-  "failed",
-  "empty",
-  "noDevices",
-];
-const MOCK_LATENCY_MS = 450;
-const MOCK_IMPORT_DELAY_MS = 900;
-const MOCK_LIVE_START_DELAY_MS = 600;
-const MOCK_LIVE_DURATION_MS = 8000;
-const fixture = scanFixture as unknown as ScanFixture;
-
-interface MockScanEntry {
-  fixture: ScanFixture;
-  completesAt: number | null;
-}
-
-const mockScanStore = new Map<string, MockScanEntry>();
-let mockImportSequence = 0;
-let mockLiveSequence = 0;
 
 function normalizeLocalized(value: unknown): LocalizedText | null {
   if (typeof value === "string") {
@@ -299,179 +269,6 @@ export function normalizeScan(raw: ScanFixture): ScanResult {
   };
 }
 
-function readMockState(): MockScanState {
-  if (typeof window === "undefined") {
-    return "completed";
-  }
-  const requested = new URLSearchParams(window.location.search).get("mockState");
-  return MOCK_STATES.find((state) => state === requested) ?? "completed";
-}
-
-function hasExplicitMockState(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    new URLSearchParams(window.location.search).has("mockState")
-  );
-}
-
-/**
- * Builds the demo response for a lifecycle state. Only completed scans carry
- * results or a score; running/failed fixtures mirror the documented shape.
- */
-function buildMockScan(state: MockScanState): ScanFixture {
-  const base = structuredClone(fixture);
-
-  switch (state) {
-    case "running":
-      return {
-        ...base,
-        status: "running",
-        error: null,
-        score: null,
-        devices: [],
-        findings: [],
-        meta: { ...base.meta, durationSeconds: 0 },
-      };
-    case "failed":
-      return {
-        ...base,
-        status: "failed",
-        error:
-          "The scan engine could not complete the network probe before timing out.",
-        score: null,
-        devices: [],
-        findings: [],
-        meta: { ...base.meta, durationSeconds: 0 },
-      };
-    case "empty":
-      return {
-        ...base,
-        status: "completed",
-        error: null,
-        score: { value: 96, status: "secure" },
-        findings: [],
-        devices: base.devices.map((device) => ({ ...device, risk: null })),
-      };
-    case "noDevices":
-      return {
-        ...base,
-        status: "completed",
-        error: null,
-        score: null,
-        devices: [],
-        findings: [],
-      };
-    case "completed":
-      return base;
-  }
-}
-
-const V6A_SCAN_ID = "demo-v6a-2026-11-07";
-const V6B_SCAN_ID = "demo-v6b-2026-11-07";
-
-/**
- * Clearly labelled, contract-compatible V6a/V6b demonstration fixtures.
- * V6a: score 60 with three findings. V6b: score 100 with no findings.
- * Finding ids are stable across the demo so comparisons can match them.
- */
-function buildV6aFixture(): ScanFixture {
-  const base = structuredClone(fixture);
-  return {
-    ...base,
-    scan_id: V6A_SCAN_ID,
-    status: "completed",
-    error: null,
-    score: { value: 60, status: "attention" },
-    findings: structuredClone(base.findings.slice(0, 3)),
-    meta: {
-      ...base.meta,
-      scannedAt: "2026-11-07T13:30:00+02:00",
-      durationSeconds: 38,
-    },
-  };
-}
-
-function buildV6bFixture(): ScanFixture {
-  const base = structuredClone(fixture);
-  return {
-    ...base,
-    scan_id: V6B_SCAN_ID,
-    status: "completed",
-    error: null,
-    score: { value: 100, status: "secure" },
-    findings: [],
-    devices: base.devices.map((device) => ({ ...device, risk: "safe" })),
-    meta: {
-      ...base.meta,
-      scannedAt: "2026-11-07T14:10:00+02:00",
-      durationSeconds: 35,
-    },
-  };
-}
-
-function seedMockStore() {
-  if (mockScanStore.size === 0) {
-    mockScanStore.set(fixture.scan_id, {
-      fixture: structuredClone(fixture),
-      completesAt: null,
-    });
-    mockScanStore.set(V6A_SCAN_ID, {
-      fixture: buildV6aFixture(),
-      completesAt: null,
-    });
-    mockScanStore.set(V6B_SCAN_ID, {
-      fixture: buildV6bFixture(),
-      completesAt: null,
-    });
-  }
-}
-
-function nowIso(): string {
-  return new Date().toISOString();
-}
-
-/** Advances a simulated live scan to completed once its timer elapses. */
-function materializeMockEntry(entry: MockScanEntry): ScanFixture {
-  if (entry.completesAt === null || Date.now() < entry.completesAt) {
-    return entry.fixture;
-  }
-
-  const completed = structuredClone(entry.fixture);
-  completed.status = "completed";
-  completed.error = null;
-  completed.score = structuredClone(fixture.score);
-  completed.devices = structuredClone(fixture.devices);
-  completed.findings = structuredClone(fixture.findings);
-  completed.meta = { ...completed.meta, durationSeconds: 3 };
-  entry.fixture = completed;
-  entry.completesAt = null;
-  scanHistoryCache = null;
-  return completed;
-}
-
-function mockSummaries(): ScanSummary[] {
-  seedMockStore();
-  if (hasExplicitMockState()) {
-    const scan = buildMockScan(readMockState());
-    return [
-      {
-        scan_id: scan.scan_id,
-        status: scan.status,
-        scannedAt: scan.meta.scannedAt,
-      },
-    ];
-  }
-
-  return [...mockScanStore.values()].map((entry) => {
-    const scan = materializeMockEntry(entry);
-    return {
-      scan_id: scan.scan_id,
-      status: scan.status,
-      scannedAt: scan.meta.scannedAt,
-    };
-  });
-}
-
 function compareScanSummaries(a: ScanSummary, b: ScanSummary): number {
   const aTime = a.scannedAt ? Date.parse(a.scannedAt) : Number.NaN;
   const bTime = b.scannedAt ? Date.parse(b.scannedAt) : Number.NaN;
@@ -527,10 +324,8 @@ function mapApiPorts(ports: ApiPort[] | null | undefined): DevicePort[] {
     .map((port) => ({
       port: port.port,
       protocol: (port.protocol ?? "").toLowerCase(),
-      service:
-        port.service || port.title || port.product || null,
-      version:
-        [port.product, port.version].filter(Boolean).join(" ") || null,
+      service: port.service || port.title || port.product || null,
+      version: [port.product, port.version].filter(Boolean).join(" ") || null,
     }));
 }
 
@@ -661,12 +456,8 @@ async function adaptApiScan(record: ApiScanRecord): Promise<ScanResult> {
     scan_id: String(record.scan_id),
     status: mapApiStatus(record.status),
     error: record.error ?? null,
-    isMock: false,
     network: {
-      name:
-        record.network ||
-        record.file ||
-        `scan-${record.scan_id}`,
+      name: record.network || record.file || `scan-${record.scan_id}`,
       gatewayIp: "",
       subnet: record.network ?? "",
     },
@@ -690,16 +481,8 @@ async function adaptApiScan(record: ApiScanRecord): Promise<ScanResult> {
   return normalizeScan(fixture);
 }
 
-/**
- * Mock mode supports `?mockState=running|failed|empty|noDevices`. Real mode
- * uses the confirmed `GET /api/scans` endpoint.
- */
+/** Uses the confirmed `GET /api/scans` endpoint. */
 export async function fetchScanSummaries(): Promise<ScanSummary[]> {
-  if (isMockDataEnabled()) {
-    await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
-    return mockSummaries();
-  }
-
   const raw = await apiRequest<ApiScanSummary[]>(SCAN_LIST_ENDPOINT);
   if (!Array.isArray(raw)) {
     throw new ApiError(
@@ -721,82 +504,27 @@ export async function fetchScanSummaries(): Promise<ScanSummary[]> {
 
 /** Loads a full scan via the confirmed `GET /api/scans/{id}` endpoint. */
 export async function fetchScanById(scanId: string): Promise<ScanResult> {
-  if (isMockDataEnabled()) {
-    await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
-    seedMockStore();
-
-    if (hasExplicitMockState() && scanId === fixture.scan_id) {
-      return normalizeScan(buildMockScan(readMockState()));
-    }
-
-    const entry = mockScanStore.get(scanId);
-    if (!entry) {
-      throw new ApiError(`Scan "${scanId}" was not found in the demo data.`, {
-        status: 404,
-      });
-    }
-    return normalizeScan(materializeMockEntry(entry));
-  }
-
   const record = await apiRequest<ApiScanRecord>(
     `${SCAN_LIST_ENDPOINT}/${encodeURIComponent(scanId)}`,
   );
   return adaptApiScan(record);
 }
 
-/** Latest scan for the dashboard; uses list+detail in real mode. */
+/** Latest scan for the dashboard; uses list+detail. */
 export async function fetchLatestScan(): Promise<ScanResult> {
-  if (!isMockDataEnabled()) {
-    const latest = pickLatestScan(await fetchScanSummaries());
-    if (!latest) {
-      throw new ApiError("No scans are available yet.", { status: 404 });
-    }
-    return fetchScanById(latest.scan_id);
+  const latest = pickLatestScan(await fetchScanSummaries());
+  if (!latest) {
+    throw new ApiError("No scans are available yet.", { status: 404 });
   }
-
-  await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
-  seedMockStore();
-
-  if (hasExplicitMockState()) {
-    return normalizeScan(buildMockScan(readMockState()));
-  }
-
-  const latest = pickLatestScan(mockSummaries());
-  const entry = latest ? mockScanStore.get(latest.scan_id) : undefined;
-  return normalizeScan(
-    entry ? materializeMockEntry(entry) : buildMockScan("completed"),
-  );
+  return fetchScanById(latest.scan_id);
 }
 
 export interface ImportScanResponse {
   scan_id: string | null;
 }
 
-/**
- * Imports XML results through the confirmed endpoint. In mock mode a demo scan
- * is registered locally; uploaded XML is never parsed into results.
- */
+/** Imports XML results through the confirmed endpoint. */
 export async function importScanXml(file: File): Promise<ImportScanResponse> {
-  if (isMockDataEnabled()) {
-    await new Promise((resolve) => setTimeout(resolve, MOCK_IMPORT_DELAY_MS));
-    seedMockStore();
-    mockImportSequence += 1;
-    const scanId = `demo-import-${Date.now()}-${mockImportSequence}`;
-    const imported = structuredClone(fixture);
-    imported.scan_id = scanId;
-    imported.status = "completed";
-    imported.error = null;
-    imported.isMock = true;
-    imported.meta = {
-      ...imported.meta,
-      scannedAt: nowIso(),
-      durationSeconds: 1,
-    };
-    mockScanStore.set(scanId, { fixture: imported, completesAt: null });
-    scanHistoryCache = null;
-    return { scan_id: scanId };
-  }
-
   const formData = new FormData();
   formData.append(IMPORT_FILE_FIELD, file, file.name);
   // Content-Type is intentionally omitted so the browser adds the boundary.
@@ -825,44 +553,12 @@ export function isLiveScanAvailable(): boolean {
 }
 
 /**
- * Starts an explicitly authorized live scan. Mock mode simulates it; real mode
- * sends the verified target to the backend, which enforces the guardrails.
+ * Starts an explicitly authorized live scan. The backend enforces the
+ * guardrails and requires the confirmation header added by the API client.
  */
 export async function startLiveScan(
   target: string,
 ): Promise<{ scan_id: string; status: string; target: string }> {
-  if (isMockDataEnabled()) {
-    await new Promise((resolve) =>
-      setTimeout(resolve, MOCK_LIVE_START_DELAY_MS),
-    );
-    seedMockStore();
-    mockLiveSequence += 1;
-    const scanId = `demo-live-${Date.now()}-${mockLiveSequence}`;
-    const running = structuredClone(fixture);
-    running.scan_id = scanId;
-    running.status = "running";
-    running.error = null;
-    running.score = null;
-    running.devices = [];
-    running.findings = [];
-    running.isMock = true;
-    running.meta = {
-      ...running.meta,
-      scannedAt: nowIso(),
-      durationSeconds: 0,
-    };
-    mockScanStore.set(scanId, {
-      fixture: running,
-      completesAt: Date.now() + MOCK_LIVE_DURATION_MS,
-    });
-    scanHistoryCache = null;
-    return {
-      scan_id: scanId,
-      status: "running",
-      target: target || "192.168.1.0/24",
-    };
-  }
-
   const raw = await apiRequest<ApiLiveScanAccepted>(LIVE_SCAN_ENDPOINT, {
     method: "POST",
     json: { target, confirm: true },
@@ -877,17 +573,6 @@ export async function startLiveScan(
 
 /** Network information used to prefill the authorized live-scan target. */
 export async function fetchNetworkInfo(): Promise<NetworkInfoResult> {
-  if (isMockDataEnabled()) {
-    return {
-      interfaceName: "Demo Wi-Fi",
-      localIp: "192.168.1.10",
-      subnet: "192.168.1.0/24",
-      gateway: "192.168.1.1",
-      ssid: "RSH-DEMO",
-      isTeamHotspot: true,
-    };
-  }
-
   const raw = await apiRequest<ApiNetworkInfo>(NETWORK_INFO_ENDPOINT);
   return {
     interfaceName: raw.interface_name ?? null,

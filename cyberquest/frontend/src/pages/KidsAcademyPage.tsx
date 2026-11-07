@@ -67,12 +67,7 @@ export function KidsAcademyPage() {
 
         <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <span className="academy-glass inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              {t("academy.demoBadge")}
-            </span>
-
-            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] academy-soft">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] academy-soft">
               {t("academy.eyebrow")}
             </p>
             <h2 className="mt-1 text-3xl font-bold tracking-tight text-white sm:text-4xl">
