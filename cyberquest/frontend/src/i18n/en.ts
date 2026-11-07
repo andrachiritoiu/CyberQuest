@@ -889,4 +889,66 @@ export const en = {
     "Great practice! Spotting these signs helps keep your family safer.",
   "phishing.results.xpNote":
     "XP is learning progress only and never changes your network security score.",
+
+  "achievements.passwordHero.title": "Password Hero",
+  "achievements.passwordHero.description":
+    "Finish the Password Hero mini-game.",
+
+  "password.eyebrow": "Kids Academy game",
+  "password.title": "Password Hero",
+  "password.subtitle":
+    "Choose the strongest option and learn how passphrases work.",
+  "password.backToAcademy": "Back to Kids Academy",
+  "password.intro.title": "Become a password hero",
+  "password.intro.body":
+    "CyberBot needs your help. Choose the strongest option in each challenge and learn how to build a long, unique passphrase.",
+  "password.intro.howTitle": "How to play",
+  "password.intro.how.1": "Read the options carefully.",
+  "password.intro.how.2": "Choose the strongest one.",
+  "password.intro.how.3": "Read the explanation after every answer.",
+  "password.intro.demoNote":
+    "These passwords and passphrases are fictional examples for the game. Never use them for a real account, never share a real password, and never type a real password into a game.",
+  "password.start": "Start game",
+  "password.replayNote":
+    "You already finished this game. Replays are for practice and do not award more XP.",
+  "password.challenge": "Challenge {current} of {total}",
+  "password.progressLabel": "Game progress",
+  "password.topicLabel": "Learning topic",
+  "password.feedback.correctTitle": "Great choice!",
+  "password.feedback.correctBody": "You spotted the stronger option.",
+  "password.feedback.incorrectTitle": "Good try!",
+  "password.feedback.incorrectBody":
+    "The strongest option is shown below. Let's see why.",
+  "password.feedback.strongest": "Strongest option",
+  "password.feedback.yourChoice": "Your choice: {choice}",
+  "password.feedback.cyberBotCorrect":
+    "Nice work! Long and unique is a strong start.",
+  "password.feedback.cyberBotIncorrect":
+    "No worries — every hero keeps learning. Let's look at the explanation.",
+  "password.next": "Next challenge",
+  "password.seeResults": "See results",
+  "password.exitNote": "Leaving before the end does not earn XP.",
+  "password.results.title": "Hero training complete!",
+  "password.results.subtitle":
+    "Here is how you did in Password Hero.",
+  "password.results.correct": "Correct answers",
+  "password.results.score": "{correct} of {total}",
+  "password.results.accuracy": "Accuracy",
+  "password.results.xpEarned": "+{xp} XP earned",
+  "password.results.xpNone":
+    "No extra XP — this game was already completed.",
+  "password.results.perfect":
+    "Perfect score! You are a password hero.",
+  "password.results.good":
+    "Great job! You recognized most of the stronger options.",
+  "password.results.practice":
+    "Every hero keeps practicing. Read the tips and try again.",
+  "password.results.summaryTitle": "Hero tips",
+  "password.results.summaryBody":
+    "Choose long, unique passphrases made of unrelated words. Avoid names, common words and simple patterns, and never reuse a password.",
+  "password.results.xpNote":
+    "XP is learning progress only and never changes your network security score.",
+  "password.playAgain": "Play again",
+  "password.cyberBotResults":
+    "Great training! A long, unique passphrase is a strong habit.",
 } as const;

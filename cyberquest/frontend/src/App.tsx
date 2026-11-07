@@ -20,6 +20,7 @@ import { KidsAcademyPage } from "./pages/KidsAcademyPage";
 import { MissionPage } from "./pages/MissionPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
+import { PasswordHeroPage } from "./pages/PasswordHeroPage";
 import { PhishingDetectivePage } from "./pages/PhishingDetectivePage";
 import { ScanDetailsPage } from "./pages/ScanDetailsPage";
 import { ScanHistoryPage } from "./pages/ScanHistoryPage";
@@ -84,6 +85,10 @@ function Workspace() {
             <Route
               path="/academy/games/phishing-detective"
               element={<PhishingDetectivePage />}
+            />
+            <Route
+              path="/academy/games/password-hero"
+              element={<PasswordHeroPage />}
             />
             <Route
               path="/academy/games/:gameId"
