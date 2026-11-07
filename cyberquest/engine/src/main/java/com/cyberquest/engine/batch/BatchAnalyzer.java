@@ -3,6 +3,9 @@ package com.cyberquest.engine.batch;
 import com.cyberquest.engine.Device;
 import com.cyberquest.engine.NmapParseException;
 import com.cyberquest.engine.NmapXmlParser;
+import com.cyberquest.engine.MostDangerous;
+import com.cyberquest.engine.analysis.DeviceClassifier;
+import com.cyberquest.engine.analysis.RiskPrioritizer;
 import com.cyberquest.engine.analysis.NetworkScorer;
 import com.cyberquest.engine.analysis.OfficialDetectionRules;
 import java.io.IOException;
@@ -12,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 /** Nonrecursive directory analysis, independent of web frameworks and CSV output. */
 public final class BatchAnalyzer {
@@ -26,6 +30,11 @@ public final class BatchAnalyzer {
                     || error != null && !devices.isEmpty()) {
                 throw new IllegalArgumentException("Inconsistent batch result.");
             }
+        }
+
+        /** Derived B6 summary; no record components or CSV fields are added. */
+        public Optional<MostDangerous> mostDangerous() {
+            return new RiskPrioritizer().select(devices);
         }
     }
 
@@ -47,11 +56,12 @@ public final class BatchAnalyzer {
         }
         var parser = new NmapXmlParser();
         var engine = OfficialDetectionRules.engine();
+        var classifier = new DeviceClassifier();
         List<Result> results = new ArrayList<>();
         for (Path input : inputs) {
             String filename = input.getFileName().toString();
             try {
-                var devices = parser.parse(input).stream().map(engine::analyze).toList();
+                var devices = parser.parse(input).stream().map(engine::analyze).map(classifier::classify).toList();
                 results.add(new Result(filename, devices, NetworkScorer.score(devices), null));
             } catch (NmapParseException error) {
                 results.add(new Result(filename, List.of(), null, error.getMessage()));
