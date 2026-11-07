@@ -1,5 +1,6 @@
 package ro.cyberquest.app.history;
 
+import com.cyberquest.engine.export.IpOrder;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -20,6 +21,7 @@ import java.sql.Types;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -75,7 +77,7 @@ public class ScanRepository {
     /** Salveaza rezultatul complet al motorului si marcheaza scanarea "done". */
     @Transactional
     public void complete(long scanId, ScanData data, String rawXml) {
-        ScanData safe = maskMacs(data);
+        ScanData safe = canonicalOrder(maskMacs(data));
 
         int updated = jdbc.update("""
                         UPDATE scans SET file = ?, network = ?, status = ?, error = NULL, network_score = ?,
@@ -221,6 +223,33 @@ public class ScanRepository {
         }
         return new ScanData(data.file(), data.network(), data.networkScore(), data.mostDangerous(),
                 data.firstFixCode(), devices, data.findings());
+    }
+
+    /**
+     * Aceeasi ordine pe Windows si Ubuntu, in orice limba a sistemului:
+     * dispozitive dupa IP numeric; porturi dupa (port, protocol); findings dupa (IP numeric, port, protocol, cod).
+     * UI-ul poate re-sorta dupa risc; API-ul, raportul si testele vad mereu aceasta ordine.
+     */
+    static ScanData canonicalOrder(ScanData data) {
+        Comparator<String> text = Comparator.nullsLast(Comparator.naturalOrder());
+        Comparator<Integer> number = Comparator.nullsFirst(Comparator.naturalOrder());
+
+        List<DeviceView> devices = new ArrayList<>(data.devices().size());
+        for (DeviceView d : data.devices()) {
+            List<PortView> ports = new ArrayList<>(d.ports());
+            ports.sort(Comparator.comparingInt(PortView::port).thenComparing(PortView::protocol, text));
+            devices.add(new DeviceView(d.ip(), d.macMasked(), d.vendor(), d.hostname(), d.type(), ports));
+        }
+        devices.sort(Comparator.comparing(DeviceView::ip, IpOrder.COMPARATOR));
+
+        List<FindingView> findings = new ArrayList<>(data.findings());
+        findings.sort(Comparator.comparing(FindingView::ip, IpOrder.COMPARATOR)
+                .thenComparing(FindingView::port, number)
+                .thenComparing(FindingView::protocol, text)
+                .thenComparing(FindingView::code, text));
+
+        return new ScanData(data.file(), data.network(), data.networkScore(), data.mostDangerous(),
+                data.firstFixCode(), devices, findings);
     }
 
     static String maskMac(String mac) {

@@ -65,8 +65,12 @@ class ScanRepositoryTest {
         assertEquals(data.networkScore(), r.networkScore());
         assertEquals(data.mostDangerous(), r.mostDangerous());
         assertEquals(data.firstFixCode(), r.firstFixCode());
-        assertEquals(data.devices(), r.devices());
-        assertEquals(data.findings(), r.findings());
+        // Se salveaza in ordinea canonica (IP numeric, port, cod), nu in ordinea primita.
+        ScanData ordered = ScanRepository.canonicalOrder(data);
+        assertEquals(ordered.devices(), r.devices());
+        assertEquals(ordered.findings(), r.findings());
+        assertEquals(List.of("192.168.1.1", "192.168.1.30", "192.168.1.77"),
+                r.devices().stream().map(DeviceView::ip).toList());
         assertFalse(r.createdAt().isBlank());
         assertEquals("<nmaprun/>", repo.rawXml(id).orElseThrow());
     }
@@ -147,7 +151,7 @@ class ScanRepositoryTest {
     @Test
     void foreignKeysAndWalAreOn() {
         assertEquals(1, count("PRAGMA foreign_keys"));
-        assertEquals("wal", jdbc.queryForObject("PRAGMA journal_mode", String.class).toLowerCase());
+        assertEquals("wal", jdbc.queryForObject("PRAGMA journal_mode", String.class).toLowerCase(java.util.Locale.ROOT));
     }
 
     @Test
@@ -161,7 +165,7 @@ class ScanRepositoryTest {
         assertEquals("A1:B2:C3:xx:xx:xx", devices.get(0).macMasked());
         assertNull(devices.get(1).macMasked());
         String json = jdbc.queryForObject("SELECT result_json FROM scans WHERE id = ?", String.class, id);
-        assertFalse(json.toLowerCase().contains("d4"), json);
+        assertFalse(json.toLowerCase(java.util.Locale.ROOT).contains("d4"), json);
         assertEquals(0, count("SELECT COUNT(*) FROM devices WHERE mac_masked LIKE '%D4%'"));
     }
 

@@ -37,7 +37,9 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-surefire-plugin</artifactId>
                     <configuration>
-                        <argLine>-Dfile.encoding=UTF-8 -Duser.language=en -Duser.country=US</argLine>
+                        <!-- Testele ruleaza cu limba turca (problema i/I la toLowerCase) si alt fus orar:
+                             daca ceva depinde de setarile sistemului, pica aici, nu la demo. -->
+                        <argLine>-Dfile.encoding=UTF-8 -Duser.language=tr -Duser.country=TR -Duser.timezone=Pacific/Kiritimati</argLine>
                     </configuration>
                 </plugin>
             </plugins>

@@ -1,0 +1,26 @@
+# Acelasi continut pe Windows si Ubuntu: in repo si pe disc, text = LF.
+# (core.autocrlf=true pe Windows nu mai conteaza pentru fisierele de mai jos.)
+* text=auto eol=lf
+
+# Fisiere care trebuie sa ramana byte-identice intre sisteme
+*.csv  text eol=lf
+*.xml  text eol=lf
+*.json text eol=lf
+*.java text eol=lf
+*.sql  text eol=lf
+*.md   text eol=lf
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripturi Windows: CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binare
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ttf binary
+*.db  binary
+*.jar binary

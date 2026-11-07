@@ -1,5 +1,6 @@
 package ro.cyberquest.app.api;
 
+import com.cyberquest.engine.NmapXmlParser;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.http.HttpStatus;
@@ -12,51 +13,57 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import ro.cyberquest.app.history.ImportService;
+import ro.cyberquest.app.history.ScanRepository;
+import ro.cyberquest.app.model.ScanRecord;
+import ro.cyberquest.app.model.ScanSummary;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.util.List;
 
-/**
- * Scanari: lista, detaliu, import, compare, trace.
- * TODO(C2/C3/C5/C7): acum din mock; trece pe SQLite + engine.
- */
+/** Scanari: import (C3), lista si detaliu din SQLite. Compare (C5) si trace (C7) sunt inca mock. */
 @RestController
 @RequestMapping("/api/scans")
 public class ScanController {
 
+    private final ScanRepository scans;
+    private final ImportService importer;
     private final MockData mock;
 
-    public ScanController(MockData mock) {
+    public ScanController(ScanRepository scans, ImportService importer, MockData mock) {
+        this.scans = scans;
+        this.importer = importer;
         this.mock = mock;
     }
 
     @GetMapping
-    public JsonNode list() {
-        return mock.load("scans");
+    public List<ScanSummary> list() {
+        return scans.list();
     }
 
     @GetMapping("/{id}")
-    public JsonNode get(@PathVariable long id) {
-        return mock.scan(id);
+    public ScanRecord get(@PathVariable long id) {
+        return scans.findById(id).orElseThrow(() -> ApiException.notFound("scanarea " + id));
     }
 
     @PostMapping(path = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    public JsonNode importXml(@RequestPart("file") MultipartFile file) throws IOException {
-        // Mock: doar o verificare grosiera ca e XML. Parser-ul real (B2) decide in C3.
-        if (file.isEmpty() || !looksLikeXml(file)) {
-            throw parseError();
+    public ScanRecord importXml(@RequestPart("file") MultipartFile file) throws IOException {
+        // Limita e impusa si de Tomcat (multipart), dar o verificam si aici, inainte de a citi in memorie.
+        if (file.getSize() > NmapXmlParser.MAX_XML_BYTES) {
+            throw ImportService.fileTooLarge();
         }
-        ObjectNode scan = mock.scan(1);
-        scan.put("file", safeFileName(file.getOriginalFilename()));
-        return scan;
+        if (file.isEmpty()) {
+            throw ImportService.parseError();
+        }
+        return importer.importXml(safeFileName(file.getOriginalFilename()), file.getBytes());
     }
 
+    /** TODO(C5): DiffService. Acum: verifica ca ambele scanari exista, apoi intoarce mock-ul marcat "mock": true. */
     @GetMapping("/{id}/compare/{other}")
     public JsonNode compare(@PathVariable long id, @PathVariable long other) {
-        mock.scan(id);
-        mock.scan(other);
+        get(id);
+        get(other);
         if (id == other) {
             throw ApiException.badRequest("SAME_SCAN",
                     "Alege două scanări diferite pentru comparație.",
@@ -65,28 +72,18 @@ public class ScanController {
         ObjectNode diff = (ObjectNode) mock.load("compare");
         diff.put("before_scan_id", id);
         diff.put("after_scan_id", other);
+        diff.put("mock", true);
         return diff;
     }
 
+    /** TODO(C7): TraceService. Acum: verifica ca scanarea exista, apoi intoarce mock-ul marcat "mock": true. */
     @GetMapping("/{id}/trace")
     public JsonNode trace(@PathVariable long id) {
-        mock.scan(id);
+        get(id);
         ObjectNode trace = (ObjectNode) mock.load("trace");
         trace.put("scan_id", id);
+        trace.put("mock", true);
         return trace;
-    }
-
-    static ApiException parseError() {
-        return new ApiException(HttpStatus.UNPROCESSABLE_ENTITY, "PARSE_ERROR",
-                "Fișierul nu este un rezultat nmap XML valid. Verifică că ai salvat scanarea cu opțiunea -oX.",
-                "The file is not a valid nmap XML result. Make sure the scan was saved with the -oX option.");
-    }
-
-    private static boolean looksLikeXml(MultipartFile file) throws IOException {
-        try (InputStream in = file.getInputStream()) {
-            String head = new String(in.readNBytes(256), StandardCharsets.UTF_8).replace("﻿", "").stripLeading();
-            return head.startsWith("<");
-        }
     }
 
     /** Numele fisierului vine de la utilizator: pastram doar numele de baza, fara cai si caractere de control. */
@@ -95,8 +92,8 @@ public class ScanController {
             return "upload.xml";
         }
         String base = name.replace('\\', '/');
-        base = base.substring(base.lastIndexOf('/') + 1).replaceAll("\\p{Cntrl}", "");
-        if (base.isBlank()) {
+        base = base.substring(base.lastIndexOf('/') + 1).replaceAll("\\p{Cntrl}", "").strip();
+        if (base.isEmpty()) {
             return "upload.xml";
         }
         return base.length() > 128 ? base.substring(0, 128) : base;
