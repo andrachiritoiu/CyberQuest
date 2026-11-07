@@ -167,6 +167,12 @@ public class ScanRepository {
                         rs.getString("status")));
     }
 
+    /** Id-urile scanarilor "done" mai vechi decat scanId, cele mai noi primele (pentru notificari). */
+    public List<Long> doneIdsBefore(long scanId, int limit) {
+        return jdbc.queryForList("SELECT id FROM scans WHERE status = ? AND id < ? ORDER BY id DESC LIMIT ?",
+                Long.class, ScanRecord.DONE, scanId, limit);
+    }
+
     /** XML-ul original, pentru Scan Trace (C7). */
     public Optional<String> rawXml(long scanId) {
         List<String> rows = jdbc.queryForList("SELECT raw_xml FROM scans WHERE id = ?", String.class, scanId);

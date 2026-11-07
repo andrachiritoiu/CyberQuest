@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 import ro.cyberquest.app.api.MockData;
 import ro.cyberquest.app.model.ScanData;
 import ro.cyberquest.app.model.ScanRecord;
+import ro.cyberquest.app.notifications.NotificationService;
 
 /**
  * Doar cu profilul "dev": daca istoricul e gol, incarca scanarile demonstrative mock/scan-1 si mock/scan-2
@@ -26,11 +27,13 @@ public class DevSeed implements ApplicationRunner {
     private final ScanRepository scans;
     private final MockData mock;
     private final ObjectMapper mapper;
+    private final NotificationService notifications;
 
-    public DevSeed(ScanRepository scans, MockData mock, ObjectMapper mapper) {
+    public DevSeed(ScanRepository scans, MockData mock, ObjectMapper mapper, NotificationService notifications) {
         this.scans = scans;
         this.mock = mock;
         this.mapper = mapper;
+        this.notifications = notifications;
     }
 
     @Override
@@ -40,7 +43,7 @@ public class DevSeed implements ApplicationRunner {
         }
         for (String name : new String[]{"scan-1", "scan-2"}) {
             ScanData data = mapper.treeToValue(mock.load(name), ScanData.class);
-            scans.save(ScanRecord.SOURCE_IMPORT, data, null);
+            notifications.onScanCompleted(scans.save(ScanRecord.SOURCE_IMPORT, data, null));
         }
         log.info("Profil dev: am incarcat 2 scanari demonstrative in istoric");
     }

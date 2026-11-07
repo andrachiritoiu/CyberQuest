@@ -10,6 +10,7 @@ import ro.cyberquest.app.analysis.EngineAdapter;
 import ro.cyberquest.app.api.ApiException;
 import ro.cyberquest.app.model.ScanData;
 import ro.cyberquest.app.model.ScanRecord;
+import ro.cyberquest.app.notifications.NotificationService;
 
 import java.nio.charset.StandardCharsets;
 
@@ -24,10 +25,12 @@ public class ImportService {
 
     private final EngineAdapter engine;
     private final ScanRepository scans;
+    private final NotificationService notifications;
 
-    public ImportService(EngineAdapter engine, ScanRepository scans) {
+    public ImportService(EngineAdapter engine, ScanRepository scans, NotificationService notifications) {
         this.engine = engine;
         this.scans = scans;
+        this.notifications = notifications;
     }
 
     public ScanRecord importXml(String fileName, byte[] xml) {
@@ -44,6 +47,12 @@ public class ImportService {
         }
         // TODO(C7): etapele de audit (start, xml_read, rules, score, history_compared, report).
         long id = scans.save(ScanRecord.SOURCE_IMPORT, data, new String(xml, StandardCharsets.UTF_8));
+        try {
+            notifications.onScanCompleted(id);
+        } catch (RuntimeException e) {
+            // Scanarea e deja salvata; o problema la notificari nu are voie sa strice importul.
+            log.warn("Notificarile pentru scanarea {} nu au putut fi generate", id, e);
+        }
         return scans.findById(id).orElseThrow();
     }
 

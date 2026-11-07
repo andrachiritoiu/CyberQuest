@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sV -oX other.xml 10.0.0.0/24" version="7.94">
+  <host>
+    <address addr="10.0.0.5" addrtype="ipv4"/>
+    <address addr="AA:00:11:22:33:44" addrtype="mac" vendor="Acme"/>
+    <ports>
+      <port protocol="tcp" portid="23"><state state="open"/><service name="telnet"/></port>
+    </ports>
+  </host>
+</nmaprun>
