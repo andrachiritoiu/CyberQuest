@@ -23,6 +23,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Telnet obișnuit transmite datele fără criptare; interceptarea traficului poate expune credențiale și comenzi.",
+        "evidence": "Regula selectează intrări cu state exact open și service exact telnet, indiferent de numărul portului; nu impune un protocol de transport.",
+        "limitations": "Nu testează autentificarea, traficul efectiv sau protecțiile externe. Eticheta serviciului și starea portului nu confirmă interceptarea datelor. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Regular Telnet transmits data without encryption; traffic interception may expose credentials and commands.",
+        "evidence": "The rule selects entries with state exactly open and service exactly telnet, regardless of port number; it imposes no transport protocol constraint.",
+        "limitations": "It does not test authentication, actual traffic, or external protections. The service label and port state do not confirm data interception. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "RDP_EXPOSED": {
@@ -49,6 +61,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Accesul la administrarea desktopului de la distanță extinde suprafața de atac dacă restricțiile de rețea sau autentificarea sunt insuficiente.",
+        "evidence": "Regula cere state exact open și service exact ms-wbt-server; nu verifică un port standard sau un protocol de transport anume.",
+        "limitations": "Nu evaluează Network Level Authentication, MFA, criptarea, credențialele sau sesiunile. Nu confirmă autentificare neautorizată ori o vulnerabilitate RDP specifică. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Reachable remote desktop administration expands the attack surface if network restrictions or authentication are insufficient.",
+        "evidence": "The rule requires state exactly open and service exactly ms-wbt-server; it checks neither a standard port nor a particular transport protocol.",
+        "limitations": "It does not assess Network Level Authentication, MFA, encryption, credentials, or sessions. It confirms neither unauthorized authentication nor a specific RDP vulnerability. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "VNC_EXPOSED": {
@@ -75,6 +99,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Controlul grafic de la distanță poate permite acces neautorizat la sesiunea utilizatorului dacă autentificarea sau restricțiile de acces sunt insuficiente.",
+        "evidence": "Regula cere state exact open și service exact vnc, fără condiții privind numărul portului sau protocolul de transport.",
+        "limitations": "Nu negociază o sesiune VNC și nu verifică parola, criptarea sau permisiunile. Nu demonstrează vizualizarea ori controlul neautorizat al ecranului. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Remote graphical control may allow unauthorized access to a user session if authentication or access restrictions are insufficient.",
+        "evidence": "The rule requires state exactly open and service exactly vnc, with no port number or transport protocol conditions.",
+        "limitations": "It does not negotiate a VNC session or check passwords, encryption, or permissions. It does not demonstrate unauthorized screen viewing or control. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "DB_EXPOSED": {
@@ -103,6 +139,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Un serviciu de bază de date accesibil poate expune date sau operații administrative dacă autentificarea și autorizarea sunt configurate necorespunzător.",
+        "evidence": "Regula cere state exact open și service exact mysql, postgresql, redis sau mongodb; nu deduce serviciul din numărul portului și nu restricționează transportul.",
+        "limitations": "Nu încearcă autentificarea, interogări sau accesul la date și nu verifică TLS ori permisiunile. Nu confirmă acces anonim, scurgere de date sau configurare vulnerabilă. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A reachable database service may expose data or administrative operations if authentication and authorization are misconfigured.",
+        "evidence": "The rule requires state exactly open and service exactly mysql, postgresql, redis, or mongodb; it does not infer the service from the port number or constrain transport.",
+        "limitations": "It does not attempt authentication, queries, or data access, and does not check TLS or permissions. It does not confirm anonymous access, data leakage, or a vulnerable configuration. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "CAMERA_STREAM_EXPOSED": {
@@ -131,6 +179,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Un serviciu de streaming accesibil poate crea un risc de confidențialitate dacă accesul la conținutul audio sau video nu este controlat.",
+        "evidence": "Regula cere state exact open și service exact rtsp, fără condiții privind portul sau transportul. Nu verifică tipul dispozitivului.",
+        "limitations": "Nu solicită și nu vizionează un flux, nu testează autentificarea și nu confirmă existența unei camere. Nu demonstrează că imaginile sunt publice sau că a existat supraveghere neautorizată. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A reachable streaming service may create a confidentiality risk if access to audio or video content is not controlled.",
+        "evidence": "The rule requires state exactly open and service exactly rtsp, with no port or transport conditions. It does not verify device type.",
+        "limitations": "It does not request or view a stream, test authentication, or confirm the presence of a camera. It does not demonstrate public images or unauthorized surveillance. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "OUTDATED_SERVICE": {
@@ -159,6 +219,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I5 Use of Insecure or Outdated Components — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "O versiune raportată care corespunde listei statice de software vechi justifică verificarea suportului și a remedierilor instalate; identificarea versiunii nu confirmă o vulnerabilitate exploatabilă.",
+        "evidence": "Regula cere state exact open și câmpuri product și serviceVersion cu valori prezente, care nu sunt goale sau formate numai din spații; etichetele produselor se compară exact, fără diferențiere între majuscule și minuscule. Sunt acceptate: vsftpd cu versiunea exactă 2.3.4; OpenSSH cu perechea major/minor cel mult 7.3; Apache httpd cel mult 2.2; Microsoft IIS sau Microsoft IIS httpd cel mult 7.5; Samba sau Samba smbd cu versiunea majoră cel mult 3. În afară de vsftpd, componentele numerice stabilesc familia, iar sufixele de furnizor acceptate nu o schimbă. O versiune doar majoră este acceptată pentru OpenSSH, Apache și IIS numai dacă este strict sub pragul major; Samba acceptă și versiuni doar majore. Valorile absente sau neinterpretabile nu produc constatări; nu există condiții privind serviciul, portul sau transportul.",
+        "limitations": "Nu validează instalarea, remedierile integrate de furnizor sau starea curentă de suport și nu execută teste de exploatare. Lista nu reprezintă un inventar complet de software vulnerabil; lipsa constatării nu certifică actualitatea sau securitatea serviciului. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A reported version matching the static legacy software list warrants checking support status and installed fixes; version identification does not confirm an exploitable vulnerability.",
+        "evidence": "The rule requires state exactly open and nonblank product and serviceVersion fields; product labels are matched exactly, case-insensitively. Matches are: vsftpd with version exactly 2.3.4; OpenSSH with major/minor at most 7.3; Apache httpd at most 2.2; Microsoft IIS or Microsoft IIS httpd at most 7.5; Samba or Samba smbd with major version at most 3. Except for vsftpd, numeric components determine the release family, and accepted vendor suffixes do not change it. A major-only version is accepted for OpenSSH, Apache, and IIS only when strictly below the major cutoff; Samba also accepts major-only versions. Missing or unparseable values produce no finding; service, port, and transport are unconstrained.",
+        "limitations": "It does not validate the installation, vendor-backported fixes, or current support status, and performs no exploitation tests. The list is not a complete inventory of vulnerable software; absence of a finding does not certify that a service is current or secure. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "FTP_CLEARTEXT": {
@@ -185,6 +257,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "FTP obișnuit poate expune credențiale și fișiere în tranzit dacă nu este folosită o protecție criptografică adecvată.",
+        "evidence": "Regula cere numai state exact open și service exact ftp, fără verificarea serviceTunnel, a negocierii TLS, a portului standard sau a transportului.",
+        "limitations": "Codul constatării nu dovedește un transfer efectiv în clar: regula nu testează suportul sau impunerea FTPS, autentificarea ori accesul anonim. Nu confirmă interceptarea sau exfiltrarea fișierelor. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Regular FTP may expose credentials and files in transit unless appropriate cryptographic protection is used.",
+        "evidence": "The rule requires only state exactly open and service exactly ftp, without checking serviceTunnel, TLS negotiation, a standard port, or transport.",
+        "limitations": "The finding code does not prove an actual cleartext transfer: the rule does not test FTPS support or enforcement, authentication, or anonymous access. It does not confirm interception or file exfiltration. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "HTTP_ADMIN_CLEARTEXT": {
@@ -211,6 +295,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "O posibilă interfață de administrare accesată prin HTTP poate expune date sensibile interceptării sau modificării în tranzit dacă acestea sunt transmise fără criptare.",
+        "evidence": "Regula cere state exact open, service exact http și httpTitle nenul care conține login, admin, config, setup, router sau settings, fără diferențiere între majuscule și minuscule. Exclude serviceTunnel egal cu ssl sau tls, fără diferențiere de caz; acceptă valoare nulă sau orice altă valoare. Nu impune port sau transport.",
+        "limitations": "Potrivirea este pe subșiruri din titlu și poate produce rezultate fals pozitive. Nu confirmă rolul de administrare, transmiterea parolelor în clar, redirecționarea către HTTPS sau absența unui endpoint HTTPS separat; nu verifică autentificarea ori exploatarea. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A possible administration interface accessed over HTTP may expose sensitive data to interception or modification in transit if sent without encryption.",
+        "evidence": "The rule requires state exactly open, service exactly http, and a non-null httpTitle containing login, admin, config, setup, router, or settings, case-insensitively. It excludes serviceTunnel equal to ssl or tls, case-insensitively; null or any other value is accepted. It imposes no port or transport constraint.",
+        "limitations": "Matching uses title substrings and may produce false positives. It does not confirm an administrative function, cleartext password transmission, HTTPS redirection, or absence of a separate HTTPS endpoint; it does not test authentication or exploitation. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "SMB_EXPOSED": {
@@ -239,6 +335,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Serviciile asociate partajării pot extinde accesul la fișiere și alte resurse dacă permisiunile sau segmentarea rețelei sunt insuficiente.",
+        "evidence": "Regula selectează state exact open și service exact microsoft-ds sau netbios-ssn, fără restricție de transport. Emite cel mult o constatare per dispozitiv: preferă un candidat pe portul 445, apoi 139, apoi candidatul cu cel mai mic număr de port, cu departajare deterministă. Numărul portului singur nu declanșează regula.",
+        "limitations": "Nu enumeră partajări și nu verifică dialectul SMB, semnarea, criptarea, accesul anonim sau permisiunile. O singură constatare nu inventariază toate endpointurile eligibile și nu confirmă acces neautorizat sau o vulnerabilitate specifică. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Services associated with sharing may extend access to files and other resources if permissions or network segmentation are insufficient.",
+        "evidence": "The rule selects state exactly open and service exactly microsoft-ds or netbios-ssn, without a transport restriction. It emits at most one finding per device: it prefers an eligible port 445, then 139, then the lowest-numbered eligible port, with deterministic tie-breaking. Port number alone does not trigger the rule.",
+        "limitations": "It does not enumerate shares or check the SMB dialect, signing, encryption, anonymous access, or permissions. A single finding does not inventory all eligible endpoints and confirms neither unauthorized access nor a specific vulnerability. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "MQTT_EXPOSED": {
@@ -267,6 +375,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Un broker MQTT accesibil poate permite divulgarea sau injectarea mesajelor dacă autentificarea și autorizarea pe topicuri sunt insuficiente.",
+        "evidence": "Regula cere state exact open și service exact mqtt, fără verificarea portului, transportului sau a câmpurilor TLS.",
+        "limitations": "Nu se conectează la broker, nu publică și nu se abonează la topicuri. Nu confirmă acces anonim, absența TLS, permisiuni excesive sau mesaje accesate fără autorizare. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A reachable MQTT broker may allow message disclosure or injection if authentication and topic authorization are insufficient.",
+        "evidence": "The rule requires state exactly open and service exactly mqtt, without checking the port, transport, or TLS fields.",
+        "limitations": "It does not connect to the broker, publish, or subscribe to topics. It does not confirm anonymous access, missing TLS, excessive permissions, or unauthorized message access. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "UPNP_EXPOSED": {
@@ -295,6 +415,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "UPnP poate facilita descoperirea și configurarea automată; accesul din segmente neautorizate poate crea un risc de divulgare de informații sau modificare a configurației.",
+        "evidence": "Regula cere simultan state exact open, protocol exact udp și service exact upnp. Nu verifică un număr de port specific.",
+        "limitations": "Nu execută acțiuni UPnP și nu verifică mapări NAT, reguli de redirecționare, acces WAN sau funcții de control. Nu dovedește că există porturi deschise automat către internet ori modificări neautorizate. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "UPnP can facilitate automatic discovery and configuration; access from unauthorized segments may create an information disclosure or configuration-change risk.",
+        "evidence": "The rule requires state exactly open, protocol exactly udp, and service exactly upnp simultaneously. It does not check a specific port number.",
+        "limitations": "It executes no UPnP actions and does not check NAT mappings, forwarding rules, WAN access, or control functions. It does not prove automatically opened internet access or unauthorized changes. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "SNMP_EXPOSED": {
@@ -323,6 +455,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "SNMP poate expune informații operaționale sau operații de configurare dacă autentificarea, criptarea ori restricțiile de acces sunt insuficiente.",
+        "evidence": "Regula cere simultan state exact open, protocol exact udp și service exact snmp; nu verifică numărul portului.",
+        "limitations": "Nu verifică versiunea SNMP, șirurile community, credențialele, nivelul de securitate sau drepturile de scriere. Nu execută interogări ori modificări SNMP și nu confirmă divulgarea informațiilor sau alterarea configurației. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "SNMP may expose operational information or configuration operations if authentication, encryption, or access restrictions are insufficient.",
+        "evidence": "The rule requires state exactly open, protocol exactly udp, and service exactly snmp simultaneously; it does not check the port number.",
+        "limitations": "It does not check the SNMP version, community strings, credentials, security level, or write permissions. It performs no SNMP queries or changes and confirms neither information disclosure nor configuration tampering. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "PRINTER_RAW_EXPOSED": {
@@ -351,6 +495,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Un serviciu de imprimare directă accesibil poate permite lucrări neautorizate sau expunerea documentelor dacă protecțiile de acces și transport sunt insuficiente.",
+        "evidence": "Regula cere state exact open și service exact jetdirect, fără condiții privind numărul portului sau protocolul de transport.",
+        "limitations": "Nu trimite lucrări de imprimare, nu validează tipul dispozitivului și nu testează autentificarea sau criptarea. Nu confirmă tipăriri neautorizate, acces la documente sau o vulnerabilitate de firmware. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "A reachable direct-printing service may allow unauthorized jobs or document exposure if access and transport protections are insufficient.",
+        "evidence": "The rule requires state exactly open and service exactly jetdirect, with no port number or transport protocol conditions.",
+        "limitations": "It sends no print jobs, does not validate device type, and does not test authentication or encryption. It confirms neither unauthorized printing, document access, nor a firmware vulnerability. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "UNKNOWN_DEVICE": {
@@ -379,6 +535,18 @@
       "references": [
         "OWASP IoT Top 10 (2018): I8 Lack of Device Management — https://owasp.org/www-project-internet-of-things/"
       ]
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "Identificarea incompletă reduce vizibilitatea inventarului de active și justifică validarea proprietarului și a rolului dispozitivului.",
+        "evidence": "Regula cere atât vendor, cât și hostname nule sau formate numai din spații și cel puțin o intrare de port cu state exact open. Emite o constatare la nivel de dispozitiv, cu port și protocol nule, fără condiții privind serviciul sau transportul.",
+        "limitations": "Nu compară dispozitivul cu un inventar autorizat și nu stabilește dacă adresa MAC lipsește. Lipsa identificării nu confirmă un activ neautorizat, un dispozitiv malițios sau o vulnerabilitate. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "Incomplete identification reduces asset inventory visibility and warrants validating device ownership and purpose.",
+        "evidence": "The rule requires both vendor and hostname to be null or blank and at least one port entry with state exactly open. It emits a device-level finding with null port and protocol, without service or transport conditions.",
+        "limitations": "It does not compare the device with an authorized inventory or establish whether its MAC address is missing. Missing identification confirms neither an unauthorized asset, a malicious device, nor a vulnerability. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   },
   "SSH_OPEN": {
@@ -403,6 +571,18 @@
         "Keep the service updated."
       ],
       "references": []
+    },
+    "enterprise": {
+      "ro": {
+        "technicalNote": "SSH oferă administrare criptată, dar expunerea trebuie corelată cu necesitatea operațională, politicile de acces, autentificarea și actualizările.",
+        "evidence": "Regula cere state exact open și service exact ssh, fără restricții privind portul sau transportul. Constatarea are severitatea info și zero puncte.",
+        "limitations": "Nu verifică algoritmii criptografici, cheile, credențialele, accesul root sau versiunea software. Constatarea informativă nu confirmă o configurație sigură, o vulnerabilitate ori o autentificare neautorizată. Evaluarea folosește datele de scanare furnizate, fără probe active suplimentare; un port raportat open nu stabilește accesibilitatea din internet. Constatarea nu dovedește exploatare sau compromitere."
+      },
+      "en": {
+        "technicalNote": "SSH provides encrypted administration, but exposure should be assessed against operational need, access policies, authentication, and updates.",
+        "evidence": "The rule requires state exactly open and service exactly ssh, without port or transport restrictions. The finding has info severity and zero points.",
+        "limitations": "It does not check cryptographic algorithms, keys, credentials, root access, or software version. The informational finding confirms neither a secure configuration, a vulnerability, nor unauthorized authentication. Evaluation uses supplied scan data without additional active probes; a port reported open does not establish internet reachability. The finding does not prove exploitation or compromise."
+      }
     }
   }
 }
