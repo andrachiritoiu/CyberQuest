@@ -52,7 +52,56 @@ public final class OfficialDetectionRulesTest {
         run("repeatability, stable evidence and input ordering", OfficialDetectionRulesTest::repeatability);
         run("no port-number-only guesses", OfficialDetectionRulesTest::portNumbers);
         run("parser to registered engine integration", OfficialDetectionRulesTest::integration);
+        run("MQTT exact mqtt service", () -> mqttXml(1883, "open", "mqtt", null, 1));
+        run("MQTT exact mosquitto service alias", () -> mqttXml(1883, "open", "mosquitto", null, 1));
+        run("closed mosquitto is not exposed", () -> mqttXml(1883, "closed", "mosquitto", null, 0));
+        run("unrelated service on MQTT port is not MQTT", () -> mqttXml(1883, "open", "http", null, 0));
+        run("mosquitto on nonstandard port", () -> mqttXml(49123, "open", "mosquitto", null, 1));
+        run("mqtt service with Mosquitto product produces exactly one finding", () -> mqttXml(1883, "open", "mqtt", "Mosquitto", 1));
+        run("filtered and ambiguous mosquitto states are not open", () -> {
+            mqttXml(1883, "filtered", "mosquitto", null, 0);
+            mqttXml(1883, "open|filtered", "mosquitto", null, 0);
+        });
+        run("MQTT aliases preserve exact case-sensitive matching", () -> {
+            for (String name : List.of("not-mqtt", "mqtt-proxy", "mosquitto-admin", "MQTT", "Mosquitto")) {
+                mqttXml(1883, "open", name, null, 0);
+            }
+        });
+        run("Mosquitto product alone is not a service match", () -> mqttXml(1883, "open", "unknown", "Mosquitto", 0));
         System.out.println("Passed " + passed + " official rule test groups (synthetic inputs).");
+    }
+
+    /** Synthetic XML for the reported lab case; not a captured or official fixture. */
+    private static void mqttXml(int number, String state, String name, String product, int expected) throws Exception {
+        Files.createDirectories(Path.of("target"));
+        Path xml = Files.createTempFile(Path.of("target"), "synthetic-mqtt-", ".xml");
+        try {
+            Files.writeString(xml, "<!DOCTYPE nmaprun><nmaprun><host>"
+                    + "<address addr='192.0.2.1' addrtype='ipv4'/>"
+                    + "<hostnames><hostname name='synthetic-mqtt-host'/></hostnames><ports>"
+                    + "<port protocol='tcp' portid='" + number + "'><state state='" + state + "'/>"
+                    + "<service name='" + name + "'"
+                    + (product == null ? "" : " product='" + product + "' version='1.6.15'")
+                    + "/></port></ports></host></nmaprun>");
+            Device device = new NmapXmlParser().parse(xml).getFirst();
+            equal(name, device.ports().getFirst().service());
+            equal(product, device.ports().getFirst().product());
+            var engine = OfficialDetectionRules.engine();
+            Device analyzed = engine.analyze(device);
+            equal(expected, analyzed.findings().size());
+            equal(analyzed, engine.analyze(device));
+            if (expected == 1) {
+                Finding finding = only(analyzed.findings());
+                equal("MQTT_EXPOSED", finding.code());
+                equal("medium", finding.severity());
+                equal(10, finding.points());
+                equal(number, finding.port());
+                equal("tcp", finding.protocol());
+                require(finding.evidence().contains("service=" + name));
+            }
+        } finally {
+            Files.deleteIfExists(xml);
+        }
     }
 
     private static void checkRule(Case test) {
