@@ -1,0 +1,262 @@
+{
+  "BANK_PHISHING": {
+    "category": "bank_security",
+    "is_phishing": true,
+    "correct_answer": "suspicious",
+    "ro": {
+      "sender_name": "Echipa Băncii Nor de Hârtie",
+      "sender_email": "alerta@verificare-nor.invalid",
+      "subject": "Acționează în 30 de minute pentru a evita blocarea contului",
+      "body": "Salut!\nAm observat o conectare neobișnuită la contul tău de la Banca Nor de Hârtie. Dacă nu confirmi accesul în următoarele 30 de minute, vom bloca plățile.\nDeschide linkul de mai jos și introdu parola contului și codul primit pe telefon. Nu suna la bancă: verificarea se face doar prin acest mesaj.\nEchipa de siguranță",
+      "link_text": "https://banca-nor-de-hartie.invalid/siguranta",
+      "link_url": "https://verificare-nor.invalid/confirmare",
+      "explanation": "Mesajul te grăbește, cere o parolă și un cod de conectare și încearcă să te oprească să verifici separat. Adresa afișată pe link este diferită de destinația lui, iar numele băncii din mesaj nu dovedește cine l-a trimis.",
+      "clues": [
+        "Termenul de 30 de minute și amenințarea cu blocarea creează presiune.",
+        "Sunt cerute parola și codul de conectare; nu le oferi printr-un link din email.",
+        "Mesajul spune să nu suni la bancă, deși verificarea separată te poate ajuta.",
+        "Linkul afișează banca-nor-de-hartie.invalid, dar duce la verificare-nor.invalid."
+      ],
+      "feedback": {
+        "correct": "Ai observat mai multe semne de înșelătorie. Nu folosi linkul și nu trimite parola sau codul; cere ajutor unui adult și deschide separat aplicația băncii ori sună la numărul cunoscut.",
+        "incorrect": "Un mesaj despre siguranță poate fi chiar o încercare de înșelătorie. Aici, graba, cererea parolei și codului și linkul cu altă destinație sunt indicii importante; verifică separat cu banca."
+      },
+      "question": "Acest email pare sigur sau suspect?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Pare în regulă"
+        },
+        {
+          "id": "suspicious",
+          "text": "Pare suspect"
+        }
+      ]
+    },
+    "en": {
+      "sender_name": "Papercloud Bank Team",
+      "sender_email": "alert@verificare-nor.invalid",
+      "subject": "Act within 30 minutes to avoid an account block",
+      "body": "Hello!\nWe noticed an unusual sign-in to your Papercloud Bank account. Unless you confirm access within 30 minutes, we will block payments.\nOpen the link below and enter your account password and the sign-in code sent to your phone. Do not call the bank: verification is available only through this message.\nThe safety team",
+      "link_text": "https://banca-nor-de-hartie.invalid/security",
+      "link_url": "https://verificare-nor.invalid/confirm",
+      "explanation": "The message rushes you, asks for a password and sign-in code, and tries to stop you checking separately. The link's displayed address differs from its destination, and the bank name in the message does not prove who sent it.",
+      "clues": [
+        "The 30-minute deadline and threat of a block create pressure.",
+        "It asks for a password and sign-in code; do not provide these through an email link.",
+        "It tells you not to call the bank, even though checking separately can help.",
+        "The link displays banca-nor-de-hartie.invalid but goes to verificare-nor.invalid."
+      ],
+      "feedback": {
+        "correct": "You spotted several warning signs. Do not use the link or share your password or code; ask an adult for help and open the bank app separately or call a number you already know.",
+        "incorrect": "A message about safety can itself be a scam. Here, the rush, request for a password and code, and different link destination are important clues; check with the bank separately."
+      },
+      "question": "Is this email safe or suspicious?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Looks safe"
+        },
+        {
+          "id": "suspicious",
+          "text": "Looks suspicious"
+        }
+      ]
+    }
+  },
+  "PARCEL_PHISHING": {
+    "category": "parcel_payment",
+    "is_phishing": true,
+    "correct_answer": "suspicious",
+    "ro": {
+      "sender_name": "Livrări Zmeu de Hârtie",
+      "sender_email": "colete@taxa-zmeu.invalid",
+      "subject": "Colet oprit: achită o taxă mică până diseară",
+      "body": "Bună ziua,\nColetul tău nu poate fi livrat din cauza unei taxe de adresă neplătite. Plătește 4 lei până diseară, altfel îl returnăm.\nIntrodu datele cardului prin linkul de mai jos. Nu este nevoie de numărul comenzii; această taxă se verifică doar aici.\nEchipa Livrări Zmeu de Hârtie",
+      "link_text": "Achită taxa pentru colet",
+      "link_url": "https://taxa-zmeu.invalid/plata",
+      "explanation": "O sumă mică poate face cererea să pară neimportantă, dar mesajul cere datele cardului sub presiunea unui termen. Nu oferă detalii care să lege coletul de o comandă și insistă că plata poate fi verificată doar prin link.",
+      "clues": [
+        "Cere datele cardului pentru o taxă neașteptată.",
+        "Amenință cu returnarea coletului până diseară.",
+        "Nu oferă numărul comenzii sau alte detalii pe care să le poți compara.",
+        "Îți spune că verificarea se poate face doar prin linkul din mesaj."
+      ],
+      "feedback": {
+        "correct": "Ai recunoscut combinația dintre plata neașteptată și grabă. Nu plăti din email; verifică împreună cu un adult comanda și livrarea din aplicația folosită la cumpărare sau prin date de contact cunoscute.",
+        "incorrect": "O taxă mică nu face cererea sigură. Lipsa detaliilor comenzii și presiunea de a introduce datele cardului sunt motive să verifici livrarea separat, fără linkul din mesaj."
+      },
+      "question": "Acest email pare sigur sau suspect?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Pare în regulă"
+        },
+        {
+          "id": "suspicious",
+          "text": "Pare suspect"
+        }
+      ]
+    },
+    "en": {
+      "sender_name": "Paper Kite Delivery",
+      "sender_email": "parcels@taxa-zmeu.invalid",
+      "subject": "Parcel on hold: pay a small fee by tonight",
+      "body": "Hello,\nYour parcel cannot be delivered because an address fee is unpaid. Pay 4 lei by tonight or we will return it.\nEnter your card details through the link below. No order number is needed; this fee can only be checked here.\nThe Paper Kite Delivery team",
+      "link_text": "Pay the parcel fee",
+      "link_url": "https://taxa-zmeu.invalid/payment",
+      "explanation": "A small amount can make the request seem unimportant, but the message asks for card details under time pressure. It gives no details linking the parcel to an order and insists the payment can only be checked through its link.",
+      "clues": [
+        "It asks for card details to pay an unexpected fee.",
+        "It threatens to return the parcel by tonight.",
+        "It gives no order number or other details you can compare.",
+        "It says the fee can only be checked through the message's link."
+      ],
+      "feedback": {
+        "correct": "You recognized the unexpected payment and pressure. Do not pay through the email; check the order and delivery with an adult using the shopping app or contact details you already know.",
+        "incorrect": "A small fee does not make the request safe. Missing order details and pressure to enter card details are reasons to check the delivery separately, without using the message's link."
+      },
+      "question": "Is this email safe or suspicious?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Looks safe"
+        },
+        {
+          "id": "suspicious",
+          "text": "Looks suspicious"
+        }
+      ]
+    }
+  },
+  "PASSWORD_PHISHING": {
+    "category": "account_verification",
+    "is_phishing": true,
+    "correct_answer": "suspicious",
+    "ro": {
+      "sender_name": "Suport Clubul Pixel de Hârtie",
+      "sender_email": "conturi@suport-pixel.invalid",
+      "subject": "Verifică parola pentru a păstra proiectele",
+      "body": "Salut!\nActualizăm conturile Clubului Pixel de Hârtie. Pentru a păstra proiectele salvate, verifică parola până la sfârșitul zilei.\nFolosește pagina de mai jos și scrie parola actuală și codul de conectare primit pe telefon. Nu deschide aplicația obișnuită: pentru această verificare acceptăm doar pagina din mesaj.\nEchipa de suport",
+      "link_text": "Verifică accesul la cont",
+      "link_url": "https://suport-pixel.invalid/verificare",
+      "explanation": "Mesajul amenință pierderea proiectelor și cere parola actuală împreună cu un cod de conectare. Încercarea de a te îndepărta de aplicația obișnuită este încă un motiv să verifici cererea separat.",
+      "clues": [
+        "Cere parola actuală și codul de conectare printr-o pagină din email.",
+        "Folosește teama de a pierde proiectele pentru a te grăbi.",
+        "Insistă să nu deschizi aplicația pe care o folosești de obicei.",
+        "Un nume de suport familiar nu dovedește că cererea vine de la echipa reală."
+      ],
+      "feedback": {
+        "correct": "Ai identificat o cerere suspectă de date de conectare. Nu oferi parola sau codul; deschide separat aplicația cunoscută și cere unui adult să te ajute să verifici cu echipa de suport.",
+        "incorrect": "Faptul că mesajul pare să vină de la suport nu este suficient. Cererea parolei și codului, amenințarea și evitarea aplicației obișnuite sunt indicii de înșelătorie; verifică separat."
+      },
+      "question": "Acest email pare sigur sau suspect?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Pare în regulă"
+        },
+        {
+          "id": "suspicious",
+          "text": "Pare suspect"
+        }
+      ]
+    },
+    "en": {
+      "sender_name": "Paper Pixel Club Support",
+      "sender_email": "accounts@suport-pixel.invalid",
+      "subject": "Verify your password to keep your projects",
+      "body": "Hello!\nWe are updating Paper Pixel Club accounts. To keep your saved projects, verify your password by the end of today.\nUse the page below and enter your current password and the sign-in code sent to your phone. Do not open your usual app: we only accept the page in this message for this check.\nThe support team",
+      "link_text": "Verify account access",
+      "link_url": "https://suport-pixel.invalid/verify",
+      "explanation": "The message threatens the loss of projects and asks for a current password together with a sign-in code. Steering you away from your usual app is another reason to check the request separately.",
+      "clues": [
+        "It asks for a current password and sign-in code through a page in an email.",
+        "It uses the fear of losing projects to rush you.",
+        "It insists you should not open the app you normally use.",
+        "A familiar support name does not prove the request came from the real team."
+      ],
+      "feedback": {
+        "correct": "You identified a suspicious request for sign-in details. Do not share your password or code; open the known app separately and ask an adult to help check with support.",
+        "incorrect": "Looking like a support message is not enough. The password and code request, threat, and instruction to avoid your usual app are warning signs; check separately."
+      },
+      "question": "Is this email safe or suspicious?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Looks safe"
+        },
+        {
+          "id": "suspicious",
+          "text": "Looks suspicious"
+        }
+      ]
+    }
+  },
+  "LEGITIMATE_EMAIL": {
+    "category": "routine_notification",
+    "is_phishing": false,
+    "correct_answer": "safe",
+    "ro": {
+      "sender_name": "Biblioteca Felinar de Hârtie",
+      "sender_email": "notificari@biblioteca-felinar.invalid",
+      "subject": "Reamintire: termenul cărții împrumutate este mâine",
+      "body": "Bună!\nAcesta este un memento pentru cartea împrumutată de la Biblioteca Felinar de Hârtie: termenul de returnare este mâine.\nNu trebuie să răspunzi la acest mesaj și nu cerem parole, coduri sau plăți prin email. Poți vedea împrumuturile deschizând separat aplicația bibliotecii pe care o folosești deja sau poți întreba la ghișeu.\nDacă nu recunoști împrumutul, verifică la bibliotecă folosind datele de contact pe care le ai deja.\nEchipa bibliotecii",
+      "link_text": null,
+      "link_url": null,
+      "explanation": "În acest exercițiu, mesajul este o notificare obișnuită: nu cere date secrete sau bani și nu te trimite la un link. Aceste indicii nu dovedesc singure cine l-a trimis; dacă nu recunoști împrumutul, verifică separat la bibliotecă.",
+      "clues": [
+        "Anunță un termen obișnuit, fără amenințări sau cereri de acțiune imediată.",
+        "Nu cere parola, coduri de conectare, date de card sau plată.",
+        "Nu conține linkuri sau atașamente.",
+        "Încurajează verificarea în aplicația cunoscută sau la bibliotecă, fără a folosi un contact nou din mesaj."
+      ],
+      "feedback": {
+        "correct": "Ai ales notificarea obișnuită din acest exercițiu. Nu există o cerere suspectă de date sau bani; totuși, un nume ori o adresă familiară nu garantează siguranța, așa că verifică separat dacă mesajul este neașteptat.",
+        "incorrect": "Prudența este utilă, dar mesajul nu oferă aici suficiente indicii pentru a-l numi o înșelătorie. Nu cere secrete sau bani și recomandă verificarea independentă; dacă ai dubii, întreabă biblioteca printr-un contact cunoscut."
+      },
+      "question": "Acest email pare sigur sau suspect?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Pare în regulă"
+        },
+        {
+          "id": "suspicious",
+          "text": "Pare suspect"
+        }
+      ]
+    },
+    "en": {
+      "sender_name": "Paper Lantern Library",
+      "sender_email": "notices@biblioteca-felinar.invalid",
+      "subject": "Reminder: your borrowed book is due tomorrow",
+      "body": "Hello!\nThis is a reminder about your book from Paper Lantern Library: it is due back tomorrow.\nYou do not need to reply, and we do not ask for passwords, codes, or payments by email. You can view your loans by opening the library app you already use separately, or ask at the library desk.\nIf you do not recognize the loan, check with the library using contact details you already have.\nThe library team",
+      "link_text": null,
+      "link_url": null,
+      "explanation": "In this exercise, the message is a routine notification: it asks for no secrets or money and sends you to no link. These clues alone do not prove who sent it; if you do not recognize the loan, check with the library separately.",
+      "clues": [
+        "It gives an ordinary due-date reminder without threats or demands for immediate action.",
+        "It does not request passwords, sign-in codes, card details, or payment.",
+        "It contains no links or attachments.",
+        "It encourages checking in a known app or at the library, without introducing a new contact from the message."
+      ],
+      "feedback": {
+        "correct": "You chose the routine notification in this exercise. There is no suspicious request for secrets or money; still, a familiar name or address does not guarantee safety, so check separately if the message is unexpected.",
+        "incorrect": "Being cautious is useful, but this message does not provide enough clues to call it a scam. It asks for no secrets or money and recommends independent checking; if unsure, ask the library through a known contact."
+      },
+      "question": "Is this email safe or suspicious?",
+      "options": [
+        {
+          "id": "safe",
+          "text": "Looks safe"
+        },
+        {
+          "id": "suspicious",
+          "text": "Looks suspicious"
+        }
+      ]
+    }
+  }
+}

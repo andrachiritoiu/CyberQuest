@@ -225,7 +225,18 @@ Salvate în SQLite; rămân după repornire și după `DELETE /api/history`.
 
 Fără `confirm=true`: `400 CONFIRM_REQUIRED`.
 
-### `GET /api/reports/{id}` · `POST /api/ask` → `501 NOT_IMPLEMENTED` (C9, E6)
+### `GET /api/reports/{id}` → `501 NOT_IMPLEMENTED` (C9)
+
+### `POST /api/ask` (E6)
+
+Deterministic scan-grounded answers; see [ASK-E6.md](ASK-E6.md) for the contract,
+supported question grammar, evidence format, verification and authorization handoff.
+Accepts `scan_id` (alias `scanId`), `question`, `language` (`ro` or `en`),
+and optional `device_id` (alias `deviceId`, selecting an exact device IP).
+Returns `answer`, `grounded`, `evidence`, `scan_id`.
+Requires the existing confirmation header plus a trusted authenticated Principal
+and scan ownership authorization. Without C's authentication/ACL integration,
+requests fail closed with 401 or 503; localhost access is not authorization.
 
 ## Pornire
 
