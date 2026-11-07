@@ -83,18 +83,34 @@ public class LocalhostGuardFilter extends OncePerRequestFilter {
         chain.doFilter(req, res);
     }
 
-    /** "localhost:8080" -> "localhost"; "[::1]:8080" -> "[::1]" (refuzat). */
+    /** Portul optional din Host: doar ":" urmat de 1-5 cifre. */
+    private static final java.util.regex.Pattern PORT = java.util.regex.Pattern.compile("^(:\\d{1,5})?$");
+
+    /**
+     * "localhost:8080" -> "localhost"; "[::1]:8080" -> "[::1]" (refuzat).
+     * Un Host malformat ("localhost:8080.evil.com", "127.0.0.1:8080@evil.com", "localhost:evil") devine ""
+     * si este refuzat: dupa nume poate urma doar un port numeric.
+     */
     static String hostName(String host) {
         if (host == null) {
             return "";
         }
         String h = host.trim().toLowerCase(Locale.ROOT);
+        String name;
+        String rest;
         if (h.startsWith("[")) {
             int end = h.indexOf(']');
-            return end < 0 ? h : h.substring(0, end + 1);
+            if (end < 0) {
+                return "";
+            }
+            name = h.substring(0, end + 1);
+            rest = h.substring(end + 1);
+        } else {
+            int colon = h.indexOf(':');
+            name = colon < 0 ? h : h.substring(0, colon);
+            rest = colon < 0 ? "" : h.substring(colon);
         }
-        int colon = h.indexOf(':');
-        return colon < 0 ? h : h.substring(0, colon);
+        return PORT.matcher(rest).matches() ? name : "";
     }
 
     private boolean isAllowedOrigin(String origin, int localPort) {
