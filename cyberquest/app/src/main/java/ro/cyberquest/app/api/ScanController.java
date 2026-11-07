@@ -74,16 +74,20 @@ public class ScanController {
         return traces.trace(id);
     }
 
-    /** Numele fisierului vine de la utilizator: pastram doar numele de baza, fara cai si caractere de control. */
+    /**
+     * Numele fisierului vine de la utilizator: pastram doar numele de baza, fara cai, caractere de control
+     * sau "..". Este doar o eticheta in istoric; nu se scrie niciodata un fisier cu acest nume.
+     */
     static String safeFileName(String name) {
         if (name == null || name.isBlank()) {
             return "upload.xml";
         }
         String base = name.replace('\\', '/');
         base = base.substring(base.lastIndexOf('/') + 1).replaceAll("\\p{Cntrl}", "").strip();
-        if (base.isEmpty()) {
-            return "upload.xml";
+        if (base.isEmpty() || base.chars().allMatch(c -> c == '.')) {
+            return "upload.xml"; // ".", "..", "..." nu sunt nume de fisier
         }
+        base = base.replace("..", "_");
         return base.length() > 128 ? base.substring(0, 128) : base;
     }
 }
