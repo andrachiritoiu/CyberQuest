@@ -78,6 +78,15 @@ CREATE TABLE IF NOT EXISTS preferences (
     value TEXT
 );
 
+-- Local session accounts (AuthService). Idempotent: existing local users survive.
+CREATE TABLE IF NOT EXISTS auth_users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
 -- Single-computer demo pairing only: no accounts or network-score relationship.
 CREATE TABLE IF NOT EXISTS local_agent_pairing (
     id INTEGER PRIMARY KEY CHECK(id=1),
