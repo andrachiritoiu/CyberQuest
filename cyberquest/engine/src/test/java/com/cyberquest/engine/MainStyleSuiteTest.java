@@ -1,6 +1,8 @@
 package com.cyberquest.engine;
 
+import com.cyberquest.engine.analysis.B6AnalysisTest;
 import com.cyberquest.engine.analysis.DetectionEngineTest;
+import com.cyberquest.engine.mission.MissionEngineTest;
 import com.cyberquest.engine.analysis.OfficialDetectionRulesTest;
 import com.cyberquest.engine.batch.BatchAnalysisTest;
 import org.junit.jupiter.api.Test;
@@ -29,5 +31,20 @@ class MainStyleSuiteTest {
     @Test
     void batchAnalysisAndCsv() throws Exception {
         BatchAnalysisTest.main(new String[0]);
+    }
+
+    @Test
+    void b6AnalysisPolicies() throws Exception {
+        B6AnalysisTest.main(new String[0]);
+    }
+
+    @Test
+    void b7Robustness() throws Exception {
+        B7RobustnessTest.main(new String[0]);
+    }
+
+    @Test
+    void b8MissionEngine() throws Exception {
+        MissionEngineTest.main(new String[0]);
     }
 }
