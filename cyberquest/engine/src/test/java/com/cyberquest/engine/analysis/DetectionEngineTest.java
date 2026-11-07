@@ -178,7 +178,8 @@ public final class DetectionEngineTest {
 
     private static Device device(List<Finding> findings) {
         return new Device("192.0.2.1", "test-host", "test-vendor", "AA:BB:CC:**:**:**", "test-type",
-                List.of(new Port(443, "tcp", "closed", "https", "test-version"),
+                List.of(new Port(443, "tcp", "closed", "https", "test-version",
+                                "test-title", "ssl", "test-product", "test-service-version"),
                         new Port(53, "udp", "open|filtered", null, null)), findings);
     }
 
