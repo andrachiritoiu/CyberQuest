@@ -6,7 +6,7 @@ Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JS
 > oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
 > `most_dangerous`, `first_fix_code` și `type` vin din B6 (motorul lui B); `network` este încă `null`.
 > Compare (C5), notificările (C6), trace (C7), preferințele și scanarea live (C8) sunt reale; nu mai e nimic mock.
-> Guardrail-ul folosește rețeaua **reală** a laptopului (Windows sau Linux). Doar raportul PDF (C9) lipsește.
+> Guardrail-ul folosește rețeaua **reală** a laptopului (Windows sau Linux). Raportul PDF (C9) este gata.
 >
 > **Pentru UI cu date complete:** porniți cu profilul `dev`. Dacă istoricul e gol, se încarcă două scanări
 > demonstrative (60 → 100, 3 findings rezolvate).
@@ -46,7 +46,7 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | |
 | 422 | `PARSE_ERROR` | fișierul nu e nmap XML valid (ex. V7) |
 | 500 | `INTERNAL_ERROR` | orice altceva, fără stack trace |
-| 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă (`/api/reports/{id}`, `/api/ask`) |
+| 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă |
 
 Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
 
@@ -233,7 +233,20 @@ Salvate în SQLite; rămân după repornire și după `DELETE /api/history`.
 
 Fără `confirm=true`: `400 CONFIRM_REQUIRED`.
 
-### `GET /api/reports/{id}` → `501 NOT_IMPLEMENTED` (C9)
+### `GET /api/reports/{id}[?lang=ro|en]` → PDF (C9)
+
+Raportul Enterprise local (OpenPDF, fără serviciu extern), descărcat ca fișier
+`cyberquest-scan-{id}-{lang}.pdf`. Fără `lang` se folosește limba din preferințe. Pentru UI: un link/buton
+de descărcare către acest URL (nu e JSON).
+
+- Conținutul vine din `content/report.json` (E8): cele **6 secțiuni în ordine fixă**, într-o singură limbă,
+  plus **avertismentul NIS2 obligatoriu**, într-o casetă vizibilă, mereu prezent.
+- Date doar din scanarea selectată: valorile lipsă apar ca „nu se poate determina” sau „—”, niciodată
+  inventate; un scor `0` rămâne `0`. Findings, severități, puncte și prioritatea sunt exact cele salvate.
+- Scanare `running`/`failed`: raportul se generează totuși, cu toate secțiunile în starea „gol”, fără scor,
+  și cu avertismentul.
+- Textul din fișierul nmap (servicii, dovezi) e scris doar ca text; fontul DejaVuSans e inclus (diacritice).
+- Erori: `404 NOT_FOUND`, `400 INVALID_LANGUAGE`.
 
 ### `POST /api/ask` (E6)
 
