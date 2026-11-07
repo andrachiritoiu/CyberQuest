@@ -22,7 +22,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
   const ModeIcon = mode === "family" ? Users : Building2;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line/60 bg-night-950/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-line/60 bg-gradient-to-b from-night-950/95 via-night-950/85 to-night-950/70 shadow-[0_14px_34px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl">
       <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <Button

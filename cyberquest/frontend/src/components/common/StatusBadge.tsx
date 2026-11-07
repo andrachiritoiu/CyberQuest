@@ -27,7 +27,10 @@ interface StatusBadgeProps {
 export function StatusBadge({ tone, label }: StatusBadgeProps) {
   return (
     <Badge variant={TONE_VARIANTS[tone]}>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_6px_currentColor]"
+      />
       {label}
     </Badge>
   );

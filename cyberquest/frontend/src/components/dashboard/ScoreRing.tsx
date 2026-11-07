@@ -47,7 +47,7 @@ export function ScoreRing({ score, status, size = "lg" }: ScoreRingProps) {
     <div
       role="img"
       aria-label={ariaLabel}
-      className={`relative ${dimension} shrink-0`}
+      className={`score-ring relative ${dimension} shrink-0`}
     >
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <circle
