@@ -80,17 +80,18 @@ class A8SecurityHardeningTest {
      * Hotspot-ul corect tot trebuie sa respecte toate celelalte conditii ale guardrail-ului.
      */
     @Test
-    void hotspotSsidIsExactTeamNameAndStillRequiresAllOtherGuardConditions() {
-        String team = "devspark";
+    void hotspotSsidMatchesConfiguredTeamAndStillRequiresAllOtherGuardConditions() {
+        assertFalse(ScopeGuard.isTeamHotspot("RSH-devspark", "2026"));
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check(
+                "192.168.1.5",
+                new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), "2026"),
+                true).code());
 
-        assertTrue(ScopeGuard.isTeamHotspot("RSH-devspark", team));
-        assertFalse(ScopeGuard.isTeamHotspot("RSH-devspark ", team));
-        assertFalse(ScopeGuard.isTeamHotspot("RSH-2026", team));
+        assertTrue(ScopeGuard.isTeamHotspot("RSH-2026", "2026"));
+        NetworkContext numericHotspot =
+                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), "2026");
 
-        NetworkContext hotspot =
-                new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), team);
-
-        assertTrue(ScopeGuard.check("192.168.1.5", hotspot, true).allowed());
+        assertTrue(ScopeGuard.check("192.168.1.5", numericHotspot, true).allowed());
         assertEquals(GuardCode.CONFIRM_REQUIRED,
                 ScopeGuard.check("192.168.1.5", hotspot, false).code());
         assertEquals(GuardCode.OUT_OF_SCOPE,

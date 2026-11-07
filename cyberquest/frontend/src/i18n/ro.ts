@@ -4,6 +4,8 @@ type TranslationKey = keyof typeof en;
 
 export const ro: Record<TranslationKey, string> = {
   "app.name": "CyberQuest",
+  "nav.management": "Administrare",
+  "nav.connectAgent": "Conectează agentul",
   "app.tagline": "Rețele sigure, explicate simplu.",
 
   "nav.section": "Spațiu de lucru",
