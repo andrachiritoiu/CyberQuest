@@ -33,7 +33,7 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | HTTP | `error_code` | Când |
 |---|---|---|
 | 400 | `BAD_REQUEST` | JSON stricat, id nenumeric |
-| 400 | `FILE_REQUIRED` | import fără fișier |
+| 400 | `FILE_REQUIRED` | import sau analiză e-mail fără fișier |
 | 400 | `INVALID_TARGET`, `IPV6_NOT_SUPPORTED`, `TOO_LARGE`, `CONFIRM_REQUIRED` | guardrail: cerere greșită |
 | 400 | `SAME_SCAN`, `INVALID_CODE`, `INVALID_PREFERENCE` | validări |
 | 403 | `PUBLIC_IP`, `RESERVED_IP`, `OUT_OF_SCOPE`, `NOT_TEAM_HOTSPOT` | guardrail: țintă nepermisă |
@@ -43,8 +43,10 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | 409 | `SCAN_IN_PROGRESS` | o scanare live rulează deja |
 | 409 | `SCAN_NOT_COMPLETE` | compare pe o scanare `running` sau `failed` |
 | 413 | `FILE_TOO_LARGE` | fișier > 10 MB |
+| 413 | `EML_TOO_LARGE` | e-mail (.eml) > 1 MB |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | |
 | 422 | `PARSE_ERROR` | fișierul nu e nmap XML valid (ex. V7) |
+| 422 | `EML_EMPTY`, `EML_INVALID` | e-mail gol / fișierul nu este un e-mail (fără antete valide, binar, > 200 de antete) |
 | 500 | `INTERNAL_ERROR` | orice altceva, fără stack trace |
 | 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă |
 
@@ -261,6 +263,65 @@ Returns `answer`, `grounded`, `evidence`, `scan_id`.
 Requires the existing confirmation header plus a trusted authenticated Principal
 and scan ownership authorization. Without C's authentication/ACL integration,
 requests fail closed with 401 or 503; localhost access is not authorization.
+
+### `POST /api/eml/analyze` (C12, P3 – bonus)
+
+Analiza locală a unui e-mail salvat (`.eml`) cu motorul B11 (`engine`, pachetul `ro.cyberquest.engine.eml`).
+`multipart/form-data`, câmpul `file`, cu antetul `X-CyberQuest-Confirm: 1` (ca orice `POST`). Răspuns `200`.
+
+**Rezultatul este un set de indicii, nu un verdict.** Nu există câmp „este phishing” și nici scor de risc.
+Funcția nu atinge scanările, scorul rețelei, notificările sau CSV-urile.
+
+```json
+{
+  "clues": [
+    { "code": "ATTACHMENT_RISKY_TYPE", "strength": "high", "evidence": "factura.pdf.exe",
+      "explanation_ro": "Atașamentul are un tip de fișier care poate rula cod …", "explanation_en": "The attachment …" },
+    { "code": "LINK_DISPLAY_MISMATCH", "strength": "high",
+      "evidence": "example-bank[.]test → login[.]example[.]invalid", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "FROM_REPLYTO_MISMATCH", "strength": "medium",
+      "evidence": "From: example-bank[.]test; Reply-To: example[.]invalid", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "PRESSURE_LANGUAGE", "strength": "medium", "evidence": "contul tău va fi blocat",
+      "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "SPF_FAIL", "strength": "medium", "evidence": "spf=fail", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "LINK_NON_HTTPS", "strength": "low", "evidence": "hxxp://192[.]0[.]2[.]15",
+      "explanation_ro": "…", "explanation_en": "…" }
+  ],
+  "headers": { "from": "s***@example-bank.test", "reply_to": "r***@example.invalid",
+               "return_path": "b***@bulk.example.net", "subject": "Urgent: contul tău va fi blocat",
+               "date": "Mon, 2 Nov 2026 10:00:00 +0000", "received_hops": 1 },
+  "links": [ { "display_domain": "example-bank[.]test", "target_domain_defanged": "login[.]example[.]invalid", "mismatch": true },
+             { "display_domain": null, "target_domain_defanged": "192[.]0[.]2[.]15", "mismatch": false } ],
+  "attachments": [ { "filename_sanitized": "factura.pdf.exe", "declared_type": "application/octet-stream", "size": 17 } ],
+  "authentication": { "spf": "fail", "dkim": "none", "dmarc": "fail" },
+  "limitations": [
+    { "ro": "Rezultatul este un set de indicii, nu un verdict: …", "en": "The result is a set of clues, not a verdict: …" },
+    { "ro": "Antetele unui e-mail … pot fi falsificate …", "en": "E-mail headers … can be forged …" },
+    { "ro": "Nu s-a deschis niciun link, … și nu s-a analizat conținutul atașamentelor.", "en": "No link was opened, …" },
+    { "ro": "Lipsa unui indiciu nu înseamnă că mesajul este sigur.", "en": "The absence of a clue does not mean the message is safe." }
+  ]
+}
+```
+
+- `clues`: ordonate după `strength` (`high` → `medium` → `low`), apoi `code`, apoi `evidence`. Coduri:
+  `FROM_REPLYTO_MISMATCH`, `FROM_RETURNPATH_MISMATCH`, `SPF_FAIL`, `DKIM_FAIL`, `DMARC_FAIL` (doar dacă antetul
+  spune explicit `fail`), `LINK_DISPLAY_MISMATCH`, `LINK_IP_ADDRESS`, `LINK_SHORTENER`, `LINK_NON_HTTPS`,
+  `PRESSURE_LANGUAGE` (evidența este expresia din lista fixă, nu textul mesajului), `ATTACHMENT_RISKY_TYPE`,
+  `NO_AUTH_INFO` (informativ). Cel mult 10 indicii de același tip.
+- `authentication.*`: `pass` | `fail` | `softfail` | `neutral` | `none` | `error` | `unknown` |
+  `signed_unverified` (există `DKIM-Signature`, dar fără rezultat) | `not_available` (mesajul nu are informații).
+  Sunt valorile scrise de serverele de e-mail în antete; aplicația nu verifică nimic (nu face DNS).
+- `limitations`: mereu cele 4 de mai sus, plus, la nevoie: prea multe părți MIME (> 50), multipart imbricat
+  pe mai mult de 5 niveluri, prea multe linkuri (> 100), prea multe antete într-o parte, text nedecodabil,
+  semnătură DKIM neverificată.
+- Fără corpul mesajului, fără URL-uri complete (doar domenii „defanged”, `[.]`; în `subject`, un URL devine
+  `hxxps://domeniu[.]tld`), fără adrese complete (`a***@domeniu`). Linkurile nu se deschid. Atașamentele nu se
+  decodează și nu se salvează: doar nume curățat, tip declarat și `size` (aproximativ, în octeți, calculat fără decodare).
+- Tot textul (subiect, nume de fișier, evidențe) este **nesigur**: se afișează doar ca text.
+- `display_domain` este `null` când textul linkului nu arată un domeniu („Click aici”) sau linkul vine din text simplu.
+- Erori: `413 EML_TOO_LARGE` (> 1 MB), `422 EML_EMPTY`, `422 EML_INVALID`, `400 FILE_REQUIRED`.
+- Audit: fiecare analiză reușită scrie un rând în `eml_audit_events` (pasul `EML_ANALYZED`, `ts`, detalii
+  `{size_bytes, sha256, clues}`). E-mailul și adresele nu se salvează. `DELETE /api/history` golește și această tabelă.
 
 ## Pornire
 
