@@ -22,6 +22,7 @@
     <modules>
         <module>engine</module>
         <module>app</module>
+        <module>agent</module>
     </modules>
 
     <properties>

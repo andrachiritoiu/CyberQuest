@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE nmaprun>
+<!-- Synthetic test fixture only; not production scan output. -->
+<nmaprun><host><address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames><hostname name="test-host"/></hostnames><ports>
+<port protocol="tcp" portid="8081"><state state="open"/>
+<service name="http" product="Apache httpd" version="2.2.34"/>
+<script id="http-title" output="Admin Login"/></port>
+</ports></host></nmaprun>
