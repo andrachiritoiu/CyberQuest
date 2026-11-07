@@ -1,6 +1,5 @@
 import { ArrowLeft, ShieldQuestion } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { DemoDataBanner } from "../components/common/DemoDataBanner";
 import { EmptyPanel } from "../components/common/EmptyPanel";
 import { ErrorState } from "../components/common/ErrorState";
 import { LoadingState } from "../components/common/LoadingState";
@@ -49,8 +48,7 @@ export function DeviceDetailsPage() {
   if (scan.status !== "completed") {
     return (
       <div className="space-y-6">
-        {scan.isMock ? <DemoDataBanner /> : null}
-        <BackLink to={backTo} />
+                <BackLink to={backTo} />
         <ScanStatusView scan={scan} mode={mode} />
       </div>
     );
@@ -61,8 +59,7 @@ export function DeviceDetailsPage() {
   if (!device) {
     return (
       <div className="space-y-6">
-        {scan.isMock ? <DemoDataBanner /> : null}
-        <BackLink to={backTo} />
+                <BackLink to={backTo} />
         <EmptyPanel
           icon={ShieldQuestion}
           title={t("devices.notFoundTitle")}
@@ -74,8 +71,7 @@ export function DeviceDetailsPage() {
 
   return (
     <div className="space-y-6">
-      {scan.isMock ? <DemoDataBanner /> : null}
-      <DeviceDetailsView
+            <DeviceDetailsView
         scan={scan}
         device={device}
         mode={mode}

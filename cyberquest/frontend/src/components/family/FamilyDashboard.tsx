@@ -30,7 +30,6 @@ import {
 } from "../../lib/missions";
 import { selectFirstAction } from "../../lib/priority";
 import type { Device, ScanResult, SecurityFinding } from "../../types";
-import { DemoDataBanner } from "../common/DemoDataBanner";
 import { DeviceIcon } from "../common/DeviceIcon";
 import { PageHeader } from "../common/PageHeader";
 import {
@@ -184,8 +183,6 @@ export function FamilyDashboard({ scan, onRefresh }: FamilyDashboardProps) {
           ) : null
         }
       />
-
-      {scan.isMock ? <DemoDataBanner /> : null}
 
       {!completed ? (
         <ScanStatusView scan={scan} mode="family" />

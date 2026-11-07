@@ -15,12 +15,10 @@ import { Card } from "../components/ui/card";
 import { useNotifications } from "../contexts/NotificationsContext";
 import { usePreferences } from "../contexts/PreferencesContext";
 import { useTranslation } from "../hooks/useTranslation";
-import { isMockDataEnabled } from "../services/api";
 
 export function NotificationsPage() {
   const { mode } = usePreferences();
   const { t } = useTranslation();
-  const mocksEnabled = isMockDataEnabled();
   const {
     notifications,
     unreadCount,
@@ -76,11 +74,7 @@ export function NotificationsPage() {
       <Notification
         tone="info"
         title={t("notifications.generatedNoteTitle")}
-        body={t(
-          mocksEnabled
-            ? "notifications.generatedNote"
-            : "notifications.backendNote",
-        )}
+        body={t("notifications.backendNote")}
       />
 
       {isLoading ? (

@@ -48,11 +48,7 @@ import {
   validateXmlFile,
   type XmlValidationError,
 } from "../lib/xml";
-import {
-  ApiError,
-  isMockDataEnabled,
-  localizedApiMessage,
-} from "../services/api";
+import { ApiError, localizedApiMessage } from "../services/api";
 import {
   fetchNetworkInfo,
   fetchScanSummaries,
@@ -109,7 +105,6 @@ export function ScanPage() {
   const { mode } = usePreferences();
   const { t, language } = useTranslation();
   const navigate = useNavigate();
-  const mocksEnabled = isMockDataEnabled();
   const liveAvailable = isLiveScanAvailable();
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -341,14 +336,6 @@ export function ScanPage() {
         icon={Radar}
       />
 
-      {mocksEnabled ? (
-        <Notification
-          tone="info"
-          title={t("scan.mockNoticeTitle")}
-          body={t("scan.mockNoticeBody")}
-        />
-      ) : null}
-
       {pageNotification ? (
         <Notification
           tone={pageNotification.tone}
@@ -538,11 +525,6 @@ export function ScanPage() {
               <Play aria-hidden="true" />
               {t("scan.live.start")}
             </Button>
-            {mocksEnabled ? (
-              <p className="text-[11px] leading-relaxed text-ink-500">
-                {t("scan.live.demoLabel")}
-              </p>
-            ) : null}
             {!liveAvailable ? (
               <div className="rounded-xl border border-line/70 bg-night-800/40 p-3">
                 <p className="text-sm font-medium text-ink-200">

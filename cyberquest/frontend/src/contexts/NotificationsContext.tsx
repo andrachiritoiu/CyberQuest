@@ -7,21 +7,14 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { isMockDataEnabled } from "../services/api";
 import {
   fetchBackendNotifications,
   markBackendNotificationRead,
   type BackendNotification,
 } from "../services/notificationService";
-import { fetchScanHistory } from "../services/scanService";
-import type {
-  LocalizedText,
-  ScanHistoryEntry,
-  SecurityFinding,
-} from "../types";
+import type { LocalizedText, SecurityFinding } from "../types";
 
 const READ_STORAGE_KEY = "cyberquest.notifications.read";
-const MAX_NOTIFICATIONS = 24;
 
 export type AppNotificationKind =
   | "finding"
@@ -85,81 +78,6 @@ function persistReadIds(ids: Set<string>) {
   }
 }
 
-function isImportantSeverity(severity: string): boolean {
-  const normalized = severity.toLowerCase();
-  return normalized === "critical" || normalized === "high";
-}
-
-function timeValue(timestamp: string | null | undefined): number {
-  const parsed = timestamp ? Date.parse(timestamp) : Number.NaN;
-  return Number.isNaN(parsed) ? 0 : parsed;
-}
-
-function buildNotifications(entries: ScanHistoryEntry[]): AppNotification[] {
-  const map = new Map<string, AppNotification>();
-
-  for (const entry of entries) {
-    const { scan, summary } = entry;
-    const timestamp = scan?.meta.scannedAt ?? summary.scannedAt ?? "";
-    const networkName = scan?.network.name ?? null;
-
-    if (summary.status === "completed") {
-      map.set(`scan:${summary.scan_id}:completed`, {
-        id: `scan:${summary.scan_id}:completed`,
-        kind: "scan_completed",
-        scanId: summary.scan_id,
-        timestamp,
-        severity: null,
-        finding: null,
-        deviceName: null,
-        networkName,
-      });
-
-      if (scan) {
-        for (const finding of scan.findings) {
-          if (!isImportantSeverity(finding.severity)) {
-            continue;
-          }
-          const device = finding.deviceId
-            ? (scan.devices.find((item) => item.id === finding.deviceId) ??
-              null)
-            : null;
-          const id = `finding:${scan.scan_id}:${finding.id}`;
-          map.set(id, {
-            id,
-            kind: "finding",
-            scanId: scan.scan_id,
-            timestamp,
-            severity: finding.severity,
-            finding,
-            deviceName: device?.name ?? null,
-            networkName,
-          });
-        }
-      }
-    } else if (summary.status === "failed") {
-      map.set(`scan:${summary.scan_id}:failed`, {
-        id: `scan:${summary.scan_id}:failed`,
-        kind: "scan_failed",
-        scanId: summary.scan_id,
-        timestamp,
-        severity: null,
-        finding: null,
-        deviceName: null,
-        networkName,
-      });
-    }
-  }
-
-  return [...map.values()]
-    .sort(
-      (a, b) =>
-        timeValue(b.timestamp) - timeValue(a.timestamp) ||
-        a.id.localeCompare(b.id, "en"),
-    )
-    .slice(0, MAX_NOTIFICATIONS);
-}
-
 function mapBackendNotification(
   notification: BackendNotification,
 ): AppNotification {
@@ -194,26 +112,22 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     setIsLoading(true);
     setError(null);
 
-    const loading = isMockDataEnabled()
-      ? fetchScanHistory(requestId > 0).then((entries) =>
-          buildNotifications(entries),
-        )
-      : fetchBackendNotifications().then((items) => {
-          const backendReadIds = items
-            .filter((item) => item.read)
-            .map((item) => `backend:${item.id}`);
-          if (backendReadIds.length > 0) {
-            setReadIds((current) => {
-              const next = new Set(current);
-              for (const id of backendReadIds) {
-                next.add(id);
-              }
-              persistReadIds(next);
-              return next;
-            });
+    const loading = fetchBackendNotifications().then((items) => {
+      const backendReadIds = items
+        .filter((item) => item.read)
+        .map((item) => `backend:${item.id}`);
+      if (backendReadIds.length > 0) {
+        setReadIds((current) => {
+          const next = new Set(current);
+          for (const id of backendReadIds) {
+            next.add(id);
           }
-          return items.map(mapBackendNotification);
+          persistReadIds(next);
+          return next;
         });
+      }
+      return items.map(mapBackendNotification);
+    });
 
     loading
       .then((items) => {
