@@ -29,14 +29,16 @@ PY
 if [[ "$BIND_IP" != "127.0.0.1" ]]; then
   WIFI_LIST="$(nmcli -t -f ACTIVE,SSID dev wifi 2>/dev/null || true)"
   SSID="$(awk -F: '$1=="yes"{print $2; found=1} END{if(!found) print ""}' <<<"$WIFI_LIST")"
-  # Must match C4 ScopeGuard: ^RSH-[0-9]+$ (for example RSH-2026).
-  if [[ ! "$SSID" =~ ^RSH-[0-9]+$ ]]; then
-    echo "error: refusing non-loopback bind: active Wi-Fi SSID is '${SSID:-none}', not RSH-<number>." >&2
-    echo "C4 ScopeGuard requires ^RSH-[0-9]+\$. Create it with: ./scripts/hotspot.sh <wifi-interface>" >&2
+  TEAM_NAME="${CYBERQUEST_TEAM_NAME:-devspark}"
+  EXPECTED_SSID="RSH-${TEAM_NAME}"
+  # Exact team SSID, no trimming: trailing spaces and unrelated names are rejected.
+  if [[ "$SSID" != "$EXPECTED_SSID" ]]; then
+    echo "error: refusing non-loopback bind: active Wi-Fi SSID is '${SSID:-none}', expected exactly '${EXPECTED_SSID}'." >&2
+    echo "Create it with: CYBERQUEST_TEAM_NAME='${TEAM_NAME}' ./scripts/hotspot.sh <wifi-interface>" >&2
     exit 1
   fi
   if [[ "${CYBERQUEST_LAB_CONFIRM:-0}" != "1" ]]; then
-    echo "error: set CYBERQUEST_LAB_CONFIRM=1 to publish the lab on the RSH-<number> hotspot." >&2
+    echo "error: set CYBERQUEST_LAB_CONFIRM=1 to publish the lab on the '${EXPECTED_SSID}' hotspot." >&2
     exit 1
   fi
 fi

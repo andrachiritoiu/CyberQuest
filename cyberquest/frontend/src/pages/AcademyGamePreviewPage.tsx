@@ -73,9 +73,6 @@ export function AcademyGamePreviewPage() {
                 <Badge variant="outline">
                   {t("academy.comingSoon")}
                 </Badge>
-                <Badge variant="outline">
-                  {t("academy.missionXP", { xp: game.xp })}
-                </Badge>
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 {t(game.titleKey)}

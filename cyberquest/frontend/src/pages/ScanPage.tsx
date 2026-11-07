@@ -134,6 +134,7 @@ export function ScanPage() {
   const [listError, setListError] = useState<Error | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const startButtonRef = useRef<HTMLButtonElement>(null);
 
   const loadScans = useCallback(async (showLoading = true) => {
     if (showLoading) {
@@ -394,18 +395,25 @@ export function ScanPage() {
             <p className="mt-3 text-sm font-medium text-ink-100">
               {t("scan.import.dropTitle")}
             </p>
-            <p className="mt-1 text-xs text-ink-500">
+            <p id="scan-file-hint" className="mt-1 text-xs text-ink-500">
               {t("scan.import.dropHint", {
                 size: formatFileSize(MAX_XML_IMPORT_BYTES, language),
               })}
             </p>
             <input
               ref={fileInputRef}
+              id="scan-file-input"
               type="file"
               accept=".xml,text/xml,application/xml"
               onChange={handleFileChange}
               className="sr-only"
+              tabIndex={-1}
               aria-label={t("scan.import.choose")}
+              aria-describedby={
+                fileErrorKey
+                  ? "scan-file-hint scan-file-error"
+                  : "scan-file-hint"
+              }
             />
             <Button
               type="button"
@@ -420,7 +428,10 @@ export function ScanPage() {
           </div>
 
           {selectedFile ? (
-            <div className="mt-4 rounded-xl border border-line/70 bg-night-800/40 p-3.5">
+            <div
+              aria-live="polite"
+              className="mt-4 rounded-xl border border-line/70 bg-night-800/40 p-3.5"
+            >
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-500">
                 {t("scan.import.selected")}
               </p>
@@ -439,7 +450,7 @@ export function ScanPage() {
               </div>
 
               {fileErrorKey ? (
-                <div role="alert" className="mt-3">
+                <div id="scan-file-error" role="alert" className="mt-3">
                   <p className="text-sm text-berry-400">
                     {t(fileErrorKey, {
                       size: formatFileSize(MAX_XML_IMPORT_BYTES, language),
@@ -517,6 +528,7 @@ export function ScanPage() {
 
           <div className="relative mt-auto space-y-3 pt-6">
             <Button
+              ref={startButtonRef}
               type="button"
               size="lg"
               onClick={openLiveDialog}
@@ -666,7 +678,14 @@ export function ScanPage() {
           }
         }}
       >
-        <DialogContent showCloseButton={false} className="sm:max-w-lg">
+        <DialogContent
+          showCloseButton={false}
+          className="sm:max-w-lg"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            startButtonRef.current?.focus();
+          }}
+        >
           <div className="flex items-start gap-3">
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-amber-300 ring-1 ring-inset ring-amber-400/20">
               <ShieldAlert className="h-5 w-5" aria-hidden="true" />

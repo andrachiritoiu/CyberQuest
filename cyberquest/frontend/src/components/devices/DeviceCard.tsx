@@ -97,10 +97,10 @@ export function DeviceCard({ device, scanId }: DeviceCardProps) {
           </dt>
           <dd className="mt-1 font-mono text-[11px] text-ink-200">
             {maskedMac || t("common.notProvided")}
+            <span className="mt-0.5 block font-sans text-[9px] text-ink-500">
+              {t("devices.macMaskedNote")}
+            </span>
           </dd>
-          <p className="mt-0.5 text-[9px] text-ink-500">
-            {t("devices.macMaskedNote")}
-          </p>
         </div>
       </dl>
 

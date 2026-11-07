@@ -143,6 +143,30 @@ export function ScoreEvolutionChart({
         ) : null}
       </div>
 
+      {points.length > 0 ? (
+        <div className="sr-only">
+          <h3>{title}</h3>
+          <ul>
+            {points.map((point) => {
+              const statusLabel = point.scan.score?.status
+                ? getSecurityStatusLabel(
+                    point.scan.score.status,
+                    language,
+                  )
+                : null;
+              return (
+                <li key={`sr-${point.scan.scan_id}`}>
+                  {formatDateTime(point.scan.meta.scannedAt, language)}:{" "}
+                  {point.score}/100, {t("history.chart.findings")}{" "}
+                  {point.scan.findingSummary.total}
+                  {statusLabel ? `, ${statusLabel}` : ""}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ) : null}
+
       {points.length === 0 ? (
         <div className="mt-5 flex flex-col items-center justify-center rounded-2xl border border-dashed border-line/80 bg-night-800/30 px-4 py-10 text-center">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-aqua-400/10 text-aqua-300 ring-1 ring-inset ring-aqua-400/20">
