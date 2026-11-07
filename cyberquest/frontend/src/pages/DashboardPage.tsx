@@ -21,5 +21,5 @@ export function DashboardPage() {
     return <EmptyState />;
   }
 
-  return <DashboardOverview scan={data} mode={mode} />;
+  return <DashboardOverview scan={data} mode={mode} onRefresh={retry} />;
 }

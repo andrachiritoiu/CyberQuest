@@ -20,6 +20,8 @@ export const ro: Record<TranslationKey, string> = {
   "header.menu": "Deschide navigarea",
   "header.mode": "Modul interfeței",
   "header.language": "Limba",
+  "header.signOut": "Deconectare",
+  "header.signOutError": "Deconectarea a eșuat. Încearcă din nou.",
   "header.familySpace": "Spațiu familie",
   "header.enterpriseSpace": "Operațiuni de securitate",
 
@@ -389,9 +391,9 @@ export const ro: Record<TranslationKey, string> = {
     "Ești gata pentru o aventură în lumea securității online? Învață să observi trucurile, să creezi parole puternice și să-ți protejezi familia.",
   "academy.demoBadge": "Previzualizare demo",
   "academy.demoProgressNote":
-    "Niciun progres nu este salvat încă — urmărirea începe când se deschid mini-jocurile.",
+    "XP este salvat doar în acest browser și nu este trimis către backend.",
   "academy.level": "Nivelul {level}",
-  "academy.xp": "0 / 100 XP",
+  "academy.xp": "{xp} XP",
   "academy.progressLabel": "Progresul învățării",
   "academy.exploreGames": "Explorează mini-jocurile",
   "academy.backToFamily": "Panoul familiei",
@@ -411,14 +413,14 @@ export const ro: Record<TranslationKey, string> = {
   "academy.game.danger.description":
     "Găsește linkuri, site-uri și situații online riscante.",
   "academy.mission": "Misiunea {number}",
-  "academy.gamesTitle": "Mini-jocuri disponibile",
+  "academy.gamesTitle": "Previzualizări de mini-jocuri",
   "academy.gamesSubtitle":
     "Trei aventuri sunt pregătite pentru tine.",
   "academy.preview": "Previzualizare",
   "academy.comingSoon": "În curând",
   "academy.achievementsTitle": "Insigne de realizare",
   "academy.achievementsSubtitle":
-    "Blocate până la lansarea mini-jocurilor.",
+    "Obținute din activitățile de învățare pe care le-ai finalizat.",
   "academy.badge.firstSteps": "Primii pași",
   "academy.badge.phishingPro": "Expert phishing",
   "academy.badge.passwordMaster": "Maestru al parolelor",
@@ -426,7 +428,7 @@ export const ro: Record<TranslationKey, string> = {
   "academy.locked": "Blocat",
   "academy.completedTitle": "Lecții finalizate",
   "academy.completedEmpty":
-    "Încă nu ai finalizat lecții. Mini-jocurile vor apărea în curând.",
+    "Încă nu ai finalizat lecții. Începe o misiune de învățare într-una dintre zone.",
   "academy.preview.comingSoonTitle": "Acest mini-joc apare în curând",
   "academy.preview.comingSoonBody":
     "Structura Academiei, misiunile și navigarea sunt pregătite. Jocul complet va fi livrat într-o poveste dedicată.",
@@ -603,4 +605,383 @@ export const ro: Record<TranslationKey, string> = {
     "Scanarea pentru {network} nu s-a finalizat.",
   "notifications.typeCompleted": "Finalizată",
   "notifications.typeFailed": "Eșuată",
+
+  "family.dashboard.eyebrow": "Spațiu familie",
+  "family.dashboard.title": "Rețeaua casei, pe scurt",
+  "family.dashboard.subtitle":
+    "O imagine simplă a ceea ce a găsit ultima scanare.",
+  "family.dashboard.greeting": "Salut! Să păstrăm casa în siguranță.",
+  "family.dashboard.scoreKicker": "Scorul de siguranță al rețelei",
+  "family.dashboard.scoreBody":
+    "Scorul vine din ultima scanare a rețelei. Misiunile de învățare nu îl modifică niciodată.",
+  "family.dashboard.safeQuestion": "Este rețeaua casei în siguranță?",
+  "family.dashboard.deviceQuestion": "Care dispozitiv are nevoie de atenție?",
+  "family.dashboard.actionQuestion": "Ce ar trebui să fac în continuare?",
+  "family.dashboard.attentionTitle": "Dispozitive de verificat",
+  "family.dashboard.attentionBody":
+    "Aceste dispozitive au constatări din ultima scanare.",
+  "family.dashboard.attentionEmpty":
+    "Niciun dispozitiv nu necesită atenție în această scanare.",
+  "family.dashboard.findingCountOne": "1 constatare",
+  "family.dashboard.findingCountOther": "{count} constatări",
+  "family.dashboard.viewDevice": "Vezi dispozitivul",
+  "family.dashboard.nextStepTitle": "Pasul următor recomandat",
+  "family.dashboard.nextStepEmpty":
+    "Ultima scanare nu a returnat o acțiune recomandată.",
+  "family.dashboard.startMission": "Începe o misiune de învățare",
+  "family.dashboard.devicesTitle": "Dispozitivele tale",
+  "family.dashboard.devicesBody":
+    "Ultima scanare a găsit {count} dispozitive.",
+  "family.dashboard.devicesRisk":
+    "{count} marcate ca necesitând atenție de către scanare.",
+  "family.dashboard.devicesRiskUnavailable":
+    "Această scanare nu a clasificat riscul dispozitivelor.",
+  "family.dashboard.zonesTitle": "Zone de aventură",
+  "family.dashboard.zonesBody":
+    "Învață cum să-ți protejezi casa, o misiune pe rând.",
+  "family.dashboard.viewZones": "Explorează toate zonele",
+  "family.dashboard.missionsTitle":
+    "Misiuni de învățare din această scanare",
+  "family.dashboard.missionsBody":
+    "Misiunile folosesc constatări reale din ultima scanare. Te învață ce înseamnă și ce recomandă scanarea.",
+  "family.dashboard.missionsEmpty":
+    "Ultima scanare nu a returnat constatări. Zonele rămân deschise pentru exersare.",
+  "family.dashboard.viewAllMissions": "Vezi toate misiunile",
+  "family.dashboard.alertsTitle": "Alerte importante",
+  "family.dashboard.alertsEmpty": "Nu există alerte importante acum.",
+  "family.dashboard.viewAlerts": "Deschide centrul de notificări",
+  "family.dashboard.academyTitle": "Academia copiilor",
+  "family.dashboard.academyBody":
+    "Explorează trei lumi de învățare alături de CyberBot.",
+  "family.dashboard.academyOpen": "Deschide Academia",
+  "family.dashboard.seniorTitle": "Vedere simplă",
+  "family.dashboard.seniorBody":
+    "Text mai mare, mai puțini pași și indicații clare.",
+  "family.dashboard.seniorOpen": "Deschide Modul senior",
+  "family.dashboard.progressTitle": "Progresul învățării",
+  "family.dashboard.progressBody":
+    "XP arată doar învățarea. Este separat de scorul de siguranță al rețelei.",
+  "family.dashboard.xpTotal": "{xp} XP",
+  "family.dashboard.completedCountOne": "1 misiune finalizată",
+  "family.dashboard.completedCountOther": "{count} misiuni finalizate",
+  "family.dashboard.progressNote":
+    "Progresul este salvat în acest browser și nu este trimis către backend.",
+  "family.dashboard.refresh": "Reîmprospătează",
+  "family.dashboard.scanInfo": "Scanare din {time}",
+  "family.dashboard.findingSeverity": "Severitate",
+
+  "zones.routerCastle.title": "Castelul routerului",
+  "zones.routerCastle.subtitle": "Păzește poarta către rețeaua casei.",
+  "zones.routerCastle.topicRouter": "Securitatea routerului",
+  "zones.routerCastle.topicWifi": "Parolele Wi-Fi",
+  "zones.routerCastle.topicFirmware": "Actualizările de firmware",
+  "zones.routerCastle.topicConfiguration": "Configurarea rețelei",
+  "zones.laptopLab.title": "Laboratorul laptopului",
+  "zones.laptopLab.subtitle":
+    "Păstrează calculatoarele sigure și actualizate.",
+  "zones.laptopLab.topicUpdates": "Actualizări de software",
+  "zones.laptopLab.topicServices": "Servicii expuse",
+  "zones.laptopLab.topicConfiguration": "Configurări nesigure",
+  "zones.laptopLab.topicProtection":
+    "Protecția de bază a dispozitivului",
+  "zones.smartHomeIsland.title": "Insula casei inteligente",
+  "zones.smartHomeIsland.subtitle":
+    "Ai grijă de camere, televizoare și alte dispozitive inteligente.",
+  "zones.smartHomeIsland.topicCameras": "Camere inteligente",
+  "zones.smartHomeIsland.topicTvs": "Televizoare inteligente",
+  "zones.smartHomeIsland.topicIot": "Securitatea IoT",
+  "zones.smartHomeIsland.topicConfiguration":
+    "Configurarea dispozitivelor",
+  "zones.open": "Explorează zona",
+  "zones.backToAcademy": "Înapoi la Academie",
+  "zones.backToDashboard": "Înapoi la panoul familiei",
+  "zones.missionsTitle": "Misiuni în această zonă",
+  "zones.missionsBody":
+    "Misiunile se bazează pe constatările din {scan}.",
+  "zones.emptyTitle": "Încă nu există misiuni aici",
+  "zones.emptyBody":
+    "Ultima scanare nu a găsit nimic în această zonă. Poți citi subiectele și reveni după o scanare nouă.",
+  "zones.missionCountOne": "1 misiune",
+  "zones.missionCountOther": "{count} misiuni",
+  "zones.loading": "Se încarcă misiunile…",
+  "zones.errorTitle": "Nu am putut încărca misiunile",
+  "zones.errorBody":
+    "Datele scanării nu au putut fi încărcate. Încearcă din nou.",
+  "zones.retry": "Încearcă din nou",
+  "zones.genericTitle": "Alte misiuni de exersare",
+  "zones.genericBody":
+    "Aceste constatări nu au putut fi asociate sigur unei zone, așa că folosesc o misiune generală de învățare.",
+  "zones.completedNote":
+    "Misiunile finalizate rămân finalizate în acest browser.",
+
+  "mission.eyebrow": "Misiune de învățare",
+  "mission.learningOnly": "Doar învățare",
+  "mission.backToZone": "Înapoi la zonă",
+  "mission.backToDashboard": "Înapoi la panou",
+  "mission.titleFallback": "Misiune de securitate",
+  "mission.findingTitle": "Ce a găsit scanarea",
+  "mission.explanationTitle": "Ce înseamnă",
+  "mission.recommendationTitle": "Ce recomandă scanarea",
+  "mission.noRecommendation":
+    "Scanarea nu a returnat o recomandare pentru această constatare.",
+  "mission.stepsTitle": "Pași educaționali",
+  "mission.stepsBackendNote":
+    "Acești pași provin din ghidul CyberQuest pentru constatare.",
+  "mission.stepsFallbackNote":
+    "Backendul nu a oferit pași detaliați pentru această constatare. Acești pași de învățare folosesc recomandarea scanării și nu adaugă soluții tehnice.",
+  "mission.genericStepUnderstand":
+    "Citește explicația împreună cu un adult și asigură-te că ai înțeles.",
+  "mission.genericStepRecommendation":
+    "Urmează această recomandare împreună cu un adult: {recommendation}",
+  "mission.genericStepVerify":
+    "Rulează mai târziu o scanare nouă pentru a verifica dacă constatarea a dispărut.",
+  "mission.start": "Începe misiunea",
+  "mission.startTitle": "Ești gata să înveți?",
+  "mission.startBody":
+    "Vei citi pașii și îi vei marca pe măsură ce avansezi. Finalizarea înregistrează doar învățarea.",
+  "mission.stepCheckbox": "Am citit și am înțeles acest pas",
+  "mission.stepProgress": "{done} din {total} pași marcați",
+  "mission.complete": "Finalizează misiunea",
+  "mission.completedTitle": "Misiune finalizată",
+  "mission.completedBody":
+    "Ai terminat pașii de învățare. Scorul de siguranță al rețelei nu s-a schimbat, iar constatarea rămâne în scanare până când o scanare nouă o verifică.",
+  "mission.xpEarned": "+{xp} XP obținute",
+  "mission.xpAlready":
+    "Această misiune a fost deja finalizată, deci nu se acordă XP suplimentar.",
+  "mission.practiceNoXp":
+    "Misiune de exersare — fără XP pentru această constatare.",
+  "mission.severity": "Severitate",
+  "mission.device": "Dispozitiv",
+  "mission.zone": "Zonă",
+  "mission.genericZone": "Misiune generală",
+  "mission.scan": "Scanare",
+  "mission.completedBadge": "Finalizată",
+  "mission.notStartedBadge": "Neîncepută",
+  "mission.notFoundTitle": "Misiunea nu a fost găsită",
+  "mission.notFoundBody":
+    "Această misiune nu există în scanarea selectată. Poate fi înlocuită de o scanare mai nouă.",
+  "mission.incompleteScan":
+    "Această scanare nu este finalizată, așa că misiunile nu sunt disponibile.",
+  "mission.scoreNote":
+    "Misiunile nu modifică niciodată scorul de securitate.",
+  "mission.learningNote":
+    "Această misiune înregistrează doar învățarea. Nu remediază constatarea și nu modifică scorul de securitate.",
+  "mission.stepsAria": "Pași de învățare",
+  "mission.completionProgress":
+    "Progresul finalizării misiunii",
+  "mission.cardStart": "Deschide misiunea",
+  "mission.cardReview": "Revizuiește misiunea",
+  "mission.cardXp": "+{xp} XP",
+  "mission.cardPractice": "Exersare",
+  "mission.cardNoDevice": "Dispozitivul nu este disponibil",
+
+  "academy.zonesTitle": "Alege-ți aventura",
+  "academy.zonesSubtitle":
+    "Trei lumi, fiecare cu misiuni din ultima scanare.",
+  "academy.zonesBody":
+    "Misiunile se leagă de constatări reale. Finalizarea unei misiuni înregistrează învățarea — nu repară dispozitivul și nu schimbă scorul.",
+  "academy.xpLabel": "XP de învățare",
+  "academy.xpEarned": "{xp} XP obținute în acest browser",
+  "academy.missionsAvailable":
+    "{count} misiuni din ultima scanare",
+  "academy.openZone": "Intră în zonă",
+  "academy.noScanTitle": "Încă nu există scanări",
+  "academy.noScanBody":
+    "Rulează o scanare pentru a debloca misiunile din zonele de aventură.",
+  "academy.companyMission": "Misiune generală",
+  "academy.missionDone": "Finalizată",
+  "academy.missionTodo": "Neîncepută",
+  "academy.localProgressNote":
+    "XP este salvat doar în acest browser. Este separat de scorul de siguranță al rețelei.",
+  "academy.zonesEmpty": "Încă nu există misiuni",
+  "academy.completedMissionsOne": "1 misiune finalizată",
+  "academy.completedMissionsOther": "{count} misiuni finalizate",
+  "academy.welcomeGreeting":
+    "Bine ai revenit, exploratorule! Alege o zonă, finalizează o misiune și urmărește cum crește nivelul tău de învățare.",
+  "academy.levelLabel": "Nivelul {level}",
+  "academy.xpTotal": "{xp} XP în total",
+  "academy.progressToNext":
+    "{current} / {required} XP până la Nivelul {next}",
+  "academy.levelRule": "Fiecare 100 XP ridică nivelul tău de învățare.",
+  "academy.continueLearning": "Continuă învățarea",
+  "academy.chooseMission": "Alege o misiune",
+  "academy.playGame": "Joacă",
+  "academy.continueGame": "Continuă",
+  "academy.xpReward": "+{xp} XP",
+  "academy.gamesNote":
+    "Doar jocurile finalizate pot fi jucate. Jocurile marcate „În curând” deschid o previzualizare și nu acordă încă XP.",
+  "academy.achievementUnlocked": "Deblocată",
+  "academy.achievementLocked": "Blocată",
+  "academy.achievementProgress": "{current} / {target}",
+  "academy.progressTitle": "Progresul tău",
+  "academy.activitiesCompletedOne": "1 activitate de învățare finalizată",
+  "academy.activitiesCompletedOther":
+    "{count} activități de învățare finalizate",
+  "academy.lastCompleted": "Ultima finalizare: {time}",
+  "academy.noCompletedYet":
+    "Finalizează o misiune în orice zonă pentru a-ți începe progresul.",
+  "academy.noPersonalData":
+    "Nu este nevoie de cont. Nu se colectează nume sau date personale.",
+
+  "achievements.firstMission.title": "Prima misiune",
+  "achievements.firstMission.description":
+    "Finalizează prima misiune de învățare.",
+  "achievements.threeActivities.title": "Trei aventuri",
+  "achievements.threeActivities.description":
+    "Finalizează trei activități de învățare.",
+  "achievements.zoneExplorer.title": "Exploratorul zonelor",
+  "achievements.zoneExplorer.description":
+    "Finalizează o misiune în Castelul routerului, Laboratorul laptopului și Insula casei inteligente.",
+  "achievements.firstQuiz.title": "Începător la quiz",
+  "achievements.firstQuiz.description":
+    "Finalizează un quiz când quizurile devin disponibile.",
+
+  "mission.cyberBotIntro":
+    "Salut! Te ghidez eu. Citește fiecare pas împreună cu un adult și bifează-l când îl înțelegi.",
+  "mission.cyberBotPraise":
+    "Excelent! Ai terminat o misiune de învățare. Scorul rețelei nu s-a schimbat — este doar progres de învățare.",
+  "mission.levelUpTitle": "Nivel nou!",
+  "mission.levelUpBody": "Ai ajuns la Nivelul {level}.",
+  "mission.newAchievementsTitle": "Insigne noi",
+
+  "academy.difficulty.beginner": "Începător",
+  "achievements.firstGame.title": "Primul caz",
+  "achievements.firstGame.description":
+    "Finalizează un mini-joc din Academia copiilor.",
+
+  "phishing.eyebrow": "Joc din Academia copiilor",
+  "phishing.title": "Detectivul de phishing",
+  "phishing.subtitle":
+    "Citește mesaje fictive și decide: sigur sau suspect?",
+  "phishing.backToAcademy": "Înapoi la Academia copiilor",
+  "phishing.intro.title": "Devino detectiv de phishing",
+  "phishing.intro.body":
+    "Escrocii folosesc premii, urgență și linkuri ca să păcălească oamenii. Citește fiecare mesaj și caută indiciile înainte să alegi.",
+  "phishing.intro.howTitle": "Cum se joacă",
+  "phishing.intro.how.1":
+    "Citește cu atenție expeditorul, subiectul și mesajul.",
+  "phishing.intro.how.2": "Alege Sigur sau Suspect.",
+  "phishing.intro.how.3":
+    "Citește indiciile și învață din fiecare răspuns.",
+  "phishing.intro.fiction":
+    "Toate mesajele, persoanele și adresele din acest joc sunt fictive. Nu introduce niciodată parole sau coduri reale și nu deschide linkuri din mesaje neașteptate.",
+  "phishing.start": "Începe jocul",
+  "phishing.replayNote":
+    "Ai terminat deja acest joc. Rejucarea este pentru exersare și nu oferă XP suplimentar.",
+  "phishing.round": "Mesajul {current} din {total}",
+  "phishing.progressLabel": "Progresul jocului",
+  "phishing.question": "Acest mesaj este sigur sau suspect?",
+  "phishing.safe": "Sigur",
+  "phishing.safeHint": "Fără semne de alarmă",
+  "phishing.suspicious": "Suspect",
+  "phishing.suspiciousHint": "Ceva pare în neregulă",
+  "phishing.format.sms": "SMS",
+  "phishing.format.chat": "Chat",
+  "phishing.format.email": "E-mail",
+  "phishing.from": "De la",
+  "phishing.subject": "Subiect",
+  "phishing.feedback.correctTitle": "Excelent, detectivule!",
+  "phishing.feedback.correctBody": "Ai observat semnele de alarmă.",
+  "phishing.feedback.incorrectTitle": "Nu chiar!",
+  "phishing.feedback.incorrectBody":
+    "Acest mesaj este {answer}. Uită-te la indiciile de mai jos.",
+  "phishing.feedback.yourAnswer": "Răspunsul tău: {answer}",
+  "phishing.feedback.correctAnswer": "Răspunsul corect: {answer}",
+  "phishing.feedback.cluesTitle": "Indicii de phishing",
+  "phishing.feedback.cyberBotCorrect":
+    "Le-am văzut și eu! Ai verificat expeditorul și cererea înainte să alegi.",
+  "phishing.feedback.cyberBotIncorrect":
+    "A fost unul dificil. Să ne uităm împreună la indicii.",
+  "phishing.next": "Mesajul următor",
+  "phishing.seeResults": "Vezi rezultatele",
+  "phishing.exitNote":
+    "Dacă pleci înainte de final, nu primești XP.",
+  "phishing.results.title": "Caz închis!",
+  "phishing.results.subtitle":
+    "Iată cum te-ai descurcat ca detectiv de phishing.",
+  "phishing.results.correct": "Răspunsuri corecte",
+  "phishing.results.score": "{correct} din {total}",
+  "phishing.results.accuracy": "Precizie",
+  "phishing.results.xpEarned": "+{xp} XP obținute",
+  "phishing.results.xpNone":
+    "Fără XP suplimentar — acest joc a fost deja finalizat.",
+  "phishing.results.perfect":
+    "Scor perfect! Ești un adevărat detectiv de phishing.",
+  "phishing.results.good":
+    "Bună treabă! Ai observat majoritatea trucurilor.",
+  "phishing.results.practice":
+    "Fiecare detectiv continuă să învețe. Citește indiciile și încearcă din nou.",
+  "phishing.results.summaryTitle": "Sfaturi de detectiv",
+  "phishing.results.summaryBody":
+    "Verifică expeditorul, fii atent la urgență, ai grijă la linkuri și nu împărtăși niciodată parole sau coduri de verificare.",
+  "phishing.playAgain": "Joacă din nou",
+  "phishing.cyberBotResults":
+    "Bun exercițiu! Recunoașterea acestor semne îți ajută familia să fie mai în siguranță.",
+  "phishing.results.xpNote":
+    "XP este doar progres de învățare și nu modifică niciodată scorul de securitate al rețelei.",
+
+  "achievements.passwordHero.title": "Eroul parolelor",
+  "achievements.passwordHero.description":
+    "Finalizează mini-jocul Eroul parolelor.",
+
+  "password.eyebrow": "Joc din Academia copiilor",
+  "password.title": "Eroul parolelor",
+  "password.subtitle":
+    "Alege varianta cea mai puternică și învață cum funcționează passfrazele.",
+  "password.backToAcademy": "Înapoi la Academia copiilor",
+  "password.intro.title": "Devino un erou al parolelor",
+  "password.intro.body":
+    "CyberBot are nevoie de ajutorul tău. Alege varianta cea mai puternică în fiecare provocare și învață cum să creezi o passfrază lungă și unică.",
+  "password.intro.howTitle": "Cum se joacă",
+  "password.intro.how.1": "Citește cu atenție variantele.",
+  "password.intro.how.2": "Alege varianta cea mai puternică.",
+  "password.intro.how.3":
+    "Citește explicația după fiecare răspuns.",
+  "password.intro.demoNote":
+    "Parolele și passfrazele din acest joc sunt exemple fictive. Nu le folosi niciodată pentru un cont real, nu împărtăși o parolă reală și nu introduce niciodată o parolă reală într-un joc.",
+  "password.start": "Începe jocul",
+  "password.replayNote":
+    "Ai terminat deja acest joc. Rejucarea este pentru exersare și nu oferă XP suplimentar.",
+  "password.challenge": "Provocarea {current} din {total}",
+  "password.progressLabel": "Progresul jocului",
+  "password.topicLabel": "Subiect de învățare",
+  "password.feedback.correctTitle": "Alegere excelentă!",
+  "password.feedback.correctBody":
+    "Ai observat varianta mai puternică.",
+  "password.feedback.incorrectTitle": "Bună încercare!",
+  "password.feedback.incorrectBody":
+    "Varianta cea mai puternică este afișată mai jos. Să vedem de ce.",
+  "password.feedback.strongest": "Varianta cea mai puternică",
+  "password.feedback.yourChoice": "Alegerea ta: {choice}",
+  "password.feedback.cyberBotCorrect":
+    "Bună treabă! Lung și unic este un început puternic.",
+  "password.feedback.cyberBotIncorrect":
+    "Nu-i nimic — fiecare erou continuă să învețe. Să citim explicația.",
+  "password.next": "Provocarea următoare",
+  "password.seeResults": "Vezi rezultatele",
+  "password.exitNote":
+    "Dacă pleci înainte de final, nu primești XP.",
+  "password.results.title": "Antrenamentul de erou s-a încheiat!",
+  "password.results.subtitle":
+    "Iată cum te-ai descurcat la Eroul parolelor.",
+  "password.results.correct": "Răspunsuri corecte",
+  "password.results.score": "{correct} din {total}",
+  "password.results.accuracy": "Precizie",
+  "password.results.xpEarned": "+{xp} XP obținute",
+  "password.results.xpNone":
+    "Fără XP suplimentar — acest joc a fost deja finalizat.",
+  "password.results.perfect":
+    "Scor perfect! Ești un erou al parolelor.",
+  "password.results.good":
+    "Excelent! Ai recunoscut majoritatea variantelor mai puternice.",
+  "password.results.practice":
+    "Fiecare erou continuă să exerseze. Citește sfaturile și încearcă din nou.",
+  "password.results.summaryTitle": "Sfaturi de erou",
+  "password.results.summaryBody":
+    "Alege passfraze lungi și unice, din cuvinte fără legătură. Evită numele, cuvintele comune și modelele simple și nu refolosi niciodată o parolă.",
+  "password.results.xpNote":
+    "XP este doar progres de învățare și nu modifică niciodată scorul de securitate al rețelei.",
+  "password.playAgain": "Joacă din nou",
+  "password.cyberBotResults":
+    "Antrenament reușit! O passfrază lungă și unică este un obicei puternic.",
 };
