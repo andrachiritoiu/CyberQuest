@@ -97,6 +97,10 @@ Cele mai noi primele:
 
 `severity`: `High` | `Medium` | `Low` | `Info`. `most_dangerous` vine din backend, nu se calculează în UI.
 
+De la C3 (date din SQLite) răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
+altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
+Cât timp `status` este `running`, `devices` și `findings` sunt liste goale și `network_score` este `null`.
+
 ### `GET /api/scans/{id}/compare/{other}` *(mock)*
 
 ```json
