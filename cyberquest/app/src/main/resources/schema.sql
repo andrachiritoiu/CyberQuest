@@ -77,3 +77,23 @@ CREATE TABLE IF NOT EXISTS preferences (
     key   TEXT PRIMARY KEY,
     value TEXT
 );
+
+-- Single-computer demo pairing only: no accounts or network-score relationship.
+CREATE TABLE IF NOT EXISTS local_agent_pairing (
+    id INTEGER PRIMARY KEY CHECK(id=1),
+    phase TEXT NOT NULL,
+    code_hash TEXT,
+    expires_at INTEGER,
+    claim_id TEXT,
+    ticket_hash TEXT,
+    agent_id TEXT,
+    agent_name TEXT,
+    credential_hash TEXT,
+    credential_cipher TEXT,
+    last_seen INTEGER
+);
+CREATE TABLE IF NOT EXISTS local_agent_rate (
+    bucket TEXT PRIMARY KEY,
+    window_start INTEGER NOT NULL,
+    attempts INTEGER NOT NULL
+);

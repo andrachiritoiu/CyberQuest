@@ -1,0 +1,10 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 https://maven.apache.org/xsd/assembly-2.2.0.xsd">
+  <id>dist</id><formats><format>zip</format></formats><includeBaseDirectory>false</includeBaseDirectory>
+  <files>
+    <file><source>${project.build.directory}/cyberquest-agent.jar</source><outputDirectory>/</outputDirectory><destName>cyberquest-agent.jar</destName></file>
+    <file><source>${project.basedir}/src/distribution/start-agent.cmd</source><outputDirectory>/</outputDirectory></file>
+    <file><source>${project.basedir}/src/distribution/start-agent.sh</source><outputDirectory>/</outputDirectory><fileMode>0755</fileMode></file>
+    <file><source>${project.basedir}/README.md</source><outputDirectory>/</outputDirectory></file>
+    <file><source>${project.basedir}/../docs/LOCAL-AGENT-PAIRING.md</source><outputDirectory>/</outputDirectory><destName>PAIRING.md</destName></file>
+  </files>
+</assembly>

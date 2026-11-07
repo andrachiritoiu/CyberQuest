@@ -1,5 +1,7 @@
 export const en = {
   "app.name": "CyberQuest",
+  "nav.management": "Management",
+  "nav.connectAgent": "Connect Agent",
   "app.tagline": "Secure networks, simply explained.",
 
   "nav.section": "Workspace",
