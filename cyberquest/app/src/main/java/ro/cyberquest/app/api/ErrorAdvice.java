@@ -1,5 +1,6 @@
 package ro.cyberquest.app.api;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import ro.cyberquest.app.eml.EmlService;
 
 /** Toate erorile API ies in acelasi format. Fara stack trace in raspuns. */
 @RestControllerAdvice
@@ -27,15 +29,27 @@ public class ErrorAdvice {
         return ResponseEntity.status(e.status()).body(e.toResponse());
     }
 
+    /** Analiza .eml (C12) are limita si mesajele ei; restul (importul nmap) ramane ca inainte. */
+    private static boolean isEml(HttpServletRequest request) {
+        return request != null && request.getRequestURI() != null && request.getRequestURI().startsWith("/api/eml/");
+    }
+
+    /** Cererea depaseste limita multipart a lui Tomcat (10 MB): ajunge aici inainte de controller. */
     @ExceptionHandler(MaxUploadSizeExceededException.class)
-    public ResponseEntity<ErrorResponse> tooLarge(MaxUploadSizeExceededException e) {
+    public ResponseEntity<ErrorResponse> tooLarge(MaxUploadSizeExceededException e, HttpServletRequest request) {
+        if (isEml(request)) {
+            return api(EmlService.tooLarge());
+        }
         return of(HttpStatus.PAYLOAD_TOO_LARGE, "FILE_TOO_LARGE",
                 "Fișierul este prea mare. Limita este 10 MB.",
                 "The file is too large. The limit is 10 MB.");
     }
 
     @ExceptionHandler({MissingServletRequestPartException.class, MultipartException.class})
-    public ResponseEntity<ErrorResponse> missingFile(Exception e) {
+    public ResponseEntity<ErrorResponse> missingFile(Exception e, HttpServletRequest request) {
+        if (isEml(request)) {
+            return api(EmlService.fileRequired());
+        }
         return of(HttpStatus.BAD_REQUEST, "FILE_REQUIRED",
                 "Alege un fișier XML de la nmap.",
                 "Choose an nmap XML file.");

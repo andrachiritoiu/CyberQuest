@@ -7,7 +7,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 import ro.cyberquest.app.model.DeviceView;
 import ro.cyberquest.app.model.FindingView;
 import ro.cyberquest.app.model.PortView;
@@ -42,10 +44,12 @@ public class ScanRepository {
 
     private final JdbcTemplate jdbc;
     private final ObjectMapper mapper;
+    private final TransactionTemplate tx;
 
-    public ScanRepository(JdbcTemplate jdbc, ObjectMapper mapper) {
+    public ScanRepository(JdbcTemplate jdbc, ObjectMapper mapper, PlatformTransactionManager transactions) {
         this.jdbc = jdbc;
         this.mapper = mapper;
+        this.tx = new TransactionTemplate(transactions);
     }
 
     /** Import offline: creeaza si completeaza scanarea intr-o singura tranzactie. */
@@ -194,11 +198,19 @@ public class ScanRepository {
         return rows.isEmpty() ? Optional.empty() : Optional.ofNullable(rows.get(0));
     }
 
-    /** DELETE /api/history: sterge tot istoricul (nu si preferintele) si elibereaza spatiul pe disc. */
+    /**
+     * DELETE /api/history: sterge tot istoricul (nu si preferintele) si elibereaza spatiul pe disc.
+     * Toate DELETE-urile sunt intr-o singura tranzactie: daca unul esueaza, nu se sterge nimic.
+     * VACUUM ruleaza dupa commit, separat: SQLite nu permite VACUUM intr-o tranzactie. Nu se apeleaza
+     * dintr-o tranzactie deja deschisa (altfel VACUUM esueaza).
+     */
     public void deleteAll() {
-        jdbc.update("DELETE FROM notifications");
-        jdbc.update("DELETE FROM audit_events");
-        jdbc.update("DELETE FROM scans"); // devices, ports, findings: ON DELETE CASCADE
+        tx.executeWithoutResult(status -> {
+            jdbc.update("DELETE FROM notifications");
+            jdbc.update("DELETE FROM audit_events");
+            jdbc.update("DELETE FROM eml_audit_events"); // C12: auditul analizelor .eml
+            jdbc.update("DELETE FROM scans"); // devices, ports, findings: ON DELETE CASCADE
+        });
         jdbc.execute("VACUUM");
     }
 

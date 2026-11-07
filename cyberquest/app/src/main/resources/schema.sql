@@ -73,6 +73,15 @@ CREATE TABLE IF NOT EXISTS audit_events (
 );
 CREATE INDEX IF NOT EXISTS idx_audit_scan ON audit_events (scan_id);
 
+-- C12: audit pentru analiza .eml (evenimente fara scanare, deci separat de audit_events, unde scan_id e NOT NULL).
+-- Doar metadate: dimensiune, SHA-256, numar de indicii. Niciodata continutul e-mailului sau adrese.
+CREATE TABLE IF NOT EXISTS eml_audit_events (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    step        TEXT    NOT NULL,
+    ts          TEXT    NOT NULL,
+    detail_json TEXT
+);
+
 CREATE TABLE IF NOT EXISTS preferences (
     key   TEXT PRIMARY KEY,
     value TEXT
