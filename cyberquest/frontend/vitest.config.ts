@@ -1,7 +1,18 @@
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  test: { environment: 'jsdom', setupFiles: './src/auth/test-setup.ts', globals: true },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: './src/auth/test-setup.ts',
+    globals: true,
+    include: ['src/**/*.test.{ts,tsx}'],
+  },
 });
