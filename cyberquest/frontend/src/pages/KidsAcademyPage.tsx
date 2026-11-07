@@ -1,51 +1,61 @@
 import {
   ArrowLeft,
-  BadgeCheck,
   BookOpen,
+  CheckCircle2,
   ChevronRight,
   Lock,
-  ShieldCheck,
+  Play,
   Sparkles,
-  Star,
-  Trophy,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { AchievementIcon } from "../components/family/AchievementIcon";
 import { CyberBot } from "../components/family/CyberBot";
+import { ZoneCard } from "../components/family/ZoneCard";
 import { Badge } from "../components/ui/badge";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
-import { ACADEMY_GAMES } from "../config/academy";
+import { ACADEMY_GAMES, isAcademyGamePlayable } from "../config/academy";
+import { useMissionProgress } from "../contexts/MissionProgressContext";
+import { useSelectedScan } from "../hooks/useSelectedScan";
 import { useTranslation } from "../hooks/useTranslation";
-
-const ACHIEVEMENTS = [
-  {
-    labelKey: "academy.badge.firstSteps",
-    icon: Trophy,
-    surface: "bg-amber-400/15 text-amber-300 ring-amber-400/25",
-  },
-  {
-    labelKey: "academy.badge.phishingPro",
-    icon: BadgeCheck,
-    surface: "bg-violette-400/15 text-violette-300 ring-violette-400/25",
-  },
-  {
-    labelKey: "academy.badge.passwordMaster",
-    icon: Star,
-    surface: "bg-aqua-400/15 text-aqua-300 ring-aqua-400/25",
-  },
-  {
-    labelKey: "academy.badge.safeExplorer",
-    icon: ShieldCheck,
-    surface: "bg-mint-400/15 text-mint-400 ring-mint-400/25",
-  },
-] as const;
+import { formatDateTime } from "../lib/format";
+import {
+  buildMissionsForScan,
+  LEARNING_ZONES,
+  missionHref,
+  missionsForZone,
+  zoneHref,
+} from "../lib/missions";
 
 export function KidsAcademyPage() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
+  const {
+    xp,
+    completedCount,
+    levelInfo,
+    achievements,
+    activities,
+    isCompleted,
+  } = useMissionProgress();
+  const { scan } = useSelectedScan(null);
+  const missions = scan ? buildMissionsForScan(scan, language, t) : [];
+
+  const nextMission =
+    missions.find((mission) => !isCompleted(mission.key)) ?? null;
+  const continueHref =
+    nextMission && scan
+      ? missionHref(scan.scan_id, nextMission.finding)
+      : "#zones";
+
+  const completedTimes = Object.values(activities)
+    .map((activity) => Date.parse(activity.completedAt))
+    .filter((time) => Number.isFinite(time));
+  const lastCompletedAt =
+    completedTimes.length > 0 ? Math.max(...completedTimes) : null;
 
   return (
     <div className="space-y-6">
-      <section className="academy-hero rounded-[2rem] border border-[rgba(255,255,255,0.16)] p-6 sm:p-8 lg:p-10">
+      <section className="academy-hero relative overflow-hidden rounded-[2rem] border border-[rgba(255,255,255,0.16)] p-6 sm:p-8 lg:p-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[rgba(251,191,36,0.22)] blur-3xl"
@@ -69,7 +79,7 @@ export function KidsAcademyPage() {
               {t("academy.welcomeTitle")}
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed academy-soft">
-              {t("academy.welcomeBody")}
+              {t("academy.welcomeGreeting")}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
@@ -78,11 +88,16 @@ export function KidsAcademyPage() {
                 size="lg"
                 className="bg-[#ffffff] text-[#5b21b6] shadow-lg shadow-[rgba(24,10,60,0.35)] hover:bg-[#f4ecff]"
               >
-                <a href="#mini-games">{t("academy.exploreGames")}</a>
+                <Link to={continueHref}>
+                  <Play aria-hidden="true" />
+                  {nextMission
+                    ? t("academy.continueLearning")
+                    : t("academy.chooseMission")}
+                </Link>
               </Button>
               <Link
                 to="/dashboard"
-                className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl border border-[rgba(255,255,255,0.3)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[rgba(255,255,255,0.12)]"
+                className="academy-hero-link focus-ring inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold text-white transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 {t("academy.backToFamily")}
@@ -91,14 +106,38 @@ export function KidsAcademyPage() {
 
             <div className="mt-6 max-w-md rounded-2xl academy-glass border p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-white">
-                <span>{t("academy.level", { level: 2 })}</span>
-                <span>{t("academy.xp")}</span>
+                <span>
+                  {t("academy.levelLabel", { level: levelInfo.level })}
+                </span>
+                <span>{t("academy.xpTotal", { xp })}</span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full academy-track">
-                <div className="academy-xp-fill h-full w-[40%] rounded-full" />
+              <div
+                role="progressbar"
+                aria-label={t("academy.progressLabel")}
+                aria-valuemin={0}
+                aria-valuemax={levelInfo.required}
+                aria-valuenow={levelInfo.current}
+                aria-valuetext={t("academy.progressToNext", {
+                  current: levelInfo.current,
+                  required: levelInfo.required,
+                  next: levelInfo.nextLevel,
+                })}
+                className="mt-2 h-2.5 overflow-hidden rounded-full academy-track"
+              >
+                <div
+                  className="academy-xp-fill h-full rounded-full transition-[width] duration-500"
+                  style={{ width: `${levelInfo.percent}%` }}
+                />
               </div>
               <p className="mt-2 text-xs leading-relaxed academy-soft">
-                {t("academy.demoProgressNote")}
+                {t("academy.progressToNext", {
+                  current: levelInfo.current,
+                  required: levelInfo.required,
+                  next: levelInfo.nextLevel,
+                })}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed academy-soft">
+                {t("academy.levelRule")}
               </p>
             </div>
           </div>
@@ -125,35 +164,36 @@ export function KidsAcademyPage() {
         </div>
       </Card>
 
-      <section className="space-y-4">
+      <section id="zones" className="space-y-4">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-white">
-            {t("academy.missionsTitle")}
+            {t("academy.zonesTitle")}
           </h2>
           <p className="mt-1 text-sm text-ink-400">
-            {t("academy.missionsSubtitle")}
+            {t("academy.zonesSubtitle")}
           </p>
         </div>
-        <div className="grid gap-3 lg:grid-cols-3">
-          {ACADEMY_GAMES.map((game, index) => (
-            <Card key={game.id} className="flex items-center gap-3 p-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violette-400/20 to-aqua-400/15 font-mono text-sm font-semibold text-violette-300 ring-1 ring-inset ring-violette-400/20">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-white">
-                  {t(game.titleKey)}
-                </p>
-                <p className="text-xs text-ink-500">
-                  {t("academy.missionXP", { xp: game.xp })}
-                </p>
-              </div>
-              <Badge variant="outline" className="ml-auto text-[10px]">
-                {t("academy.comingSoon")}
-              </Badge>
-            </Card>
-          ))}
+        <div className="grid gap-4 md:grid-cols-3">
+          {LEARNING_ZONES.map((zone) => {
+            const zoneMissions = missionsForZone(missions, zone.id);
+            return (
+              <ZoneCard
+                key={zone.id}
+                zone={zone}
+                href={zoneHref(zone.id, scan?.scan_id)}
+                missionCount={zoneMissions.length}
+                completedCount={
+                  zoneMissions.filter((mission) =>
+                    isCompleted(mission.key),
+                  ).length
+                }
+              />
+            );
+          })}
         </div>
+        <p className="rounded-xl border border-line/60 bg-night-800/40 p-3.5 text-xs leading-relaxed text-ink-400">
+          {scan ? t("academy.zonesBody") : t("academy.noScanBody")}
+        </p>
       </section>
 
       <section id="mini-games" className="space-y-4">
@@ -168,6 +208,9 @@ export function KidsAcademyPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {ACADEMY_GAMES.map((game) => {
             const Icon = game.icon;
+            const playable = isAcademyGamePlayable(game);
+            const gameKey = `game:${game.id}`;
+            const gameCompleted = isCompleted(gameKey);
             return (
               <Card
                 key={game.id}
@@ -193,12 +236,46 @@ export function KidsAcademyPage() {
                   <p className="mt-2 text-sm leading-relaxed text-ink-400">
                     {t(game.descriptionKey)}
                   </p>
-                  <div className="mt-auto flex items-center justify-between gap-2 pt-5">
-                    <Badge variant="outline" className="text-[10px]">
-                      {t("academy.comingSoon")}
-                    </Badge>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {playable ? (
+                      gameCompleted ? (
+                        <Badge variant="success" className="text-[10px]">
+                          <CheckCircle2
+                            className="h-3 w-3"
+                            aria-hidden="true"
+                          />
+                          {t("academy.missionDone")}
+                        </Badge>
+                      ) : (
+                        <Badge variant="default" className="text-[10px]">
+                          {t("academy.playGame")}
+                        </Badge>
+                      )
+                    ) : (
+                      <Badge variant="outline" className="text-[10px]">
+                        {t("academy.comingSoon")}
+                      </Badge>
+                    )}
+                    {game.difficultyKey ? (
+                      <Badge variant="outline" className="text-[10px]">
+                        {t(game.difficultyKey)}
+                      </Badge>
+                    ) : null}
+                    {typeof game.xpReward === "number" ? (
+                      <Badge variant="violet" className="text-[10px]">
+                        {t("academy.xpReward", { xp: game.xpReward })}
+                      </Badge>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-end gap-2 pt-5">
                     <span className="inline-flex items-center gap-1 text-xs font-semibold text-violette-300 transition-colors group-hover:text-aqua-300">
-                      {t("academy.preview")}
+                      {playable
+                        ? gameCompleted
+                          ? t("academy.continueGame")
+                          : t("academy.playGame")
+                        : t("academy.preview")}
                       <ChevronRight
                         className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
@@ -210,50 +287,138 @@ export function KidsAcademyPage() {
             );
           })}
         </div>
+        <p className="rounded-xl border border-line/60 bg-night-800/40 p-3.5 text-xs leading-relaxed text-ink-400">
+          {t("academy.gamesNote")}
+        </p>
       </section>
 
       <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
         <Card className="p-5 sm:p-6">
-          <h2 className="text-lg font-semibold tracking-tight text-white">
-            {t("academy.achievementsTitle")}
-          </h2>
-          <p className="mt-1 text-sm text-ink-400">
-            {t("academy.achievementsSubtitle")}
-          </p>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {ACHIEVEMENTS.map(({ labelKey, icon: Icon, surface }) => (
-              <div
-                key={labelKey}
-                className="rounded-2xl border border-line/60 bg-night-800/40 p-3 text-center"
-              >
-                <span
-                  className={`mx-auto grid h-11 w-11 place-items-center rounded-2xl ring-1 ring-inset ${surface}`}
-                >
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="mt-2 text-xs font-semibold leading-snug text-ink-200">
-                  {t(labelKey)}
-                </p>
-                <p className="mt-1 inline-flex items-center gap-1 text-[10px] text-ink-500">
-                  <Lock className="h-3 w-3" aria-hidden="true" />
-                  {t("academy.locked")}
-                </p>
-              </div>
-            ))}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight text-white">
+                {t("academy.achievementsTitle")}
+              </h2>
+              <p className="mt-1 text-sm text-ink-400">
+                {t("academy.achievementsSubtitle")}
+              </p>
+            </div>
+            <span className="rounded-full border border-line/70 bg-night-800/50 px-2.5 py-1 text-[11px] text-ink-400">
+              {t("academy.achievementProgress", {
+                current: achievements.filter((item) => item.unlocked).length,
+                target: achievements.length,
+              })}
+            </span>
           </div>
+
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {achievements.map((achievement) => (
+              <li
+                key={achievement.id}
+                className={`rounded-2xl border p-3.5 ${
+                  achievement.unlocked
+                    ? "border-amber-400/35 bg-amber-400/[0.07]"
+                    : "border-line/60 bg-night-800/40"
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <span
+                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ${
+                      achievement.unlocked
+                        ? "bg-amber-400/15 text-amber-300 ring-amber-400/30"
+                        : "bg-white/5 text-ink-400 ring-line/70"
+                    }`}
+                  >
+                    <AchievementIcon
+                      icon={achievement.icon}
+                      className="h-5 w-5"
+                    />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-snug text-ink-100">
+                      {t(achievement.titleKey)}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-ink-500">
+                      {t(achievement.descriptionKey)}
+                    </p>
+                    <p className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-semibold">
+                      {achievement.unlocked ? (
+                        <>
+                          <CheckCircle2
+                            className="h-3 w-3 text-mint-400"
+                            aria-hidden="true"
+                          />
+                          <span className="text-mint-400">
+                            {t("academy.achievementUnlocked")}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <Lock
+                            className="h-3 w-3 text-ink-500"
+                            aria-hidden="true"
+                          />
+                          <span className="text-ink-500">
+                            {t("academy.achievementLocked")} ·{" "}
+                            {t("academy.achievementProgress", {
+                              current: achievement.current,
+                              target: achievement.target,
+                            })}
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
         </Card>
 
         <Card className="flex flex-col p-5 sm:p-6">
           <h2 className="text-lg font-semibold tracking-tight text-white">
-            {t("academy.completedTitle")}
+            {t("academy.progressTitle")}
           </h2>
-          <div className="mt-4 flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-line/80 bg-night-800/30 px-4 py-8 text-center">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-aqua-400/10 text-aqua-300 ring-1 ring-inset ring-aqua-400/20">
-              <BookOpen className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-400">
-              {t("academy.completedEmpty")}
+          <div className="mt-4 rounded-2xl border border-line/60 bg-night-800/40 p-4">
+            <p className="text-sm font-medium text-ink-200">
+              {t(
+                completedCount === 1
+                  ? "academy.activitiesCompletedOne"
+                  : "academy.activitiesCompletedOther",
+                { count: completedCount },
+              )}
             </p>
+            {lastCompletedAt !== null ? (
+              <p className="mt-1 text-xs text-ink-500">
+                {t("academy.lastCompleted", {
+                  time: formatDateTime(
+                    new Date(lastCompletedAt).toISOString(),
+                    language,
+                  ),
+                })}
+              </p>
+            ) : (
+              <p className="mt-1 text-xs text-ink-500">
+                {t("academy.noCompletedYet")}
+              </p>
+            )}
+            <p className="mt-3 text-xl font-semibold tracking-tight text-white">
+              {t("academy.xpTotal", { xp })}
+            </p>
+            <p className="mt-1 text-xs text-ink-500">
+              {t("academy.levelLabel", { level: levelInfo.level })}
+            </p>
+          </div>
+
+          <div className="mt-auto space-y-2 pt-4 text-[11px] leading-relaxed text-ink-500">
+            <p className="flex items-start gap-1.5">
+              <BookOpen
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
+              {t("academy.localProgressNote")}
+            </p>
+            <p>{t("academy.noPersonalData")}</p>
           </div>
         </Card>
       </div>

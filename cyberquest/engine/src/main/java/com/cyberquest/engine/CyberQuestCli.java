@@ -20,8 +20,14 @@ public final class CyberQuestCli {
      * usage errors, and 1 for directory, output, or analysis failures.
      */
     public static int run(String[] args, PrintStream out, PrintStream err) {
+        // C4: guardrail-ul offline, ca subcomanda a aceluiasi CLI (coduri: 0 permis, 2 refuzat, 1 utilizare).
+        if (args.length >= 1 && "guard-check".equals(args[0])) {
+            return ro.cyberquest.engine.guard.GuardCheckCommand.run(
+                    java.util.Arrays.copyOfRange(args, 1, args.length), out);
+        }
         if (args.length != 2) {
             err.println("Usage: CyberQuestCli <input-directory> <output-directory>");
+            err.println("       CyberQuestCli guard-check <target> --subnet <cidr> --ssid <ssid> [--team <name>] [--confirm]");
             return 2;
         }
         try {

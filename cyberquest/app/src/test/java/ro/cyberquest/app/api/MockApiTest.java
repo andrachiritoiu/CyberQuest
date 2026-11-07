@@ -149,9 +149,12 @@ class MockApiTest {
     }
 
     @Test
-    void notImplementedEndpointsUseErrorFormat() throws Exception {
-        mvc.perform(get("/api/reports/1"))
-                .andExpect(status().isNotImplemented())
-                .andExpect(jsonPath("$.error_code").value("NOT_IMPLEMENTED"));
+    void reportErrorsUseErrorFormat() throws Exception {
+        mvc.perform(get("/api/reports/999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.error_code").value("NOT_FOUND"));
+        mvc.perform(get("/api/reports/1").param("lang", "de"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error_code").value("INVALID_LANGUAGE"));
     }
 }

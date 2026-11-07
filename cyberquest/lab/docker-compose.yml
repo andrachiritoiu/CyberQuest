@@ -2,13 +2,13 @@ name: cyberquest-lab
 
 # SAFETY
 # ------
-# LAB_BIND_IP must be 127.0.0.1 (default) or the IP of an RSH-<number> hotspot.
+# LAB_BIND_IP must be 127.0.0.1 (default) or the IP of an RSH-devspark hotspot.
 # Never use 0.0.0.0 or a venue-network address. scripts/lab-up.sh enforces
-# loopback/private-only binding and an active RSH-<number> SSID for non-loopback binds.
+# loopback/private-only binding and an active RSH-devspark SSID for non-loopback binds.
 #
 # All services are intentionally vulnerable laboratory targets. They contain
 # no real credentials and have no shell access. Keep them on loopback or the
-# isolated RSH-<number> hotspot only.
+# isolated RSH-devspark hotspot only.
 
 services:
   redis:
@@ -85,7 +85,7 @@ networks:
     name: cyberquest-lab
     driver: bridge
     # Host publishing is what exposes the lab. It must stay on loopback or the
-    # RSH-<number> hotspot; scripts/lab-up.sh enforces that. Docker cannot publish
+    # RSH-devspark hotspot; scripts/lab-up.sh enforces that. Docker cannot publish
     # ports on an `internal` network, so isolation is by bind address.
     ipam:
       config:

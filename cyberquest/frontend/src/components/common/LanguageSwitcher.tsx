@@ -28,7 +28,7 @@ export function LanguageSwitcher() {
         <Button
           variant="outline"
           size="sm"
-          aria-label={t("header.language")}
+          aria-label={`${t("header.language")} ${language.toUpperCase()}`}
           className="h-9 gap-2 rounded-full border-line/70 bg-night-800/60 px-3"
         >
           <Languages

@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 
 /**
  * Citeste content/explanations.json (scris de E). Fisierul se reciteste cand se schimba pe disc,
@@ -47,9 +48,43 @@ public class ExplanationService {
         this.candidates = List.of(dir.resolve("explanations.json"), Path.of("..").resolve(dir).resolve("explanations.json"));
     }
 
+    /** Nota Enterprise a lui E (explanations[code].enterprise[lang]): descrierea si limitele regulii. */
+    public record EnterpriseNote(String technicalNote, String evidence, String limitations) {
+    }
+
+    /** Explicatia reala, fara text implicit (raportul nu are voie sa inlocuiasca o explicatie lipsa). */
+    public Optional<Explanation> find(String code, String lang) {
+        String l = "en".equals(lang) ? "en" : "ro";
+        JsonNode entry = findNode(code, l);
+        if (entry == null) {
+            return Optional.empty();
+        }
+        return Optional.of(new Explanation(code, l, text(entry, "title", code), text(entry, "explanation", ""),
+                list(entry.get("steps")), list(entry.get("references")), false));
+    }
+
+    public Optional<EnterpriseNote> enterprise(String code, String lang) {
+        String l = "en".equals(lang) ? "en" : "ro";
+        JsonNode r = root();
+        if (r == null || !r.isObject()) {
+            return Optional.empty();
+        }
+        JsonNode n = r.path(code).path("enterprise").path(l);
+        if (!n.isObject()) {
+            return Optional.empty();
+        }
+        String note = text(n, "technicalNote", null);
+        String evidence = text(n, "evidence", null);
+        String limits = text(n, "limitations", null);
+        if (note == null && evidence == null && limits == null) {
+            return Optional.empty();
+        }
+        return Optional.of(new EnterpriseNote(note, evidence, limits));
+    }
+
     public Explanation get(String code, String lang) {
         String l = "en".equals(lang) ? "en" : "ro";
-        JsonNode entry = find(code, l);
+        JsonNode entry = findNode(code, l);
         if (entry == null) {
             return fallback(code, l);
         }
@@ -61,7 +96,7 @@ public class ExplanationService {
                 false);
     }
 
-    private JsonNode find(String code, String lang) {
+    private JsonNode findNode(String code, String lang) {
         JsonNode r = root();
         if (r == null) {
             return null;

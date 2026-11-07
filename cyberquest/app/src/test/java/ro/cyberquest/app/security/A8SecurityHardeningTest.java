@@ -75,6 +75,10 @@ class A8SecurityHardeningTest {
         assertEquals(1, scans.list().size(), "History must survive a rejected anti-CSRF request");
     }
 
+    /**
+     * Regula hotspot-ului: SSID exact "RSH-" + cyberquest.team-name (implicit devspark), nu mai ^RSH-\d+$.
+     * Hotspot-ul corect tot trebuie sa respecte toate celelalte conditii ale guardrail-ului.
+     */
     @Test
     void hotspotSsidMatchesConfiguredTeamAndStillRequiresAllOtherGuardConditions() {
         assertFalse(ScopeGuard.isTeamHotspot("RSH-devspark", "2026"));
@@ -89,11 +93,21 @@ class A8SecurityHardeningTest {
 
         assertTrue(ScopeGuard.check("192.168.1.5", numericHotspot, true).allowed());
         assertEquals(GuardCode.CONFIRM_REQUIRED,
-                ScopeGuard.check("192.168.1.5", numericHotspot, false).code());
+                ScopeGuard.check("192.168.1.5", hotspot, false).code());
         assertEquals(GuardCode.OUT_OF_SCOPE,
-                ScopeGuard.check("192.168.50.5", numericHotspot, true).code());
+                ScopeGuard.check("192.168.50.5", hotspot, true).code());
         assertEquals(GuardCode.TOO_LARGE,
-                ScopeGuard.check("192.168.0.0/16", numericHotspot, true).code());
+                ScopeGuard.check("192.168.0.0/16", hotspot, true).code());
+
+        NetworkContext trailingSpace =
+                new NetworkContext("192.168.1.0/24", "RSH-devspark ", List.of(), team);
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT,
+                ScopeGuard.check("192.168.1.5", trailingSpace, true).code());
+
+        NetworkContext numericSsid =
+                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), team);
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT,
+                ScopeGuard.check("192.168.1.5", numericSsid, true).code());
     }
 
     private void importLab() throws Exception {

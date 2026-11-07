@@ -11,7 +11,9 @@ export default defineConfig({
     },
   },
   server: {
-    port: 5173,
+    host: "127.0.0.1",
+    port: 5174,
+    strictPort: true,
     proxy: {
       "/api": {
         target: process.env.CYBERQUEST_BACKEND_URL ?? "http://127.0.0.1:8080",

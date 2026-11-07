@@ -7,6 +7,8 @@ import ro.cyberquest.engine.guard.NetworkContext;
 import ro.cyberquest.engine.guard.ScopeGuard;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Pattern;
 
 /**
@@ -24,11 +26,38 @@ public class TeamHotspot {
                                 @JsonProperty("is_team_hotspot") boolean isTeamHotspot, String expectedSsid) {
     }
 
+    private static final Pattern CIDR = Pattern.compile("^\\d{1,3}(\\.\\d{1,3}){3}(/\\d{1,2})?$");
+
     private final NetworkAdapter network;
     private final String teamName;
+    private final List<String> allowlist;
 
+    /** Pentru teste si cod existent: fara allowlist (doar subreteaua activa). */
+    public TeamHotspot(NetworkAdapter network, String teamName) {
+        this(network, teamName, "");
+    }
+
+    /**
+     * @param allowlist cyberquest.scan.allowlist: retele IPv4 separate prin virgula. Gol = doar subreteaua activa.
+     *                  Poate doar restrange zona permisa (ScopeGuard cere si subreteaua activa).
+     */
+    @org.springframework.beans.factory.annotation.Autowired
     public TeamHotspot(NetworkAdapter network,
-                       @Value("${cyberquest.team-name:" + ScopeGuard.DEFAULT_TEAM_NAME + "}") String teamName) {
+                       @Value("${cyberquest.team-name:" + ScopeGuard.DEFAULT_TEAM_NAME + "}") String teamName,
+                       @Value("${cyberquest.scan.allowlist:}") String allowlist) {
+        List<String> entries = new ArrayList<>();
+        for (String raw : (allowlist == null ? "" : allowlist).split(",")) {
+            String e = raw.trim();
+            if (e.isEmpty()) {
+                continue;
+            }
+            if (!CIDR.matcher(e).matches()) {
+                throw new IllegalStateException("cyberquest.scan.allowlist invalid: '" + e
+                        + "' (doar retele IPv4, ex. 192.168.1.0/24)");
+            }
+            entries.add(e);
+        }
+        this.allowlist = List.copyOf(entries);
         String name = teamName == null ? "" : teamName.trim();
         if (!VALID_NAME.matcher(name).matches()
                 || ScopeGuard.expectedSsid(name).getBytes(StandardCharsets.UTF_8).length > 32) {
@@ -48,9 +77,14 @@ public class TeamHotspot {
         return ScopeGuard.expectedSsid(teamName);
     }
 
-    /** Reteaua de acum, pentru ScopeGuard (detectata la fiecare apel). */
+    public List<String> allowlist() {
+        return allowlist;
+    }
+
+    /** Reteaua de acum, pentru ScopeGuard (detectata la fiecare apel), cu allowlist-ul configurat. */
     public NetworkContext currentContext() {
-        return network.detect().toGuardContext(teamName);
+        NetworkInfo info = network.detect();
+        return new NetworkContext(info.subnet(), info.ssid(), allowlist, teamName);
     }
 
     public NetworkStatus currentStatus() {

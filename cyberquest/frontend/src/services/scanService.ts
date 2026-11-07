@@ -6,6 +6,7 @@ import type {
   DeviceRisk,
   DeviceSummary,
   FindingSummary,
+  LocalizedStepList,
   LocalizedText,
   ScanHistoryEntry,
   ScanResult,
@@ -167,6 +168,26 @@ function normalizeLocalized(value: unknown): LocalizedText | null {
   return null;
 }
 
+function normalizeSteps(value: unknown): LocalizedStepList | null {
+  if (!value || typeof value !== "object") {
+    return null;
+  }
+  const record = value as Record<string, unknown>;
+  const read = (raw: unknown): string[] =>
+    Array.isArray(raw)
+      ? raw
+          .filter((step): step is string => typeof step === "string")
+          .map((step) => step.trim())
+          .filter(Boolean)
+      : [];
+  const ro = read(record.ro);
+  const en = read(record.en);
+  if (ro.length === 0 && en.length === 0) {
+    return null;
+  }
+  return { ro: ro.length > 0 ? ro : en, en: en.length > 0 ? en : ro };
+}
+
 function normalizeScore(raw: SecurityScore | null): SecurityScore | null {
   if (!raw) {
     return null;
@@ -203,6 +224,7 @@ function normalizeFinding(
         : null,
     recommendation: normalizeLocalized(raw.recommendation),
     familyRecommendation: normalizeLocalized(raw.familyRecommendation),
+    steps: normalizeSteps((raw as { steps?: unknown }).steps),
   };
 }
 
@@ -533,6 +555,7 @@ interface FindingCopy {
   title: LocalizedText;
   description: LocalizedText;
   recommendation: LocalizedText | null;
+  steps: LocalizedStepList | null;
 }
 
 const explanationCache = new Map<string, Promise<FindingCopy>>();
@@ -552,8 +575,10 @@ async function loadFindingCopy(code: string): Promise<FindingCopy> {
           ),
         ),
       );
-      const roSteps = ro.steps.filter(Boolean).join(" ");
-      const enSteps = en.steps.filter(Boolean).join(" ");
+      const roSteps = ro.steps.filter(Boolean);
+      const enSteps = en.steps.filter(Boolean);
+      const roJoined = roSteps.join(" ");
+      const enJoined = enSteps.join(" ");
       return {
         title: { ro: ro.title || code, en: en.title || code },
         description: {
@@ -561,10 +586,17 @@ async function loadFindingCopy(code: string): Promise<FindingCopy> {
           en: en.explanation || "",
         },
         recommendation:
-          roSteps || enSteps
+          roJoined || enJoined
             ? {
-                ro: roSteps || enSteps,
-                en: enSteps || roSteps,
+                ro: roJoined || enJoined,
+                en: enJoined || roJoined,
+              }
+            : null,
+        steps:
+          roSteps.length > 0 || enSteps.length > 0
+            ? {
+                ro: roSteps.length > 0 ? roSteps : enSteps,
+                en: enSteps.length > 0 ? enSteps : roSteps,
               }
             : null,
       };
@@ -573,6 +605,7 @@ async function loadFindingCopy(code: string): Promise<FindingCopy> {
         title: { ro: code, en: code },
         description: { ro: "", en: "" },
         recommendation: null,
+        steps: null,
       };
     }
   })();
@@ -620,6 +653,7 @@ async function adaptApiScan(record: ApiScanRecord): Promise<ScanResult> {
       evidenceLine: finding.evidence ?? null,
       recommendation: copy?.recommendation ?? null,
       familyRecommendation: copy?.recommendation ?? null,
+      steps: copy?.steps ?? null,
     };
   });
 
