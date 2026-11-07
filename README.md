@@ -1,2 +1,1 @@
-
 # smarthack-devspark

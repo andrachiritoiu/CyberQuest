@@ -1,0 +1,22 @@
+{
+  "TELNET_OPEN": {
+    "ro": {
+      "title": "Serviciu Telnet accesibil",
+      "explanation": "Dispozitivul permite conexiuni prin Telnet, un protocol care nu criptează comunicația. Datele transmise pot fi interceptate de cineva care are acces la trafic.",
+      "steps": [
+        "Accesează setările dispozitivului.",
+        "Dezactivează serviciul Telnet dacă nu este necesar.",
+        "Folosește SSH pentru administrare, dacă dispozitivul permite."
+      ]
+    },
+    "en": {
+      "title": "Telnet service accessible",
+      "explanation": "The device allows connections through Telnet, a protocol that does not encrypt communication. Transmitted data may be intercepted by someone with access to the traffic.",
+      "steps": [
+        "Open the device settings.",
+        "Disable Telnet if it is not needed.",
+        "Use SSH for administration if supported."
+      ]
+    }
+  }
+}
