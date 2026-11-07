@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useTranslation } from "@/hooks/useTranslation";
 import { cn } from "@/lib/utils";
 
 function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -46,6 +47,8 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: SheetContentProps) {
+  const { t } = useTranslation();
+
   return (
     <SheetPrimitive.Portal>
       <SheetOverlay />
@@ -68,8 +71,8 @@ function SheetContent({
         {children}
         {showCloseButton ? (
           <SheetPrimitive.Close className="focus-ring absolute right-3 top-3 rounded-lg p-2 text-ink-300 transition-colors hover:bg-white/5 hover:text-white">
-            <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <X className="size-4" aria-hidden="true" />
+            <span className="sr-only">{t("common.close")}</span>
           </SheetPrimitive.Close>
         ) : null}
       </SheetPrimitive.Content>

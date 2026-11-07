@@ -83,8 +83,8 @@ export function FirstActionCard({ scan, mode }: FirstActionCardProps) {
           </>
         ) : (
           <>
-            <dl className="mt-4 space-y-2 text-sm">
-              <div className="rounded-xl border border-line/60 bg-night-800/40 p-2.5">
+            <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
+              <div className="col-span-2 rounded-xl border border-line/60 bg-night-800/40 p-2.5">
                 <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-500">
                   {t("findings.table.finding")}
                 </dt>
@@ -93,38 +93,36 @@ export function FirstActionCard({ scan, mode }: FirstActionCardProps) {
                     t("findings.detailsUnavailable")}
                 </dd>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div className="min-w-0 rounded-xl border border-line/60 bg-night-800/40 p-2.5">
-                  <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-500">
-                    {t("findings.table.asset")}
-                  </dt>
-                  <dd className="mt-1 truncate text-xs text-ink-200">
-                    {action.device ? action.device.name : t("findings.noAsset")}
-                  </dd>
-                </div>
-                <div className="min-w-0 rounded-xl border border-line/60 bg-night-800/40 p-2.5">
-                  <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-500">
-                    {t("findings.table.severity")}
-                  </dt>
-                  <dd className="mt-1 flex flex-wrap items-center gap-1.5">
-                    <StatusBadge
-                      tone={severityTone(action.finding.severity)}
-                      label={getSeverityLabel(
-                        action.finding.severity,
-                        language,
-                        mode,
-                      )}
-                    />
-                    {action.finding.code ? (
-                      <Badge
-                        variant="outline"
-                        className="font-mono text-[9px]"
-                      >
-                        {action.finding.code}
-                      </Badge>
-                    ) : null}
-                  </dd>
-                </div>
+              <div className="min-w-0 rounded-xl border border-line/60 bg-night-800/40 p-2.5">
+                <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-500">
+                  {t("findings.table.asset")}
+                </dt>
+                <dd className="mt-1 truncate text-xs text-ink-200">
+                  {action.device ? action.device.name : t("findings.noAsset")}
+                </dd>
+              </div>
+              <div className="min-w-0 rounded-xl border border-line/60 bg-night-800/40 p-2.5">
+                <dt className="text-[9px] font-semibold uppercase tracking-[0.12em] text-ink-500">
+                  {t("findings.table.severity")}
+                </dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-1.5">
+                  <StatusBadge
+                    tone={severityTone(action.finding.severity)}
+                    label={getSeverityLabel(
+                      action.finding.severity,
+                      language,
+                      mode,
+                    )}
+                  />
+                  {action.finding.code ? (
+                    <Badge
+                      variant="outline"
+                      className="font-mono text-[9px]"
+                    >
+                      {action.finding.code}
+                    </Badge>
+                  ) : null}
+                </dd>
               </div>
             </dl>
 

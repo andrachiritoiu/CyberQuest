@@ -189,10 +189,13 @@ export function NotificationItemContent({
         <p className="mt-1 truncate text-[10px] text-ink-500">{meta}</p>
       </div>
       {unread ? (
-        <span
-          aria-label={t("notifications.unreadLabel")}
-          className="mt-1 h-2 w-2 shrink-0 rounded-full bg-aqua-400"
-        />
+        <>
+          <span
+            aria-hidden="true"
+            className="mt-1 h-2 w-2 shrink-0 rounded-full bg-aqua-400"
+          />
+          <span className="sr-only">{t("notifications.unreadLabel")}</span>
+        </>
       ) : null}
     </div>
   );
