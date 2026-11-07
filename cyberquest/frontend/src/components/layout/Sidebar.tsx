@@ -1,9 +1,11 @@
-import { Link, NavLink } from "react-router-dom";
+import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   Building2,
   ShieldCheck,
   Sparkles,
   Users,
+  Settings,
   X,
 } from "lucide-react";
 import { getNavItems } from "../../config/navigation";
@@ -55,6 +57,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { mode } = usePreferences();
   const items = getNavItems(mode);
+  const location = useLocation();
+  const [managementOpen, setManagementOpen] = useState(() => location.pathname.startsWith("/management"));
 
   return (
     <div className="cq-sidebar flex h-full flex-col">
@@ -73,7 +77,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             const Icon = item.icon;
             return (
               <li key={item.path}>
-                <NavLink
+                {item.group === "management" && <button type="button" aria-expanded={managementOpen} onClick={() => setManagementOpen(open => !open)} className="focus-ring mb-2 mt-6 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-400"><Settings className="h-4 w-4" aria-hidden="true" />{t("nav.management")}</button>}
+                {(item.group !== "management" || managementOpen) && <NavLink
                   to={item.path}
                   onClick={onNavigate}
                   end={item.path === "/dashboard"}
@@ -112,7 +117,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       ) : null}
                     </>
                   )}
-                </NavLink>
+                </NavLink>}
               </li>
             );
           })}

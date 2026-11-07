@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
+import { ConnectAgentPage } from "./pages/ConnectAgentPage";
 import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
 import { NAV_ITEMS } from "./config/navigation";
 import { MissionProgressProvider } from "./contexts/MissionProgressContext";
@@ -42,12 +43,18 @@ function LegacyEducationRedirect() {
 export default function App() {
   return (
     <PreferencesProvider>
-      <MissionProgressProvider>
-        <BrowserRouter>
-          <AuthProvider>
-            <Routes>
-              <Route path="/login" element={<AuthScreen />} />
-              <Route path="/register" element={<AuthScreen register />} />
+      <BrowserRouter>
+        <NotificationsProvider>
+          <Routes>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/education" element={<LegacyEducationRedirect />} />
+
+            <Route element={<AppLayout />}>
+              <Route path="/management/agent" element={<ConnectAgentPage />} />
+              <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/scan" element={<ScanPage />} />
+              <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
+              <Route path="/devices" element={<DevicesPage />} />
               <Route
                 path="/*"
                 element={
