@@ -31,10 +31,25 @@ public class FakeNmapRunner implements NmapRunner {
     private volatile Supplier<RuntimeException> failure;
     private volatile CountDownLatch gate;
 
+    private final java.util.concurrent.atomic.AtomicInteger calls = new java.util.concurrent.atomic.AtomicInteger();
+    private volatile String lastTarget;
+
     public void reset() {
         resource = "xml/lab-small.xml";
         failure = null;
         gate = null;
+        calls.set(0);
+        lastTarget = null;
+    }
+
+    /** De cate ori a fost apelat scan(...) de la ultimul reset (A8: refuzurile nu ajung niciodata aici). */
+    public int calls() {
+        return calls.get();
+    }
+
+    /** Tinta exacta primita la ultimul apel. */
+    public String lastTarget() {
+        return lastTarget;
     }
 
     public void willReturn(String classpathXml) {
@@ -52,6 +67,8 @@ public class FakeNmapRunner implements NmapRunner {
 
     @Override
     public NmapScanResult scan(String target, NetworkContext context, boolean confirm) {
+        calls.incrementAndGet();
+        lastTarget = target;
         GuardDecision decision = ScopeGuard.check(target, context, confirm);
         if (!decision.allowed()) {
             throw NmapScanException.denied(decision);
