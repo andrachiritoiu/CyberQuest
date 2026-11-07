@@ -38,7 +38,8 @@ services:
     image: nginx:alpine
     container_name: cyberquest-nginx
     volumes:
-      - ./nginx/index.html:/usr/share/nginx/html/index.html:ro
+      # A7 switches this to ./nginx/status.html for the remediated after-scan.
+      - ${NGINX_INDEX_FILE:-./nginx/index.html}:/usr/share/nginx/html/index.html:ro
     ports:
       - "${LAB_BIND_IP:-127.0.0.1}:8081:80"
     networks:
