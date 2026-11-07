@@ -23,9 +23,9 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
     <Link
       to="/dashboard"
       onClick={onNavigate}
-      className="focus-ring mx-3 mt-4 flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-white/5"
+      className="focus-ring group mx-3 mt-4 flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-white/5"
     >
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-aqua-400 via-aqua-500 to-violette-500 text-night-950 shadow-[0_14px_34px_-16px_color-mix(in_oklab,var(--color-aqua-400)_75%,transparent)] ring-1 ring-inset ring-white/20">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-aqua-400 via-aqua-500 to-violette-500 text-night-950 shadow-[0_16px_36px_-16px_color-mix(in_oklab,var(--color-aqua-400)_80%,transparent)] ring-1 ring-inset ring-white/20 transition-transform duration-300 group-hover:scale-[1.04]">
         <ShieldCheck className="h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
       </span>
       <span className="min-w-0">
