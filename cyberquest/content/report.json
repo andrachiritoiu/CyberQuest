@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0",
+  "placeholders": {
+    "scan_id": {
+      "type": "integer",
+      "sources": [
+        "ScanRecord.scanId"
+      ],
+      "description": {
+        "ro": "Identificatorul scanării selectate, fără alegerea automată a celei mai recente.",
+        "en": "Selected scan identifier; never implicitly select the latest scan."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "scan_status": {
+      "type": "text",
+      "sources": [
+        "ScanRecord.status"
+      ],
+      "description": {
+        "ro": "Starea salvată a scanării; numai done permite rezumarea rezultatelor complete.",
+        "en": "Persisted scan status; only done permits completed-result summaries."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "scan_created_at": {
+      "type": "text",
+      "sources": [
+        "ScanRecord.createdAt"
+      ],
+      "description": {
+        "ro": "Momentul creării înregistrării, nu durata sau momentul finalizării scanării.",
+        "en": "Record creation timestamp, not scan duration or completion time."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "device_count": {
+      "type": "integer",
+      "sources": [
+        "ScanRecord.devices"
+      ],
+      "description": {
+        "ro": "Numărul intrărilor de dispozitive din rezultatul complet, nu numărul total de dispozitive din rețea.",
+        "en": "Count of device entries in the completed result, not total devices on the network."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "finding_count": {
+      "type": "integer",
+      "sources": [
+        "ScanRecord.findings"
+      ],
+      "description": {
+        "ro": "Numărul constatărilor salvate de motor pentru scanarea selectată.",
+        "en": "Count of engine findings stored for the selected scan."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "network_score": {
+      "type": "integer",
+      "sources": [
+        "ScanRecord.networkScore"
+      ],
+      "description": {
+        "ro": "Scorul oficial salvat; valoarea nulă nu se înlocuiește cu zero sau cu un scor presupus.",
+        "en": "Persisted official score; null is not replaced with zero or an assumed score."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "scope_details": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.source",
+        "ScanRecord.file",
+        "ScanRecord.network"
+      ],
+      "description": {
+        "ro": "Sursa, fișierul și eticheta rețelei, dacă există; nu dovedesc autorizarea sau acoperirea integrală.",
+        "en": "Source, file and network label when available; they do not prove authorization or complete coverage."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "observed_ports": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.devices",
+        "DeviceView.ip",
+        "DeviceView.ports",
+        "PortView.port",
+        "PortView.protocol",
+        "PortView.state",
+        "PortView.service",
+        "PortView.product",
+        "PortView.version"
+      ],
+      "description": {
+        "ro": "Observații distincte per dispozitiv și port; se păstrează stările și metadatele efectiv raportate.",
+        "en": "Separate device/port observations; retain the states and metadata actually reported."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "finding_rows": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.findings",
+        "FindingView.ip",
+        "FindingView.port",
+        "FindingView.protocol",
+        "FindingView.code",
+        "FindingView.severity",
+        "FindingView.points",
+        "FindingView.evidenceId",
+        "FindingView.evidenceLine",
+        "FindingView.evidence",
+        "explanations[code].enterprise[lang]"
+      ],
+      "description": {
+        "ro": "Constatări salvate, cu legături la dovezi și note Enterprise asociate aceluiași cod; notele sunt context general, nu dovezi noi.",
+        "en": "Stored findings with evidence references and Enterprise notes for the same code; notes are general context, not new evidence."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "risk_summary": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.findings",
+        "FindingView.severity",
+        "FindingView.points",
+        "ScanRecord.firstFixCode",
+        "ScanRecord.mostDangerous"
+      ],
+      "description": {
+        "ro": "Grupări după severitățile salvate și prioritatea furnizată de motor; nu se adaugă alte niveluri sau estimări de probabilitate.",
+        "en": "Groups by persisted severities and engine-provided priority; do not add severity levels or probability estimates."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "remediation_rows": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.findings",
+        "explanations[code][lang].steps",
+        "explanations[code][lang].references",
+        "explanations[code].enterprise[lang].technicalNote",
+        "explanations[code].enterprise[lang].limitations"
+      ],
+      "description": {
+        "ro": "Pași educaționali și referințe existente, legate doar de coduri prezente în scanare; necesită adaptare și aprobare de către administrator.",
+        "en": "Existing educational steps and references linked only to codes present in the scan; require administrator adaptation and approval."
+      },
+      "on_missing": "section_empty_state"
+    },
+    "evidence_gaps": {
+      "type": "rows",
+      "sources": [
+        "ScanRecord.status",
+        "ScanRecord.devices",
+        "ScanRecord.findings",
+        "explanations[code].enterprise[lang].limitations"
+      ],
+      "description": {
+        "ro": "Lipsuri și limite constatabile ale datelor salvate; nu se inventează parametri de scanare, intervale sau rezultate.",
+        "en": "Gaps and limitations ascertainable from stored data; never invent scan parameters, ranges or outcomes."
+      },
+      "on_missing": "section_empty_state"
+    }
+  },
+  "sections": [
+    {
+      "id": "executive_summary",
+      "ro": {
+        "title": "Rezumat executiv",
+        "introduction": "Acest rezumat prezintă observațiile și constatările scanării selectate. Scorul CyberQuest este un indicator tehnic limitat, nu o măsură completă a securității organizației.",
+        "template": "Scanare: {{scan_id}}\nStare: {{scan_status}}\nÎnregistrare creată la: {{scan_created_at}}\nDispozitive în rezultat: {{device_count}}\nConstatări ale motorului: {{finding_count}}\nScor oficial salvat: {{network_score}}",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Rezultatul complet sau datele necesare rezumatului nu sunt disponibile."
+      },
+      "en": {
+        "title": "Executive Summary",
+        "introduction": "This summary presents observations and findings from the selected scan. The CyberQuest score is a limited technical indicator, not a complete measure of organizational security.",
+        "template": "Scan: {{scan_id}}\nStatus: {{scan_status}}\nRecord created at: {{scan_created_at}}\nDevice entries in the result: {{device_count}}\nEngine findings: {{finding_count}}\nPersisted official score: {{network_score}}",
+        "empty_state": "This cannot be determined from the available scan. The completed result or data needed for the summary is unavailable."
+      }
+    },
+    {
+      "id": "scan_scope_methodology",
+      "ro": {
+        "title": "Domeniul și metodologia scanării",
+        "introduction": "Domeniul raportului este limitat la datele păstrate pentru scanarea selectată. Formatul XML Nmap și analiza motorului nu dovedesc singure ce ținte, porturi sau opțiuni au fost folosite la colectare.",
+        "template": "Metadate disponibile privind domeniul:\n{{scope_details}}\nObservații raportate pentru dispozitive și porturi:\n{{observed_ports}}\nNu deduceți acoperirea unei subrețele sau accesibilitatea din internet din aceste intrări.",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Domeniul complet, durata și opțiunile de colectare nu pot fi confirmate din datele disponibile."
+      },
+      "en": {
+        "title": "Scan Scope & Methodology",
+        "introduction": "The report scope is limited to data retained for the selected scan. Nmap XML format and engine analysis alone do not establish which targets, ports or collection options were used.",
+        "template": "Available scope metadata:\n{{scope_details}}\nReported device and port observations:\n{{observed_ports}}\nDo not infer subnet coverage or internet reachability from these entries.",
+        "empty_state": "This cannot be determined from the available scan. Full scope, duration and collection options cannot be confirmed from the available data."
+      }
+    },
+    {
+      "id": "detected_security_findings",
+      "ro": {
+        "title": "Constatări de securitate detectate",
+        "introduction": "Secțiunea include exclusiv constatările salvate de motor pentru această scanare. Un port deschis este o observație; o constatare bazată pe reguli poate semnala un risc posibil, fără a confirma exploatarea.",
+        "template": "Constatări și dovezi asociate:\n{{finding_rows}}\nNotele Enterprise descriu logica și limitele regulilor; nu reprezintă teste suplimentare efectuate asupra dispozitivelor.",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Constatările sau dovezile necesare acestei secțiuni nu sunt disponibile.",
+        "no_findings": "Motorul nu a înregistrat constatări în rezultatul complet al acestei scanări. Acest lucru nu confirmă absența vulnerabilităților sau securitatea tuturor dispozitivelor."
+      },
+      "en": {
+        "title": "Detected Security Findings",
+        "introduction": "This section includes only engine findings stored for this scan. An open port is an observation; a rule-based finding may signal a potential risk without confirming exploitation.",
+        "template": "Findings and associated evidence:\n{{finding_rows}}\nEnterprise notes describe rule logic and limitations; they do not represent additional tests performed against devices.",
+        "empty_state": "This cannot be determined from the available scan. Findings or supporting evidence needed for this section are unavailable.",
+        "no_findings": "The engine recorded no findings in this completed scan result. This does not establish the absence of vulnerabilities or the security of all devices."
+      }
+    },
+    {
+      "id": "risk_analysis",
+      "ro": {
+        "title": "Analiza riscurilor",
+        "introduction": "Severitățile, punctele și prioritatea sunt preluate din rezultatul motorului, fără recalculare editorială. Ele ajută la prioritizarea verificărilor și nu cuantifică probabilitatea unui incident sau impactul asupra activității.",
+        "template": "Scor oficial salvat: {{network_score}}\nSinteză a severităților și priorității salvate:\n{{risk_summary}}\nImpactul asupra activității și eficacitatea controalelor interne necesită verificări separate.",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Nu sunt suficiente date pentru o analiză a riscurilor; nu se atribuie un scor sau o prioritate presupusă.",
+        "no_findings": "Nu există constatări salvate pentru o prioritizare specifică. Nu se deduce că riscul este zero și nu se atribuie automat un scor."
+      },
+      "en": {
+        "title": "Risk Analysis",
+        "introduction": "Severities, points and priority are taken from the engine result without editorial recalculation. They help prioritize review and do not quantify incident likelihood or business impact.",
+        "template": "Persisted official score: {{network_score}}\nSummary of stored severities and priority:\n{{risk_summary}}\nBusiness impact and the effectiveness of internal controls require separate assessment.",
+        "empty_state": "This cannot be determined from the available scan. There is insufficient data for risk analysis; no assumed score or priority is assigned.",
+        "no_findings": "There are no stored findings for finding-specific prioritization. Zero risk is not inferred and no score is assigned automatically."
+      }
+    },
+    {
+      "id": "recommended_remediation_actions",
+      "ro": {
+        "title": "Acțiuni de remediere recomandate",
+        "introduction": "Acțiunile de mai jos sunt recomandări educaționale, nu deficiențe confirmate suplimentar. Administratorul trebuie să le adapteze rolului sistemului și să aprobe modificările înainte de aplicare.",
+        "template": "Pași și referințe existente pentru codurile constatate:\n{{remediation_rows}}\nÎnainte de modificări, confirmați necesitatea accesului și salvați configurația; verificați ulterior rezultatul fără a considera o simplă finalizare a sarcinii drept dovadă de remediere.",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Nu pot fi selectate acțiuni specifice unei constatări fără un cod și un context susținut de dovezi.",
+        "no_findings": "Nu sunt selectați pași specifici unor constatări, deoarece rezultatul complet nu conține constatări. Recomandările generale rămân orientări educaționale, fără a indica probleme observate.",
+        "general_recommendations": [
+          "Confirmați cu proprietarul sistemului ce funcții și conexiuni sunt necesare înainte de a restricționa accesul.",
+          "Verificați configurația accesului și păstrați doar permisiunile necesare activității.",
+          "Planificați actualizările prin surse oficiale, cu o copie de siguranță și o procedură de revenire.",
+          "Documentați modificările și verificați efectul printr-o evaluare ulterioară autorizată."
+        ]
+      },
+      "en": {
+        "title": "Recommended Remediation Actions",
+        "introduction": "The actions below are educational recommendations, not additional confirmed deficiencies. An administrator must adapt them to the system's role and approve changes before implementation.",
+        "template": "Existing steps and references for recorded finding codes:\n{{remediation_rows}}\nBefore changes, confirm access requirements and back up configuration; verify the outcome afterward rather than treating task completion as evidence of remediation.",
+        "empty_state": "This cannot be determined from the available scan. Finding-specific actions cannot be selected without a code and evidence-supported context.",
+        "no_findings": "No finding-specific steps are selected because the completed result contains no findings. General recommendations remain educational guidance without implying observed problems.",
+        "general_recommendations": [
+          "Confirm required functions and connections with the system owner before restricting access.",
+          "Review access configuration and retain only permissions required for operations.",
+          "Plan updates from official sources with a backup and rollback procedure.",
+          "Document changes and verify their effect through a subsequent authorized assessment."
+        ]
+      }
+    },
+    {
+      "id": "limitations_compliance_disclaimer",
+      "ro": {
+        "title": "Limitări și precizări privind conformitatea",
+        "introduction": "Raportul separă observațiile tehnice, constatările motorului, recomandările educaționale și informațiile nedeterminabile. Lipsa unui port din rezultat nu dovedește că este închis, iar lipsa unei constatări nu dovedește absența riscurilor.",
+        "template": "Lipsuri și limite documentate:\n{{evidence_gaps}}\nConstatările nu confirmă compromiterea unui dispozitiv; proprietatea activelor, autorizarea scanării și conformitatea legală necesită evaluări separate.",
+        "empty_state": "Nu se poate determina din scanarea disponibilă. Limitele generale și precizarea privind NIS2 se aplică inclusiv când lipsesc datele specifice scanării."
+      },
+      "en": {
+        "title": "Limitations & Compliance Disclaimer",
+        "introduction": "The report separates technical observations, engine findings, educational recommendations and undetermined information. A port missing from the result is not proven closed, and absence of a finding does not establish absence of risk.",
+        "template": "Documented evidence gaps and limitations:\n{{evidence_gaps}}\nFindings do not confirm device compromise; asset ownership, scan authorization and legal compliance require separate assessment.",
+        "empty_state": "This cannot be determined from the available scan. General limitations and the NIS2 disclaimer apply even when scan-specific data is missing."
+      },
+      "disclaimer": {
+        "display": "mandatory_visible",
+        "ro": "Acest raport este generat automat de CyberQuest pe baza rezultatelor unei scanări tehnice limitate a rețelei. Constatările reprezintă indicii privind posibile riscuri de securitate și nu confirmă, în mod independent, existența unor vulnerabilități exploatabile.\n\nRaportul nu constituie un audit oficial, o certificare de securitate sau o evaluare completă a conformității cu Directiva NIS2. Utilizarea CyberQuest nu garantează conformitatea cu cerințele legale sau de reglementare aplicabile.",
+        "en": "This report is automatically generated by CyberQuest from a limited technical network scan. Findings indicate potential security risks and do not independently establish the existence of exploitable vulnerabilities.\n\nThis report is not an official audit, a security certification, or a comprehensive assessment of compliance with the NIS2 Directive. Using CyberQuest does not guarantee compliance with applicable legal or regulatory requirements."
+      }
+    }
+  ]
+}
