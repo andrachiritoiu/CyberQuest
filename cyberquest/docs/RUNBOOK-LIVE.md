@@ -9,8 +9,8 @@ procedure.
 - Use only the authorized CyberQuest laboratory.
 - Never scan the venue network. `scripts/scan-lab.sh` refuses any target outside
   `127.0.0.0/8` and the dedicated lab subnet `172.28.0.0/24`.
-- Publish lab ports only on `127.0.0.1` or the `RSH-<number>` hotspot IP. Never
-  use `0.0.0.0`.
+- Publish lab ports only on `127.0.0.1` or the exact `RSH-devspark` hotspot IP.
+  Never use `0.0.0.0`.
 - Do not add real passwords, keys, or credentials to any lab service.
 - Do not delete or modify unrelated Docker containers.
 
@@ -60,8 +60,9 @@ Default binding is `127.0.0.1`. The script refuses:
 
 - `0.0.0.0` / `::`
 - public IP addresses
-- non-loopback binds when the active Wi-Fi SSID is not `RSH-<number>`
-  (digits only; C4 uses `^RSH-[0-9]+$`)
+- non-loopback binds when the active Wi-Fi SSID is not exactly `RSH-devspark`
+  (or `RSH-` + `cyberquest.team-name`; trailing spaces and unrelated names are
+  rejected)
 - non-loopback binds without `CYBERQUEST_LAB_CONFIRM=1`
 
 Hotspot publishing:
@@ -192,15 +193,18 @@ findings are `DB_EXPOSED`, `SSH_OPEN`, and `UNKNOWN_DEVICE`. Existing captures
 The script:
 
 - creates a WPA2 hotspot (the specification allows WPA2 or WPA3)
-- defaults to SSID `RSH-2026`; `RSH_SSID` must match `^RSH-[0-9]+$`
+- defaults to SSID `RSH-devspark` (`RSH-` + team name `devspark`)
+- requires `RSH_SSID` to equal that exact value; `CYBERQUEST_TEAM_NAME` changes
+  the team name
 - generates a random 16-character password unless `RSH_PASSWORD` is set
 - prints the hotspot IP and the exact `lab-up.sh` command
 - prints an optional `tc` throughput-limit command (not applied automatically)
 
-> **C4 integration:** `ScopeGuard` accepts only `^RSH-[0-9]+$`. The current
-> environment has been seen on `RSH-devspark`, which C4 rejects. Create
-> `RSH-2026` with `hotspot.sh` (or another numeric `RSH-<number>`) before
-> hotspot-mode live scans, or ask Person C to align the guard.
+> **C4 integration:** `ScopeGuard` accepts exactly `RSH-devspark` (from
+> `cyberquest.team-name=devspark`). Matching is case-sensitive and does not
+> trim: `RSH-devspark ` with a trailing space, `RSH-2026`, and unrelated SSIDs
+> are rejected. Create the exact SSID with `./scripts/hotspot.sh` before
+> hotspot-mode live scans.
 
 Then publish the lab on the hotspot IP:
 
@@ -240,7 +244,7 @@ Test-NetConnection <ubuntu-hotspot-ip> -Port 8081
 |---|---|
 | `container name is already in use` | The old ad-hoc `cyberquest-*` containers still exist; run the one-time migration commands above. |
 | Port already allocated | `ss -ltnup \| grep -E ':(21\|6379\|1883\|8081\|2222\|2323\|1900)\b'` |
-| `refusing non-loopback bind` | The active SSID is not `RSH-<number>` (digits only); use loopback or start the numeric hotspot first. |
+| `refusing non-loopback bind` | The active SSID is not exactly `RSH-devspark`; trailing spaces are rejected. Use loopback or start the exact hotspot with `./scripts/hotspot.sh`. |
 | No hosts in the XML | `( cd lab && docker compose ps )` and `( cd lab && docker compose logs --tail=50 )` |
 | Telnet/FTP not detected | Verify the banner container: `nc -w2 127.0.0.1 21` and `nc -w2 127.0.0.1 2323` |
 | UPnP not detected | Verify UDP 1900 is open: `nmap -sU -sV -p 1900 172.28.0.15` |
