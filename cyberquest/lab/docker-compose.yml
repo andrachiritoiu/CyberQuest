@@ -1,0 +1,82 @@
+name: cyberquest-lab
+
+# SAFETY
+# ------
+# LAB_BIND_IP must be 127.0.0.1 (default) or the IP of an RSH-<number> hotspot.
+# Never use 0.0.0.0 or a venue-network address. scripts/lab-up.sh enforces
+# loopback/private-only binding and an active RSH-<number> SSID for non-loopback binds.
+#
+# All services are intentionally vulnerable laboratory targets. They contain
+# no real credentials and have no shell access. Keep them on loopback or the
+# isolated RSH-<number> hotspot only.
+
+services:
+  redis:
+    image: redis:7
+    container_name: cyberquest-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--protected-mode", "no"]
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:6379:6379"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.11
+    restart: "no"
+
+  mqtt:
+    image: eclipse-mosquitto:1.6
+    container_name: cyberquest-mqtt
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:1883:1883"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.12
+    restart: "no"
+
+  nginx:
+    image: nginx:alpine
+    container_name: cyberquest-nginx
+    volumes:
+      - ./nginx/index.html:/usr/share/nginx/html/index.html:ro
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:8081:80"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.13
+    restart: "no"
+
+  ssh:
+    build: ./ssh
+    container_name: cyberquest-ssh
+    # Host 22 is used by the Ubuntu SSH daemon; expose the lab target on 2222.
+    # Inside the container it listens on standard port 22.
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:2222:22"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.14
+    restart: "no"
+
+  banners:
+    build: ./banners
+    container_name: cyberquest-banners
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:21:21"
+      - "${LAB_BIND_IP:-127.0.0.1}:2323:2323"
+      - "${LAB_BIND_IP:-127.0.0.1}:1900:1900/udp"
+    networks:
+      lab:
+        ipv4_address: 172.28.0.15
+    restart: "no"
+
+networks:
+  lab:
+    name: cyberquest-lab
+    driver: bridge
+    # Host publishing is what exposes the lab. It must stay on loopback or the
+    # RSH-<number> hotspot; scripts/lab-up.sh enforces that. Docker cannot publish
+    # ports on an `internal` network, so isolation is by bind address.
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
