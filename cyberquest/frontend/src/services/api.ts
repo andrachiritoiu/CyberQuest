@@ -56,14 +56,11 @@ export function localizedApiMessage(
   return message?.trim() || null;
 }
 
-export function isMockDataEnabled(): boolean {
-  const flag = import.meta.env.VITE_USE_MOCKS?.trim().toLowerCase();
-  return flag !== "false";
-}
-
 const MUTATING_METHODS = new Set(["POST", "PUT", "DELETE"]);
 
 interface ApiRequestOptions extends RequestInit {
+  /** Binary artifacts use the same error handling and base URL as JSON APIs. */
+  responseType?: "json" | "blob";
   /** Serialized as JSON with the matching Content-Type header. */
   json?: unknown;
 }
@@ -77,7 +74,7 @@ export async function apiRequest<T>(
   options: ApiRequestOptions = {},
 ): Promise<T> {
   const baseUrl = getApiBaseUrl();
-  const { json, headers: rawHeaders, ...init } = options;
+  const { json, responseType = "json", headers: rawHeaders, ...init } = options;
 
   let url: string;
   try {
@@ -160,6 +157,10 @@ export async function apiRequest<T>(
 
   if (response.status === 204 || response.status === 205) {
     return undefined as T;
+  }
+
+  if (responseType === "blob") {
+    return (await response.blob()) as T;
   }
 
   const text = await response.text();

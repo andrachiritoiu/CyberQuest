@@ -1,5 +1,4 @@
 import { ShieldCheck } from "lucide-react";
-import { DemoDataBanner } from "../common/DemoDataBanner";
 import { PageHeader } from "../common/PageHeader";
 import { Badge } from "../ui/badge";
 import { useTranslation } from "../../hooks/useTranslation";
@@ -95,8 +94,6 @@ export function DashboardOverview({
         actions={actions}
         meta={meta}
       />
-
-      {scan.isMock ? <DemoDataBanner /> : null}
 
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         <SecurityScoreCard scan={scan} mode={mode} />

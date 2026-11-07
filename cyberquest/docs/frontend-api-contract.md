@@ -1,21 +1,18 @@
 # Frontend ↔ backend integration
 
 The real backend contract is now present in `docs/api.md`. The frontend consumes
-it through a single adapter layer (`src/services/scanService.ts`) and keeps the
-UI's presentation model stable for both mock and real modes.
+it through a single adapter layer (`src/services/scanService.ts`). All scan data
+comes from the backend; no bundled mock scans remain in the frontend.
 
 ## Configuration
 
 ```env
 VITE_API_BASE_URL=
-VITE_USE_MOCKS=true
 ```
 
-- Empty base URL means same-origin. Vite proxies `/api` to
-  `http://127.0.0.1:8080` in development; production is served by the backend.
-- `VITE_USE_MOCKS=true` uses bundled demo scans only; it never calls the backend.
-- `VITE_USE_MOCKS=false` uses the verified endpoints below and never silently
-  falls back to mock data.
+- Empty base URL means same-origin. Vite proxies `/api` to the configured
+  backend in development; production is served by the backend.
+- There is no mock-data flag. The UI never falls back to simulated scan data.
 
 ## Verified endpoints used by the frontend
 
@@ -64,17 +61,16 @@ centrally in `apiRequest`. Backend error payloads
 - Before/after uses the stable finding key above and labels disappeared findings
   “No longer detected”, never claiming proven remediation. The backend compare
   endpoint is documented for future richer device/port/unverified views.
-- Real mode uses `GET /api/notifications` and `POST /api/notifications/{id}/read`.
-  Mock mode derives clearly labeled client-side alerts from bundled scans and
-  persists read IDs in `cyberquest.notifications.read`. No email/push delivery is
-  claimed.
+- Notifications use `GET /api/notifications` and
+  `POST /api/notifications/{id}/read`; read IDs are also remembered in
+  `cyberquest.notifications.read`. No email/push delivery is claimed.
 
-## Mock demonstration data
+## Backend demonstration data
 
-Mock mode seeds the original demo scan plus V6a/V6b: V6a = 60/100 with three
-findings, V6b = 100/100 with none. The real backend `dev` profile seeds the same
-60 → 100 scenario. The comparison therefore shows +40 points, 0 new findings and
-3 findings no longer detected in both modes where those fixtures are present.
+The backend `dev` profile can seed the 60 → 100 scenario in its own database.
+That data is served by the API like any other scan and is never bundled into the
+frontend. The comparison therefore shows +40 points, 0 new findings and
+3 findings no longer detected when those scans exist on the server.
 
 ## Known limitation
 

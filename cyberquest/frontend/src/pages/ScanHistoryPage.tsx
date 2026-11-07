@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, GitCompareArrows, History } from "lucide-react";
-import { DemoDataBanner } from "../components/common/DemoDataBanner";
 import { EmptyPanel } from "../components/common/EmptyPanel";
 import { ErrorState } from "../components/common/ErrorState";
 import { LoadingState } from "../components/common/LoadingState";
@@ -154,8 +153,6 @@ export function ScanHistoryPage() {
     );
   }
 
-  const anyMock = sortedEntries.some((entry) => entry.scan?.isMock);
-
   return (
     <div className="space-y-6">
       <PageHeader
@@ -174,8 +171,6 @@ export function ScanHistoryPage() {
           </>
         }
       />
-
-      {anyMock ? <DemoDataBanner /> : null}
 
       <ScoreEvolutionChart scans={completedScans} mode={mode} />
 

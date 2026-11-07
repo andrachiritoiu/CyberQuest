@@ -1,5 +1,7 @@
 export const en = {
   "app.name": "CyberQuest",
+  "nav.management": "Management",
+  "nav.connectAgent": "Connect Agent",
   "app.tagline": "Secure networks, simply explained.",
 
   "nav.section": "Workspace",
@@ -951,4 +953,164 @@ export const en = {
   "password.playAgain": "Play again",
   "password.cyberBotResults":
     "Great training! A long, unique passphrase is a strong habit.",
+
+  "senior.home.title": "What would you like help with?",
+  "senior.home.subtitle": "Choose one of the three options below.",
+  "senior.home.action.message.title": "I received a suspicious message",
+  "senior.home.action.message.description":
+    "Check a suspicious message safely. It stays on this device.",
+  "senior.message.pageSubtitle":
+    "This tool is not ready yet. When it is available, it will explain how to check a message safely.",
+  "senior.home.action.network.title": "Is my network safe?",
+  "senior.home.action.network.description":
+    "See a simple summary of your home network.",
+  "senior.home.action.learn.title": "Learn how to stay safe online",
+  "senior.home.action.learn.description":
+    "Simple lessons about scams and passwords.",
+  "senior.page.backHome": "Back to Senior Home",
+  "senior.network.pageSubtitle":
+    "A simple look at your home network.",
+  "senior.network.simpleSafe": "Your network looks safe.",
+  "senior.network.simpleAttention":
+    "Your network needs a little attention.",
+  "senior.network.simpleCritical":
+    "Your network needs help soon.",
+  "senior.network.statusUnavailable":
+    "The scan did not give a safety rating.",
+  "senior.network.heading": "Your home network",
+  "senior.network.safetyScore":
+    "Safety score: {score} out of 100",
+  "senior.network.scanTime": "Last check: {time}",
+  "senior.network.devicesLabel": "Devices",
+  "senior.network.problemsLabel": "Problems found",
+  "senior.network.devicesFoundOne": "1 device found",
+  "senior.network.devicesFoundOther": "{count} devices found",
+  "senior.network.problemsFoundOne": "1 security problem found",
+  "senior.network.problemsFoundOther":
+    "{count} security problems found",
+  "senior.network.devicesAttentionOne":
+    "1 device may need a check.",
+  "senior.network.devicesAttentionOther":
+    "{count} devices may need a check.",
+  "senior.network.recommendedTitle": "What we recommend",
+  "senior.network.noAction":
+    "There is no specific problem to fix right now.",
+  "senior.network.seeWhatToDo": "See what I should do",
+  "senior.network.checkAgain": "Check my network again",
+  "senior.network.simpleNote":
+    "This summary uses your latest network check. It does not show technical addresses.",
+  "senior.network.runningTitle":
+    "Your network check is still running",
+  "senior.network.failedTitle":
+    "Your network check did not finish",
+  "senior.message.comingSoonTitle":
+    "The message checker is not available yet",
+  "senior.learn.title":
+    "Simple lessons for staying safe online",
+  "senior.learn.subtitle":
+    "Read one tip at a time. You do not need to remember everything at once.",
+  "senior.learn.tip": "Tip {number}",
+  "senior.learn.moreComing": "More lessons are coming soon.",
+  "senior.guide.title": "Let's improve your network safety",
+  "senior.guide.problemTitle": "The problem",
+  "senior.guide.problemFallback": "A security problem",
+  "senior.guide.deviceType": "This is your {type}.",
+  "senior.guide.stepProgress": "Step {current} of {total}",
+  "senior.guide.progressLabel": "Guide progress",
+  "senior.guide.back": "Back",
+  "senior.guide.next": "Next step",
+  "senior.guide.finish": "Finish",
+  "senior.guide.exit": "Exit guide",
+  "senior.guide.sourceBackend":
+    "These steps come from CyberQuest's guidance for this problem.",
+  "senior.guide.sourceScan":
+    "The scan provided this recommendation. You may need help from someone who knows this device.",
+  "senior.guide.noSteps":
+    "The scan did not provide a step-by-step guide for this problem.",
+  "senior.guide.doneTitle":
+    "You have finished reading the recommended steps.",
+  "senior.guide.doneBody":
+    "Run another scan to check whether the problem is still present.",
+  "senior.guide.rescan": "Check my network again",
+  "senior.guide.backOverview": "Back to network overview",
+  "senior.guide.notFoundTitle": "We could not find that problem",
+  "senior.guide.notFoundBody":
+    "The problem is not in the selected scan. Return to the network summary and try again.",
+
+  "phishingCheck.subtitle":
+    "Paste a suspicious message below. It is checked on this device and is not sent anywhere.",
+  "phishingCheck.instructionsTitle": "How to check a message",
+  "phishingCheck.instructions":
+    "Paste the whole message, then choose Check message. Do not add your password or private details.",
+  "phishingCheck.label": "Message to check",
+  "phishingCheck.placeholder": "Paste the suspicious message here.",
+  "phishingCheck.counter": "{count} / {max} characters",
+  "phishingCheck.hint":
+    "The message is checked only in this browser. It is not sent, saved or logged.",
+  "phishingCheck.check": "Check message",
+  "phishingCheck.clear": "Clear message",
+  "phishingCheck.examplesTitle": "Examples you can try",
+  "phishingCheck.examplesNote":
+    "These messages are made up for practice. Do not use a real message.",
+  "phishingCheck.example.badge": "Example",
+  "phishingCheck.example.bank.label": "Bank message",
+  "phishingCheck.example.bank.text":
+    "URGENT: Your bank account will be blocked today. Verify your account now at bank-verify.example and confirm your password and the SMS code. Act now.",
+  "phishingCheck.example.parcel.label": "Parcel message",
+  "phishingCheck.example.parcel.text":
+    "Your parcel could not be delivered. Pay a 3 lei delivery fee within 2 hours at delivery-pay.example to receive it.",
+  "phishingCheck.example.prize.label": "Prize message",
+  "phishingCheck.example.prize.text":
+    "Congratulations! You have won a 500 lei gift card. Claim your prize now at prize.example/claim, pay a 10 lei fee and send your card number to receive it.",
+  "phishingCheck.error.empty": "Enter or paste a message to check.",
+  "phishingCheck.truncated":
+    "This message is very long. Only the first 5,000 characters were checked.",
+  "phishingCheck.privacy":
+    "The message stays on this device. It is not sent to a server, saved or logged.",
+  "phishingCheck.resultsHeading": "What we noticed",
+  "phishingCheck.count": "Warning signs found: {count}",
+  "phishingCheck.assessment.several": "Several warning signs detected",
+  "phishingCheck.assessment.some": "Some warning signs detected",
+  "phishingCheck.assessment.none": "No obvious warning signs detected",
+  "phishingCheck.disclaimer":
+    "No checker can guarantee that a message is safe. If anything feels wrong, check with the organization using a phone number or website you already know.",
+  "phishingCheck.findingsTitle": "Warning signs",
+  "phishingCheck.findingsEmpty":
+    "We did not find the warning signs this checker looks for. That does not mean the message is safe.",
+  "phishingCheck.evidenceLabel": "Text noticed",
+  "phishingCheck.linkNotOpened":
+    "Link-like text was found but not opened.",
+  "phishingCheck.recommendationsTitle": "What should you do?",
+  "phishingCheck.rec.doNotClick":
+    "Do not click links in this message.",
+  "phishingCheck.rec.doNotShare":
+    "Do not share passwords, PINs or verification codes.",
+  "phishingCheck.rec.doNotSendMoney":
+    "Do not send money or gift cards based only on this message.",
+  "phishingCheck.rec.slowDown":
+    "Slow down. Urgent messages are a common trick.",
+  "phishingCheck.rec.verifyOfficial":
+    "Check the request using the organization's official website or a phone number you already know.",
+  "phishingCheck.rec.askTrusted":
+    "Ask someone you trust for help if you are unsure.",
+  "phishingCheck.rec.noGuarantee":
+    "No checker can promise that a message is safe. If anything feels wrong, do not reply or click.",
+  "phishingCheck.rule.urgency.title":
+    "It asks you to act urgently",
+  "phishingCheck.rule.urgency.explanation":
+    "Scammers use short deadlines and fear to stop you thinking carefully.",
+  "phishingCheck.rule.sensitiveInfo.title":
+    "It asks for private information",
+  "phishingCheck.rule.sensitiveInfo.explanation":
+    "A real organization will not ask for your password, PIN or verification code by message.",
+  "phishingCheck.rule.links.title": "It contains a link",
+  "phishingCheck.rule.links.explanation":
+    "Links can lead to a fake website. We found link-like text but did not open it. A link alone does not prove a message is fake.",
+  "phishingCheck.rule.financial.title":
+    "It asks for money or payment",
+  "phishingCheck.rule.financial.explanation":
+    "Unexpected fees or money requests are common in scams.",
+  "phishingCheck.rule.reward.title": "It offers a surprising prize",
+  "phishingCheck.rule.reward.explanation":
+    "Unexpected prizes are often used to get money or private details.",
 } as const;

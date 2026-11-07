@@ -4,6 +4,8 @@ type TranslationKey = keyof typeof en;
 
 export const ro: Record<TranslationKey, string> = {
   "app.name": "CyberQuest",
+  "nav.management": "Administrare",
+  "nav.connectAgent": "Conectează agentul",
   "app.tagline": "Rețele sigure, explicate simplu.",
 
   "nav.section": "Spațiu de lucru",
@@ -984,4 +986,172 @@ export const ro: Record<TranslationKey, string> = {
   "password.playAgain": "Joacă din nou",
   "password.cyberBotResults":
     "Antrenament reușit! O passfrază lungă și unică este un obicei puternic.",
+
+  "senior.home.title": "Cu ce ai nevoie de ajutor?",
+  "senior.home.subtitle": "Alege una dintre cele trei opțiuni de mai jos.",
+  "senior.home.action.message.title": "Am primit un mesaj suspect",
+  "senior.home.action.message.description":
+    "Verifică în siguranță un mesaj suspect. Acesta rămâne pe acest dispozitiv.",
+  "senior.message.pageSubtitle":
+    "Acest instrument nu este încă disponibil. Când va fi gata, va explica modul sigur de verificare a unui mesaj.",
+  "senior.home.action.network.title": "Este rețeaua mea sigură?",
+  "senior.home.action.network.description":
+    "Vezi un rezumat simplu al rețelei casei.",
+  "senior.home.action.learn.title":
+    "Învață să te protejezi online",
+  "senior.home.action.learn.description":
+    "Lecții simple despre înșelăciuni și parole.",
+  "senior.page.backHome": "Înapoi la Modul senior",
+  "senior.network.pageSubtitle":
+    "O privire simplă asupra rețelei casei tale.",
+  "senior.network.simpleSafe": "Rețeaua ta pare în siguranță.",
+  "senior.network.simpleAttention":
+    "Rețeaua ta are nevoie de puțină atenție.",
+  "senior.network.simpleCritical":
+    "Rețeaua ta are nevoie de ajutor curând.",
+  "senior.network.statusUnavailable":
+    "Scanarea nu a oferit o evaluare de siguranță.",
+  "senior.network.heading": "Rețeaua casei tale",
+  "senior.network.safetyScore":
+    "Scor de siguranță: {score} din 100",
+  "senior.network.scanTime": "Ultima verificare: {time}",
+  "senior.network.devicesLabel": "Dispozitive",
+  "senior.network.problemsLabel": "Probleme găsite",
+  "senior.network.devicesFoundOne": "1 dispozitiv găsit",
+  "senior.network.devicesFoundOther": "{count} dispozitive găsite",
+  "senior.network.problemsFoundOne":
+    "1 problemă de securitate găsită",
+  "senior.network.problemsFoundOther":
+    "{count} probleme de securitate găsite",
+  "senior.network.devicesAttentionOne":
+    "1 dispozitiv poate avea nevoie de o verificare.",
+  "senior.network.devicesAttentionOther":
+    "{count} dispozitive pot avea nevoie de o verificare.",
+  "senior.network.recommendedTitle": "Ce recomandăm",
+  "senior.network.noAction":
+    "Nu există o problemă specifică de rezolvat acum.",
+  "senior.network.seeWhatToDo": "Vezi ce ar trebui să fac",
+  "senior.network.checkAgain": "Verifică din nou rețeaua",
+  "senior.network.simpleNote":
+    "Acest rezumat folosește ultima scanare a rețelei. Nu îți arată adrese tehnice.",
+  "senior.network.runningTitle":
+    "Verificarea rețelei este încă în curs",
+  "senior.network.failedTitle":
+    "Verificarea rețelei nu s-a încheiat",
+  "senior.message.comingSoonTitle":
+    "Verificatorul de mesaje nu este încă disponibil",
+  "senior.learn.title":
+    "Lecții simple pentru siguranța online",
+  "senior.learn.subtitle":
+    "Citește un sfat pe rând. Nu este nevoie să reții totul deodată.",
+  "senior.learn.tip": "Sfatul {number}",
+  "senior.learn.moreComing":
+    "Mai multe lecții vor apărea în curând.",
+  "senior.guide.title": "Să îmbunătățim siguranța rețelei",
+  "senior.guide.problemTitle": "Problema",
+  "senior.guide.problemFallback": "O problemă de securitate",
+  "senior.guide.deviceType": "Acesta este {type}.",
+  "senior.guide.stepProgress": "Pasul {current} din {total}",
+  "senior.guide.progressLabel": "Progresul ghidului",
+  "senior.guide.back": "Înapoi",
+  "senior.guide.next": "Pasul următor",
+  "senior.guide.finish": "Finalizează",
+  "senior.guide.exit": "Ieși din ghid",
+  "senior.guide.sourceBackend":
+    "Acești pași provin din ghidul CyberQuest pentru această problemă.",
+  "senior.guide.sourceScan":
+    "Scanarea a oferit această recomandare. S-ar putea să ai nevoie de ajutorul cuiva care cunoaște dispozitivul.",
+  "senior.guide.noSteps":
+    "Scanarea nu a oferit un ghid pas cu pas pentru această problemă.",
+  "senior.guide.doneTitle":
+    "Ai terminat de citit pașii recomandați.",
+  "senior.guide.doneBody":
+    "Rulează o nouă scanare pentru a verifica dacă problema mai există.",
+  "senior.guide.rescan": "Verifică din nou rețeaua",
+  "senior.guide.backOverview": "Înapoi la rezumatul rețelei",
+  "senior.guide.notFoundTitle":
+    "Nu am găsit această problemă",
+  "senior.guide.notFoundBody":
+    "Problema nu apare în scanarea selectată. Reîntoarce-te la rezumatul rețelei și încearcă din nou.",
+
+  "phishingCheck.subtitle":
+    "Lipește mai jos un mesaj suspect. Este verificat pe acest dispozitiv și nu este trimis nicăieri.",
+  "phishingCheck.instructionsTitle": "Cum verifici un mesaj",
+  "phishingCheck.instructions":
+    "Lipește mesajul întreg, apoi alege Verifică mesajul. Nu adăuga parola sau date private.",
+  "phishingCheck.label": "Mesajul de verificat",
+  "phishingCheck.placeholder": "Lipește aici mesajul suspect.",
+  "phishingCheck.counter": "{count} / {max} caractere",
+  "phishingCheck.hint":
+    "Mesajul este verificat doar în acest browser. Nu este trimis, salvat sau înregistrat.",
+  "phishingCheck.check": "Verifică mesajul",
+  "phishingCheck.clear": "Șterge mesajul",
+  "phishingCheck.examplesTitle": "Exemple pe care le poți încerca",
+  "phishingCheck.examplesNote":
+    "Aceste mesaje sunt inventate pentru exersare. Nu folosi un mesaj real.",
+  "phishingCheck.example.badge": "Exemplu",
+  "phishingCheck.example.bank.label": "Mesaj de la bancă",
+  "phishingCheck.example.bank.text":
+    "URGENT: Contul tău bancar va fi blocat astăzi. Verifică-ți contul acum la bank-verify.example și confirmă parola și codul primit prin SMS. Acționează acum.",
+  "phishingCheck.example.parcel.label": "Mesaj despre colet",
+  "phishingCheck.example.parcel.text":
+    "Coletul tău nu a putut fi livrat. Plătește o taxă de livrare de 3 lei în următoarele 2 ore la delivery-pay.example pentru a-l primi.",
+  "phishingCheck.example.prize.label": "Mesaj despre un premiu",
+  "phishingCheck.example.prize.text":
+    "Felicitări! Ai câștigat un card cadou de 500 lei. Revendică premiul acum la prize.example/claim, plătește o taxă de 10 lei și trimite numărul cardului pentru a-l primi.",
+  "phishingCheck.error.empty":
+    "Introdu sau lipește un mesaj pentru verificare.",
+  "phishingCheck.truncated":
+    "Mesajul este foarte lung. Au fost verificate doar primele 5.000 de caractere.",
+  "phishingCheck.privacy":
+    "Mesajul rămâne pe acest dispozitiv. Nu este trimis către un server, salvat sau înregistrat.",
+  "phishingCheck.resultsHeading": "Ce am observat",
+  "phishingCheck.count": "Semne de avertizare găsite: {count}",
+  "phishingCheck.assessment.several":
+    "Au fost detectate mai multe semne de avertizare",
+  "phishingCheck.assessment.some":
+    "Au fost detectate unele semne de avertizare",
+  "phishingCheck.assessment.none":
+    "Nu am observat semne evidente de avertizare",
+  "phishingCheck.disclaimer":
+    "Niciun verificator nu poate garanta că un mesaj este sigur. Dacă ceva pare neînregulă, verifică organizația folosind un număr de telefon sau un site pe care îl știi deja.",
+  "phishingCheck.findingsTitle": "Semne de avertizare",
+  "phishingCheck.findingsEmpty":
+    "Nu am găsit semnele de avertizare pe care le caută acest verificator. Aceasta nu înseamnă că mesajul este sigur.",
+  "phishingCheck.evidenceLabel": "Text observat",
+  "phishingCheck.linkNotOpened":
+    "A fost găsit text asemănător unui link, dar nu a fost deschis.",
+  "phishingCheck.recommendationsTitle": "Ce ar trebui să faci?",
+  "phishingCheck.rec.doNotClick":
+    "Nu face clic pe linkurile din acest mesaj.",
+  "phishingCheck.rec.doNotShare":
+    "Nu împărtăși parole, coduri PIN sau coduri de verificare.",
+  "phishingCheck.rec.doNotSendMoney":
+    "Nu trimite bani sau carduri cadou doar pe baza acestui mesaj.",
+  "phishingCheck.rec.slowDown":
+    "Nu te grăbi. Mesajele urgente sunt un truc des folosit.",
+  "phishingCheck.rec.verifyOfficial":
+    "Verifică cererea folosind site-ul oficial al organizației sau un număr de telefon pe care îl știi deja.",
+  "phishingCheck.rec.askTrusted":
+    "Cere ajutorul unei persoane de încredere dacă nu ești sigur.",
+  "phishingCheck.rec.noGuarantee":
+    "Niciun verificator nu poate promite că un mesaj este sigur. Dacă ceva pare neînregulă, nu răspunde și nu face clic.",
+  "phishingCheck.rule.urgency.title":
+    "Îți cere să acționezi urgent",
+  "phishingCheck.rule.urgency.explanation":
+    "Escrocii folosesc termene scurte și frica pentru a te împiedica să gândești atent.",
+  "phishingCheck.rule.sensitiveInfo.title":
+    "Cere informații private",
+  "phishingCheck.rule.sensitiveInfo.explanation":
+    "O organizație reală nu îți va cere parola, codul PIN sau codul de verificare printr-un mesaj.",
+  "phishingCheck.rule.links.title": "Conține un link",
+  "phishingCheck.rule.links.explanation":
+    "Linkurile pot duce la un site fals. Am găsit text asemănător unui link, dar nu l-am deschis. Un link singur nu dovedește că mesajul este fals.",
+  "phishingCheck.rule.financial.title":
+    "Cere bani sau o plată",
+  "phishingCheck.rule.financial.explanation":
+    "Taxele neașteptate și cererile de bani sunt frecvente în înșelăciuni.",
+  "phishingCheck.rule.reward.title": "Oferă un premiu surprinzător",
+  "phishingCheck.rule.reward.explanation":
+    "Premiile neașteptate sunt folosite des pentru a obține bani sau date private.",
 };

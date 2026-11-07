@@ -13,6 +13,7 @@ import {
 import { AcademyGamePreviewPage } from "./pages/AcademyGamePreviewPage";
 import { AcademyZonePage } from "./pages/AcademyZonePage";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
+import { ConnectAgentPage } from "./pages/ConnectAgentPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DeviceDetailsPage } from "./pages/DeviceDetailsPage";
 import { DevicesPage } from "./pages/DevicesPage";
@@ -25,7 +26,11 @@ import { PhishingDetectivePage } from "./pages/PhishingDetectivePage";
 import { ScanDetailsPage } from "./pages/ScanDetailsPage";
 import { ScanHistoryPage } from "./pages/ScanHistoryPage";
 import { ScanPage } from "./pages/ScanPage";
-import { SeniorPage } from "./pages/SeniorPage";
+import { SeniorGuidePage } from "./pages/SeniorGuidePage";
+import { SeniorHomePage } from "./pages/SeniorHomePage";
+import { SeniorLearnPage } from "./pages/SeniorLearnPage";
+import { SeniorNetworkPage } from "./pages/SeniorNetworkPage";
+import { SeniorPhishingCheckerPage } from "./pages/SeniorPhishingCheckerPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
@@ -72,6 +77,7 @@ function Workspace() {
         <Route path="/education" element={<LegacyEducationRedirect />} />
 
         <Route element={<AppLayout />}>
+          <Route path="/management/agent" element={<ConnectAgentPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/scan" element={<ScanPage />} />
           <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
@@ -112,7 +118,14 @@ function Workspace() {
         </Route>
 
         <Route element={<FamilyOnlyRoute />}>
-          <Route path="/senior" element={<SeniorPage />} />
+          <Route path="/senior" element={<SeniorHomePage />} />
+          <Route path="/senior/network" element={<SeniorNetworkPage />} />
+          <Route path="/senior/guide" element={<SeniorGuidePage />} />
+          <Route
+            path="/senior/message"
+            element={<SeniorPhishingCheckerPage />}
+          />
+          <Route path="/senior/learn" element={<SeniorLearnPage />} />
         </Route>
       </Routes>
     </NotificationsProvider>

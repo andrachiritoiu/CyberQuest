@@ -87,11 +87,31 @@ CREATE TABLE IF NOT EXISTS preferences (
     value TEXT
 );
 
--- Authentication accounts are independent of the existing local scan history.
+-- Local session accounts (AuthService). Idempotent: existing local users survive.
 CREATE TABLE IF NOT EXISTS auth_users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     created_at TEXT NOT NULL
+);
+
+-- Single-computer demo pairing only: no accounts or network-score relationship.
+CREATE TABLE IF NOT EXISTS local_agent_pairing (
+    id INTEGER PRIMARY KEY CHECK(id=1),
+    phase TEXT NOT NULL,
+    code_hash TEXT,
+    expires_at INTEGER,
+    claim_id TEXT,
+    ticket_hash TEXT,
+    agent_id TEXT,
+    agent_name TEXT,
+    credential_hash TEXT,
+    credential_cipher TEXT,
+    last_seen INTEGER
+);
+CREATE TABLE IF NOT EXISTS local_agent_rate (
+    bucket TEXT PRIMARY KEY,
+    window_start INTEGER NOT NULL,
+    attempts INTEGER NOT NULL
 );
