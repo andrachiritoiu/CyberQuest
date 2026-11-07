@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- A11 SYNTHETIC FIXTURE, not a real Nmap capture: unknown and missing service metadata. -->
+<nmaprun scanner="nmap" args="nmap -sS -n -sV -p 9999,12345 -sU -p U:1900 198.51.100.11" start="1700000100" version="7.98" xmloutputversion="1.05">
+  <host starttime="1700000100" endtime="1700000110">
+    <status state="up" reason="syn-ack"/>
+    <address addr="198.51.100.11" addrtype="ipv4"/>
+    <ports>
+      <port protocol="tcp" portid="9999">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+        <service name="unknown" method="table" conf="3"/>
+      </port>
+      <port protocol="tcp" portid="12345">
+        <state state="open" reason="syn-ack" reason_ttl="64"/>
+      </port>
+      <port protocol="udp" portid="1900">
+        <state state="open|filtered" reason="no-response"/>
+        <service name="upnp" method="table" conf="3"/>
+      </port>
+    </ports>
+  </host>
+  <runstats><finished time="1700000110" timestr="Tue Nov 14 22:15:10 2023"/><hosts up="1" down="0" total="1"/></runstats>
+</nmaprun>
