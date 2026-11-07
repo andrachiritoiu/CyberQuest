@@ -16,9 +16,9 @@
     { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "service": "microsoft-ds" }
   ],
   "findings_resolved": [
-    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "High", "points": 20 },
-    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "code": "HTTP_ADMIN_CLEARTEXT", "severity": "Medium", "points": 10 },
-    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "code": "SMB_EXPOSED", "severity": "Medium", "points": 10 }
+    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20 },
+    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "code": "HTTP_ADMIN_CLEARTEXT", "severity": "medium", "points": 10 },
+    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "code": "SMB_EXPOSED", "severity": "medium", "points": 10 }
   ],
   "findings_new": []
 }

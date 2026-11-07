@@ -15,9 +15,9 @@ class CanonicalOrderTest {
 
     private static ScanData shuffled() {
         DeviceView ten = new DeviceView("192.168.1.10", null, null, null, null,
-                List.of(new PortView(80, "tcp", "open", "http", null, null, null),
-                        new PortView(53, "udp", "open", "domain", null, null, null),
-                        new PortView(53, "tcp", "open", "domain", null, null, null)));
+                List.of(new PortView(80, "tcp", "open", "http", null, null, null, null),
+                        new PortView(53, "udp", "open", "domain", null, null, null, null),
+                        new PortView(53, "tcp", "open", "domain", null, null, null, null)));
         DeviceView two = new DeviceView("192.168.1.2", null, null, null, null, List.of());
         return new ScanData("V1.xml", null, null, null, null, List.of(ten, two), List.of(
                 new FindingView("192.168.1.10", 80, "tcp", "HTTP_ADMIN_CLEARTEXT", "Medium", 10, null, null, null),

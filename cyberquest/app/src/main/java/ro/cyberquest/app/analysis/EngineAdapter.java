@@ -6,10 +6,12 @@ import com.cyberquest.engine.NmapParseException;
 import com.cyberquest.engine.NmapXmlParser;
 import com.cyberquest.engine.Port;
 import com.cyberquest.engine.analysis.DetectionEngine;
-import com.cyberquest.engine.analysis.DetectionRule;
+import com.cyberquest.engine.analysis.NetworkScorer;
+import com.cyberquest.engine.analysis.OfficialDetectionRules;
 import org.springframework.stereotype.Component;
 import ro.cyberquest.app.model.DeviceView;
 import ro.cyberquest.app.model.FindingView;
+import ro.cyberquest.app.model.MostDangerous;
 import ro.cyberquest.app.model.PortView;
 import ro.cyberquest.app.model.ScanData;
 
@@ -21,28 +23,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Singurul loc din app care apeleaza motorul lui B: XML -> parser -> reguli -> ScanData.
- * Aplicatia nu calculeaza findings, severitati sau scoruri; doar le transporta.
+ * Singurul loc din app care apeleaza motorul lui B: XML -> parser -> cele 15 reguli -> scor -> ScanData.
+ * Aplicatia nu calculeaza findings, severitati sau scoruri; le ia exact cum le da motorul
+ * (acelasi cod ca CLI-ul care scrie findings.csv / scores.csv).
  *
- * <p>TODO(confirm cu B), in ordinea in care conteaza:
+ * <p>TODO(confirm cu B):
  * <ol>
- *   <li>catalogul celor 15 reguli ({@link #rules()} este gol acum, deci findings = []);</li>
- *   <li>scorul retelei si most_dangerous / first_fix_code (B4, B6) - acum null;</li>
- *   <li>Port fara product si title: titlul http e necesar pentru HTTP_ADMIN_CLEARTEXT;</li>
- *   <li>parse(InputStream) ca sa nu mai scriem un fisier temporar; evidenceLine pentru Scan Trace;</li>
- *   <li>subreteaua scanarii (network) din nmaprun - acum null.</li>
+ *   <li>most_dangerous / first_fix_code (B6): acum alegere provizorie in {@link PriorityPicker};</li>
+ *   <li>tipul dispozitivului (B6): acum null;</li>
+ *   <li>subreteaua scanarii (network) din nmaprun: acum null;</li>
+ *   <li>parse(InputStream) ca sa nu mai scriem un fisier temporar; evidenceLine pentru Scan Trace.</li>
  * </ol>
  */
 @Component
 public class EngineAdapter {
 
     private final NmapXmlParser parser = new NmapXmlParser();
-    private final DetectionEngine engine = new DetectionEngine(rules());
-
-    /** TODO(B3): lista oficiala de reguli, in ordinea de evaluare. */
-    static List<DetectionRule> rules() {
-        return List.of();
-    }
+    private final DetectionEngine engine = OfficialDetectionRules.engine();
 
     /**
      * Analizeaza un XML nmap deja citit in memorie.
@@ -50,19 +47,21 @@ public class EngineAdapter {
      * @throws NmapParseException fisier ilizibil, prea mare, nesigur (DOCTYPE/entitati) sau fara radacina nmaprun
      */
     public ScanData analyze(String fileName, byte[] xml) throws NmapParseException {
-        List<Device> devices = parse(xml);
-        List<DeviceView> deviceViews = new ArrayList<>(devices.size());
+        List<Device> analyzed = parse(xml).stream().map(engine::analyze).toList();
+        int score = NetworkScorer.score(analyzed);
+
+        List<DeviceView> devices = new ArrayList<>(analyzed.size());
         List<FindingView> findings = new ArrayList<>();
-        for (Device parsed : devices) {
-            Device analyzed = engine.analyze(parsed);
-            deviceViews.add(toView(analyzed));
-            for (Finding f : analyzed.findings()) {
-                findings.add(new FindingView(analyzed.ip(), f.port(), f.protocol(), f.code(), f.severity(),
+        for (Device d : analyzed) {
+            devices.add(toView(d));
+            for (Finding f : d.findings()) {
+                findings.add(new FindingView(d.ip(), f.port(), f.protocol(), f.code(), f.severity(),
                         f.points(), f.evidenceId(), null, f.evidence()));
             }
         }
-        // TODO(B4/B6): score, mostDangerous si firstFixCode vin din motor; aplicatia nu le calculeaza.
-        return new ScanData(fileName, null, null, null, null, deviceViews, findings);
+
+        MostDangerous top = PriorityPicker.pick(findings);
+        return new ScanData(fileName, null, score, top, top == null ? null : top.code(), devices, findings);
     }
 
     /** Parser-ul lui B primeste un Path: scriem un fisier temporar si il stergem imediat. */
@@ -88,8 +87,8 @@ public class EngineAdapter {
     private static DeviceView toView(Device d) {
         List<PortView> ports = new ArrayList<>(d.ports().size());
         for (Port p : d.ports()) {
-            // B pune product + version + extrainfo in "version"; product si title nu exista inca in Port.
-            ports.add(new PortView(p.port(), p.protocol(), p.state(), p.service(), null, p.version(), null));
+            ports.add(new PortView(p.port(), p.protocol(), p.state(), p.service(), p.product(), p.serviceVersion(),
+                    p.httpTitle(), p.serviceTunnel()));
         }
         return new DeviceView(d.ip(), d.macMasked(), d.vendor(), d.hostname(), d.deviceType(), ports);
     }

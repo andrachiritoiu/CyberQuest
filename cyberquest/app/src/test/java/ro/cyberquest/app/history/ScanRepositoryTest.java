@@ -36,12 +36,12 @@ class ScanRepositoryTest {
 
     static ScanData sample() {
         DeviceView router = new DeviceView("192.168.1.1", "AA:BB:CC:xx:xx:xx", "TP-Link", "router.lan", "router",
-                List.of(new PortView(23, "tcp", "open", "telnet", null, null, null),
-                        new PortView(80, "tcp", "open", "http", "nginx", "1.18", "Admin Login")));
+                List.of(new PortView(23, "tcp", "open", "telnet", null, null, null, null),
+                        new PortView(80, "tcp", "open", "http", "nginx", "1.18", "Admin Login", null)));
         DeviceView weird = new DeviceView("192.168.1.77", "11:22:33:xx:xx:xx", null,
                 "<b>evil</b>'); DROP TABLE scans;--", "unknown", List.of());
         DeviceView pc = new DeviceView("192.168.1.30", "DD:EE:FF:xx:xx:xx", "Dell", "Router sufragerie ăîșțâ",
-                "computer", List.of(new PortView(445, "tcp", "open", "microsoft-ds", null, null, null)));
+                "computer", List.of(new PortView(445, "tcp", "open", "microsoft-ds", null, null, null, null)));
         return new ScanData("V1.xml", "192.168.1.0/24", 60,
                 new MostDangerous("192.168.1.1", "TELNET_OPEN"), "TELNET_OPEN",
                 List.of(router, weird, pc),
