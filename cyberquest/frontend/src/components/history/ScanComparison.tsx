@@ -220,7 +220,7 @@ export function ScanComparison({
           scan={before}
           score={beforeScore}
         />
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex min-w-0 items-center justify-center gap-2">
           <span className="grid h-10 w-10 place-items-center rounded-full border border-line/70 bg-night-800/50 text-aqua-300">
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </span>
@@ -318,7 +318,7 @@ function ScorePanel({
     : null;
 
   return (
-    <div className="rounded-2xl border border-line/60 bg-night-800/40 p-4">
+    <div className="min-w-0 rounded-2xl border border-line/60 bg-night-800/40 p-4">
       <p className="cq-eyebrow">{label}</p>
       <div className="mt-1 flex flex-wrap items-end gap-2">
         <p className="text-3xl font-semibold tracking-tight text-white">

@@ -91,11 +91,19 @@ export function KidsAcademyPage() {
 
             <div className="mt-6 max-w-md rounded-2xl academy-glass border p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-white">
-                <span>{t("academy.level", { level: 2 })}</span>
+                <span>{t("academy.level", { level: 1 })}</span>
                 <span>{t("academy.xp")}</span>
               </div>
-              <div className="mt-2 h-2.5 overflow-hidden rounded-full academy-track">
-                <div className="academy-xp-fill h-full w-[40%] rounded-full" />
+              <div
+                role="progressbar"
+                aria-label={t("academy.progressLabel")}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={0}
+                aria-valuetext={t("academy.xp")}
+                className="mt-2 h-2.5 overflow-hidden rounded-full academy-track"
+              >
+                <div className="academy-xp-fill h-full w-0 rounded-full" />
               </div>
               <p className="mt-2 text-xs leading-relaxed academy-soft">
                 {t("academy.demoProgressNote")}
@@ -145,7 +153,7 @@ export function KidsAcademyPage() {
                   {t(game.titleKey)}
                 </p>
                 <p className="text-xs text-ink-500">
-                  {t("academy.missionXP", { xp: game.xp })}
+                  {t("academy.mission", { number: index + 1 })}
                 </p>
               </div>
               <Badge variant="outline" className="ml-auto text-[10px]">

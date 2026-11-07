@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useTranslation } from "@/hooks/useTranslation";
 import { cn } from "@/lib/utils";
 
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
@@ -44,6 +45,8 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: DialogContentProps) {
+  const { t } = useTranslation();
+
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -58,8 +61,8 @@ function DialogContent({
         {children}
         {showCloseButton ? (
           <DialogPrimitive.Close className="focus-ring absolute right-3 top-3 rounded-lg p-2 text-ink-300 transition-colors hover:bg-white/5 hover:text-white">
-            <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <X className="size-4" aria-hidden="true" />
+            <span className="sr-only">{t("common.close")}</span>
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>

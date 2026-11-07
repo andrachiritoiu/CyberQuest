@@ -57,7 +57,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
           <ModeSwitcher />
           <NotificationBell />
           <ThemeSwitcher />

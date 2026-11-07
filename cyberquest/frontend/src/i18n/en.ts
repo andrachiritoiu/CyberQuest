@@ -383,9 +383,10 @@ export const en = {
     "Ready for a cybersecurity adventure? Learn to spot tricks, build strong passwords, and keep your family safe online.",
   "academy.demoBadge": "Demo preview",
   "academy.demoProgressNote":
-    "Demo progress is illustrative and is not saved yet.",
+    "No progress is saved yet — tracking starts when the mini-games open.",
   "academy.level": "Level {level}",
-  "academy.xp": "40 / 100 XP",
+  "academy.xp": "0 / 100 XP",
+  "academy.progressLabel": "Learning progress",
   "academy.exploreGames": "Explore mini-games",
   "academy.backToFamily": "Family dashboard",
   "academy.tipLabel": "CyberBot's tip",
@@ -404,7 +405,6 @@ export const en = {
   "academy.game.danger.description":
     "Find risky links, websites and online situations.",
   "academy.mission": "Mission {number}",
-  "academy.missionXP": "+{xp} XP",
   "academy.gamesTitle": "Available mini-games",
   "academy.gamesSubtitle":
     "Three adventures are being prepared for you.",

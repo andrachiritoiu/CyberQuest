@@ -132,7 +132,7 @@ export function SeniorPage() {
         tabIndex={-1}
         className="mx-auto max-w-5xl space-y-6 px-5 py-8 sm:px-8"
       >
-        <div className="flex flex-wrap gap-3">
+        <nav aria-label={t("nav.aria")} className="flex flex-wrap gap-3">
           <Button
             asChild
             variant="outline"
@@ -155,7 +155,7 @@ export function SeniorPage() {
               {t("senior.openAcademy")}
             </Link>
           </Button>
-        </div>
+        </nav>
 
         <section>
           <div className="flex items-center gap-3">

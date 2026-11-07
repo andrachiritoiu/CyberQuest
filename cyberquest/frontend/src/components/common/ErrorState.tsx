@@ -1,6 +1,7 @@
 import { RefreshCw, ServerCrash } from "lucide-react";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
+import { ApiError, localizedApiMessage } from "../../services/api";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 
@@ -9,8 +10,24 @@ interface ErrorStateProps {
   onRetry: () => void;
 }
 
+function technicalDetail(error: Error, language: "ro" | "en"): string {
+  if (error instanceof ApiError) {
+    const localized = localizedApiMessage(error, language);
+    if (localized) {
+      return localized;
+    }
+    const detail = [error.errorCode, error.detail ?? error.message]
+      .filter(Boolean)
+      .join(" · ");
+    if (detail) {
+      return detail;
+    }
+  }
+  return error.message;
+}
+
 export function ErrorState({ error, onRetry }: ErrorStateProps) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const { mode } = usePreferences();
 
   return (
@@ -26,7 +43,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
       </p>
       {mode === "enterprise" ? (
         <p className="mt-3 break-words rounded-lg border border-line/60 bg-night-800/60 px-3 py-2 font-mono text-[11px] leading-relaxed text-ink-500">
-          {error.message}
+          {technicalDetail(error, language)}
         </p>
       ) : null}
       <Button onClick={onRetry} className="mt-5">
