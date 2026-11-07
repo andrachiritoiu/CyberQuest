@@ -875,7 +875,8 @@
 /* ------------------------------------------------------------------ */
 /* D15 Phishing Detective                                             */
 /* ------------------------------------------------------------------ */
-.phishing-stage {
+.phishing-stage,
+.password-stage {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.16);
   background-image:
@@ -893,11 +894,13 @@
   box-shadow: 0 32px 66px -46px rgba(49, 46, 129, 0.85);
 }
 
-.phishing-stage .text-white {
+.phishing-stage .text-white,
+.password-stage .text-white {
   color: #ffffff;
 }
 
-[data-theme="light"] .phishing-stage {
+[data-theme="light"] .phishing-stage,
+[data-theme="light"] .password-stage {
   color: #10263b;
   border-color: rgba(16, 38, 59, 0.12);
   background-image:
@@ -915,11 +918,13 @@
   box-shadow: 0 30px 60px -44px rgba(76, 29, 149, 0.35);
 }
 
-[data-theme="light"] .phishing-stage .text-white {
+[data-theme="light"] .phishing-stage .text-white,
+[data-theme="light"] .password-stage .text-white {
   color: #10263b;
 }
 
-.phishing-choice:not(:disabled):hover {
+.phishing-choice:not(:disabled):hover,
+.password-choice:not(:disabled):hover {
   transform: translateY(-1px);
 }
 

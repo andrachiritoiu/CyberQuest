@@ -919,4 +919,69 @@ export const ro: Record<TranslationKey, string> = {
     "Bun exercițiu! Recunoașterea acestor semne îți ajută familia să fie mai în siguranță.",
   "phishing.results.xpNote":
     "XP este doar progres de învățare și nu modifică niciodată scorul de securitate al rețelei.",
+
+  "achievements.passwordHero.title": "Eroul parolelor",
+  "achievements.passwordHero.description":
+    "Finalizează mini-jocul Eroul parolelor.",
+
+  "password.eyebrow": "Joc din Academia copiilor",
+  "password.title": "Eroul parolelor",
+  "password.subtitle":
+    "Alege varianta cea mai puternică și învață cum funcționează passfrazele.",
+  "password.backToAcademy": "Înapoi la Academia copiilor",
+  "password.intro.title": "Devino un erou al parolelor",
+  "password.intro.body":
+    "CyberBot are nevoie de ajutorul tău. Alege varianta cea mai puternică în fiecare provocare și învață cum să creezi o passfrază lungă și unică.",
+  "password.intro.howTitle": "Cum se joacă",
+  "password.intro.how.1": "Citește cu atenție variantele.",
+  "password.intro.how.2": "Alege varianta cea mai puternică.",
+  "password.intro.how.3":
+    "Citește explicația după fiecare răspuns.",
+  "password.intro.demoNote":
+    "Parolele și passfrazele din acest joc sunt exemple fictive. Nu le folosi niciodată pentru un cont real, nu împărtăși o parolă reală și nu introduce niciodată o parolă reală într-un joc.",
+  "password.start": "Începe jocul",
+  "password.replayNote":
+    "Ai terminat deja acest joc. Rejucarea este pentru exersare și nu oferă XP suplimentar.",
+  "password.challenge": "Provocarea {current} din {total}",
+  "password.progressLabel": "Progresul jocului",
+  "password.topicLabel": "Subiect de învățare",
+  "password.feedback.correctTitle": "Alegere excelentă!",
+  "password.feedback.correctBody":
+    "Ai observat varianta mai puternică.",
+  "password.feedback.incorrectTitle": "Bună încercare!",
+  "password.feedback.incorrectBody":
+    "Varianta cea mai puternică este afișată mai jos. Să vedem de ce.",
+  "password.feedback.strongest": "Varianta cea mai puternică",
+  "password.feedback.yourChoice": "Alegerea ta: {choice}",
+  "password.feedback.cyberBotCorrect":
+    "Bună treabă! Lung și unic este un început puternic.",
+  "password.feedback.cyberBotIncorrect":
+    "Nu-i nimic — fiecare erou continuă să învețe. Să citim explicația.",
+  "password.next": "Provocarea următoare",
+  "password.seeResults": "Vezi rezultatele",
+  "password.exitNote":
+    "Dacă pleci înainte de final, nu primești XP.",
+  "password.results.title": "Antrenamentul de erou s-a încheiat!",
+  "password.results.subtitle":
+    "Iată cum te-ai descurcat la Eroul parolelor.",
+  "password.results.correct": "Răspunsuri corecte",
+  "password.results.score": "{correct} din {total}",
+  "password.results.accuracy": "Precizie",
+  "password.results.xpEarned": "+{xp} XP obținute",
+  "password.results.xpNone":
+    "Fără XP suplimentar — acest joc a fost deja finalizat.",
+  "password.results.perfect":
+    "Scor perfect! Ești un erou al parolelor.",
+  "password.results.good":
+    "Excelent! Ai recunoscut majoritatea variantelor mai puternice.",
+  "password.results.practice":
+    "Fiecare erou continuă să exerseze. Citește sfaturile și încearcă din nou.",
+  "password.results.summaryTitle": "Sfaturi de erou",
+  "password.results.summaryBody":
+    "Alege passfraze lungi și unice, din cuvinte fără legătură. Evită numele, cuvintele comune și modelele simple și nu refolosi niciodată o parolă.",
+  "password.results.xpNote":
+    "XP este doar progres de învățare și nu modifică niciodată scorul de securitate al rețelei.",
+  "password.playAgain": "Joacă din nou",
+  "password.cyberBotResults":
+    "Antrenament reușit! O passfrază lungă și unică este un obicei puternic.",
 };

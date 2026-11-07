@@ -25,6 +25,9 @@ export const XP_PER_LEVEL = 100;
 /** Deterministic reward for the first completed Phishing Detective session. */
 export const PHISHING_GAME_XP = 20;
 
+/** Deterministic reward for the first completed Password Hero session. */
+export const PASSWORD_GAME_XP = 20;
+
 /** Stable activity key shared by the hub and the game page. */
 export function gameActivityKey(gameId: string): string {
   return `game:${gameId}`;
@@ -61,11 +64,13 @@ export type AchievementIconKey =
   | "star"
   | "compass"
   | "book"
-  | "shield";
+  | "shield"
+  | "key";
 
 export type AchievementId =
   | "firstMission"
   | "firstGame"
+  | "passwordHero"
   | "threeActivities"
   | "zoneExplorer"
   | "firstQuiz";
@@ -108,6 +113,15 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     descriptionKey: "achievements.firstGame.description",
     target: 1,
     progress: (context) => (context.hasKind("game") ? 1 : 0),
+  },
+  {
+    id: "passwordHero",
+    icon: "key",
+    titleKey: "achievements.passwordHero.title",
+    descriptionKey: "achievements.passwordHero.description",
+    target: 1,
+    progress: (context) =>
+      context.activities[gameActivityKey("password-hero")] ? 1 : 0,
   },
   {
     id: "threeActivities",

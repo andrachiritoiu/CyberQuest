@@ -1,6 +1,7 @@
 import {
   BookOpenCheck,
   Compass,
+  KeyRound,
   ShieldCheck,
   Star,
   Trophy,
@@ -14,6 +15,7 @@ const ICONS: Record<AchievementIconKey, LucideIcon> = {
   compass: Compass,
   book: BookOpenCheck,
   shield: ShieldCheck,
+  key: KeyRound,
 };
 
 export function AchievementIcon({

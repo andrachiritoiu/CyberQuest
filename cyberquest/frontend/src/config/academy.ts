@@ -5,7 +5,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { TranslationKey } from "../i18n";
-import { PHISHING_GAME_XP } from "../lib/progress";
+import { PASSWORD_GAME_XP, PHISHING_GAME_XP } from "../lib/progress";
 
 export type AcademyGameId =
   | "phishing-detective"
@@ -50,7 +50,9 @@ export const ACADEMY_GAMES: AcademyGame[] = [
     icon: KeyRound,
     accentClass: "from-amber-400/80 via-amber-300/30 to-transparent",
     iconClass: "bg-amber-400/15 text-amber-300 ring-amber-400/25",
-    status: "coming-soon",
+    status: "available",
+    difficultyKey: "academy.difficulty.beginner",
+    xpReward: PASSWORD_GAME_XP,
   },
   {
     id: "spot-the-danger",
