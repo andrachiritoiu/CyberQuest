@@ -966,7 +966,7 @@ export const en = {
     "See a simple summary of your home network.",
   "senior.home.action.learn.title": "Learn how to stay safe online",
   "senior.home.action.learn.description":
-    "Simple lessons about scams and passwords.",
+    "Practice realistic scam situations at your own pace.",
   "senior.page.backHome": "Back to Senior Home",
   "senior.network.pageSubtitle":
     "A simple look at your home network.",
@@ -1008,7 +1008,7 @@ export const en = {
   "senior.learn.title":
     "Simple lessons for staying safe online",
   "senior.learn.subtitle":
-    "Read one tip at a time. You do not need to remember everything at once.",
+    "Practice realistic situations and choose the safest response.",
   "senior.learn.tip": "Tip {number}",
   "senior.learn.moreComing": "More lessons are coming soon.",
   "senior.guide.title": "Let's improve your network safety",
@@ -1113,4 +1113,51 @@ export const en = {
   "phishingCheck.rule.reward.title": "It offers a surprising prize",
   "phishingCheck.rule.reward.explanation":
     "Unexpected prizes are often used to get money or private details.",
+
+  "antiScam.category.banking": "Banking",
+  "antiScam.category.parcel": "Parcel delivery",
+  "antiScam.category.prize": "Prize or lottery",
+  "antiScam.category.family": "Family impersonation",
+  "antiScam.introTitle": "Practice spotting a scam",
+  "antiScam.introBody":
+    "Read a short fictional situation, choose the safest response, and see practical advice.",
+  "antiScam.instructions1": "Take your time. Read the whole situation.",
+  "antiScam.instructions2": "Choose the response that feels safest.",
+  "antiScam.instructions3":
+    "Read the explanation and advice after each choice.",
+  "antiScam.fictionalNote":
+    "All situations, people and organizations here are fictional. Do not enter real personal details.",
+  "antiScam.start": "Start learning",
+  "antiScam.progress": "Scenario {current} of {total}",
+  "antiScam.progressLabel": "Learning progress",
+  "antiScam.situationLabel": "Situation",
+  "antiScam.answerHint": "Choose one response.",
+  "antiScam.feedback.correctTitle":
+    "That is the safest response.",
+  "antiScam.feedback.incorrectTitle":
+    "That choice could be risky.",
+  "antiScam.feedback.yourChoice": "You chose: {answer}",
+  "antiScam.feedback.correctChoice": "Safest response: {answer}",
+  "antiScam.explanationTitle": "Why this matters",
+  "antiScam.adviceTitle": "What to do",
+  "antiScam.next": "Next scenario",
+  "antiScam.seeRecap": "See recap",
+  "antiScam.recapTitle": "Practice complete",
+  "antiScam.recapSubtitle":
+    "You finished all the situations. These ideas can help, but no one can guarantee that every scam will be caught.",
+  "antiScam.recapCount":
+    "{correct} of {total} answers chose the safest response.",
+  "antiScam.principlesTitle": "Five ideas to remember",
+  "antiScam.principle1":
+    "Do not rush when someone demands immediate action.",
+  "antiScam.principle2":
+    "Never share passwords, PINs or verification codes.",
+  "antiScam.principle3":
+    "Do not send money based only on an unexpected message.",
+  "antiScam.principle4":
+    "Check requests through official or previously trusted contacts.",
+  "antiScam.principle5":
+    "Ask a trusted person for help if you are unsure.",
+  "antiScam.practiceAgain": "Practice again",
+  "antiScam.backHome": "Back to Senior Home",
 } as const;
