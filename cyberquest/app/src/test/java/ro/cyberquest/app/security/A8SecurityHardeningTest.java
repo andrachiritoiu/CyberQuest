@@ -75,25 +75,31 @@ class A8SecurityHardeningTest {
         assertEquals(1, scans.list().size(), "History must survive a rejected anti-CSRF request");
     }
 
+    /**
+     * Regula hotspot-ului: SSID exact "RSH-" + cyberquest.team-name (implicit devspark), nu mai ^RSH-\d+$.
+     * Hotspot-ul corect tot trebuie sa respecte toate celelalte conditii ale guardrail-ului.
+     */
     @Test
-    void hotspotSsidFormatIsNumericButStillRequiresAllOtherGuardConditions() {
-        assertFalse(ScopeGuard.isTeamHotspot("RSH-devspark"));
+    void teamHotspotIsRshTeamNameButStillRequiresAllOtherGuardConditions() {
+        String team = ScopeGuard.DEFAULT_TEAM_NAME;
+
+        assertFalse(ScopeGuard.isTeamHotspot("RSH-2026", team));
         assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check(
                 "192.168.1.5",
-                new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of()),
+                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of(), team),
                 true).code());
 
-        assertTrue(ScopeGuard.isTeamHotspot("RSH-2026"));
-        NetworkContext numericHotspot =
-                new NetworkContext("192.168.1.0/24", "RSH-2026", List.of());
+        assertTrue(ScopeGuard.isTeamHotspot("RSH-devspark", team));
+        NetworkContext teamHotspot =
+                new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), team);
 
-        assertTrue(ScopeGuard.check("192.168.1.5", numericHotspot, true).allowed());
+        assertTrue(ScopeGuard.check("192.168.1.5", teamHotspot, true).allowed());
         assertEquals(GuardCode.CONFIRM_REQUIRED,
-                ScopeGuard.check("192.168.1.5", numericHotspot, false).code());
+                ScopeGuard.check("192.168.1.5", teamHotspot, false).code());
         assertEquals(GuardCode.OUT_OF_SCOPE,
-                ScopeGuard.check("192.168.50.5", numericHotspot, true).code());
+                ScopeGuard.check("192.168.50.5", teamHotspot, true).code());
         assertEquals(GuardCode.TOO_LARGE,
-                ScopeGuard.check("192.168.0.0/16", numericHotspot, true).code());
+                ScopeGuard.check("192.168.0.0/16", teamHotspot, true).code());
     }
 
     private void importLab() throws Exception {
