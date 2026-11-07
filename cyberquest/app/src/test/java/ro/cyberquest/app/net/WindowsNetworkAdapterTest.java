@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class WindowsNetworkAdapterTest {
 
+    private static final String TEAM = "devspark";
+
     /** Iesire reala de pe laptopul de dezvoltare (Windows 11, hotspot RSH-12345). */
     private static final String ROUTES_REAL = "{\"addrs\":[{\"InterfaceIndex\":7,\"IPAddress\":\"169.254.41.188\",\"PrefixLength\":16},"
             + "{\"InterfaceIndex\":4,\"IPAddress\":\"169.254.95.211\",\"PrefixLength\":16},"
@@ -68,20 +70,24 @@ class WindowsNetworkAdapterTest {
         assertEquals("172.20.10.0/28", info.subnet());
         assertEquals("172.20.10.1", info.gateway());
         assertEquals("RSH-12345", info.ssid());
-        assertTrue(info.isTeamHotspot());
+        // regula noua: hotspot-ul echipei este exact RSH-devspark, deci RSH-12345 nu mai este acceptat
+        assertFalse(info.isTeamHotspot(TEAM));
+        assertTrue(info.isTeamHotspot("12345"));
     }
 
     @Test
     void localizedNetshStillFindsSsid() {
-        NetworkInfo info = new WindowsNetworkAdapter(runner(ROUTES_REAL, NETSH_RO)).detect();
-        assertEquals("RSH-7", info.ssid());
+        NetworkInfo info = new WindowsNetworkAdapter(runner(ROUTES_REAL, NETSH_RO.replace("RSH-7", "RSH-devspark")))
+                .detect();
+        assertEquals("RSH-devspark", info.ssid());
+        assertTrue(info.isTeamHotspot(TEAM));
     }
 
     @Test
     void disconnectedWifiHasNoSsid() {
         NetworkInfo info = new WindowsNetworkAdapter(runner(ROUTES_REAL, NETSH_DISCONNECTED)).detect();
         assertNull(info.ssid());
-        assertFalse(info.isTeamHotspot());
+        assertFalse(info.isTeamHotspot(TEAM));
         assertEquals("172.20.10.0/28", info.subnet());
     }
 
@@ -118,7 +124,7 @@ class WindowsNetworkAdapterTest {
             NetworkInfo info = new WindowsNetworkAdapter(runner(bad, NETSH_REAL)).detect();
             assertNull(info.subnet(), String.valueOf(bad));
             assertNull(info.gateway());
-            assertFalse(info.isTeamHotspot());
+            assertFalse(info.isTeamHotspot(TEAM));
         }
     }
 

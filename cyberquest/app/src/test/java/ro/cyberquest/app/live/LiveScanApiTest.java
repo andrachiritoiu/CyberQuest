@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** C8: scanarea live asincrona, cu FakeNmapRunner (fara nmap real) si reteaua mock 192.168.1.0/24 / RSH-12. */
+/** C8: scanarea live asincrona, cu FakeNmapRunner (fara nmap real) si reteaua mock 192.168.1.0/24 / RSH-devspark. */
 @SpringBootTest
 @AutoConfigureMockMvc
 class LiveScanApiTest {

@@ -18,6 +18,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LinuxNetworkAdapterTest {
 
+    /** cyberquest.team-name implicit: hotspot-ul echipei este RSH-devspark. */
+    private static final String TEAM = "devspark";
+
     private static final String ROUTE = "ip -j route";
     private static final String NMCLI = "nmcli -t -f IN-USE,SSID,DEVICE dev wifi";
 
@@ -26,33 +29,33 @@ class LinuxNetworkAdapterTest {
         NetworkInfo info = adapter(Map.of(
                 ROUTE, fixture("ip-route-linux.json"),
                 addr("wlp2s0"), fixture("ip-addr-wlan0.json"),
-                NMCLI, fixture("nmcli-wifi-rs12.txt")
+                NMCLI, fixture("nmcli-wifi-devspark.txt")
         )).detect();
 
         assertEquals("wlp2s0", info.interfaceName());
         assertEquals("192.168.1.42", info.localIp());
         assertEquals("192.168.1.0/24", info.subnet());
         assertEquals("192.168.1.1", info.gateway());
-        assertEquals("RSH-12", info.ssid());
-        assertTrue(info.isTeamHotspot());
+        assertEquals("RSH-devspark", info.ssid());
+        assertTrue(info.isTeamHotspot(TEAM));
 
-        GuardDecision decision = ScopeGuard.check("192.168.1.5", info.toGuardContext(), true);
+        GuardDecision decision = ScopeGuard.check("192.168.1.5", info.toGuardContext(TEAM), true);
         assertTrue(decision.allowed(), decision.messageEn());
         assertNotNull(decision.normalizedTarget());
     }
 
     @Test
-    void nonNumericSsidIsRejectedByScopeGuard() throws IOException {
+    void oldNumericSsidIsRejectedByScopeGuard() throws IOException {
         NetworkInfo info = adapter(Map.of(
                 ROUTE, fixture("ip-route-linux.json"),
                 addr("wlp2s0"), fixture("ip-addr-wlan0.json"),
-                NMCLI, fixture("nmcli-wifi-devspark.txt")
+                NMCLI, fixture("nmcli-wifi-rs12.txt")
         )).detect();
 
-        assertEquals("RSH-devspark", info.ssid());
-        assertFalse(info.isTeamHotspot());
+        assertEquals("RSH-12", info.ssid());
+        assertFalse(info.isTeamHotspot(TEAM));
 
-        GuardDecision decision = ScopeGuard.check("192.168.1.5", info.toGuardContext(), true);
+        GuardDecision decision = ScopeGuard.check("192.168.1.5", info.toGuardContext(TEAM), true);
         assertFalse(decision.allowed());
         assertEquals(GuardCode.NOT_TEAM_HOTSPOT, decision.code());
     }
@@ -62,7 +65,7 @@ class LinuxNetworkAdapterTest {
         NetworkInfo info = adapter(Map.of(
                 ROUTE, fixture("ip-route-docker-default.json"),
                 addr("wlp2s0"), fixture("ip-addr-wlan0.json"),
-                NMCLI, fixture("nmcli-wifi-rs12.txt")
+                NMCLI, fixture("nmcli-wifi-devspark.txt")
         )).detect();
 
         assertEquals("wlp2s0", info.interfaceName());
@@ -79,7 +82,7 @@ class LinuxNetworkAdapterTest {
         assertNull(info.subnet());
         assertNull(info.gateway());
         assertNull(info.ssid());
-        assertFalse(info.isTeamHotspot());
+        assertFalse(info.isTeamHotspot(TEAM));
     }
 
     @Test
@@ -107,7 +110,7 @@ class LinuxNetworkAdapterTest {
 
         assertEquals("192.168.1.0/24", info.subnet());
         assertNull(info.ssid());
-        assertFalse(info.isTeamHotspot());
+        assertFalse(info.isTeamHotspot(TEAM));
     }
 
     @Test

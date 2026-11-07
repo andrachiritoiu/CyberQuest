@@ -7,14 +7,14 @@ import ro.cyberquest.engine.guard.NetworkContext;
  *
  * <p>Implementations must call {@code ScopeGuard.check(...)} before starting any
  * process. The caller supplies the context from
- * {@code NetworkAdapter.detect().toGuardContext()} and the explicit confirmation
+ * {@code TeamHotspot.currentContext()} (network + cyberquest.team-name) and the explicit confirmation
  * flag from the request.
  *
  * <p>Intended integration with C's live-scan flow (without changing their files):
  * <pre>
  * NmapScanResult result = nmapRunner.scan(
  *         request.target(),
- *         network.detect().toGuardContext(),
+ *         teamHotspot.currentContext(),
  *         Boolean.TRUE.equals(request.confirm()));
  * byte[] xml = Files.readAllBytes(result.xmlFile());
  * importService.importXml(result.xmlFile().getFileName().toString(), xml);

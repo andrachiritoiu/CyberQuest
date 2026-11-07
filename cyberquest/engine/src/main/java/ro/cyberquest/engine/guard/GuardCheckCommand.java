@@ -8,7 +8,7 @@ import java.util.List;
  * Subcomanda CLI {@code guard-check}, offline (nu citeste reteaua: contextul vine din argumente).
  *
  * <pre>
- * guard-check &lt;tinta&gt; --subnet 192.168.1.0/24 --ssid RSH-12 [--allow 192.168.1.0/24]... [--confirm]
+ * guard-check &lt;tinta&gt; --subnet 192.168.1.0/24 --ssid RSH-devspark [--team devspark] [--allow 192.168.1.0/24]... [--confirm]
  * </pre>
  *
  * Coduri de iesire: 0 = permis, 2 = refuzat, 1 = utilizare gresita.
@@ -31,6 +31,7 @@ public final class GuardCheckCommand {
         String target = null;
         String subnet = null;
         String ssid = null;
+        String team = ScopeGuard.DEFAULT_TEAM_NAME;
         boolean confirm = false;
         List<String> allow = new ArrayList<>();
 
@@ -44,6 +45,10 @@ public final class GuardCheckCommand {
                 case "--ssid" -> {
                     if (++i >= args.length) return usage(out);
                     ssid = args[i];
+                }
+                case "--team" -> {
+                    if (++i >= args.length) return usage(out);
+                    team = args[i];
                 }
                 case "--allow" -> {
                     if (++i >= args.length) return usage(out);
@@ -60,7 +65,7 @@ public final class GuardCheckCommand {
             return usage(out);
         }
 
-        GuardDecision d = ScopeGuard.check(target, new NetworkContext(subnet, ssid, allow), confirm);
+        GuardDecision d = ScopeGuard.check(target, new NetworkContext(subnet, ssid, allow, team), confirm);
         out.println((d.allowed() ? "ALLOWED " : "DENIED ") + d.code());
         out.println("RO: " + d.messageRo());
         out.println("EN: " + d.messageEn());
@@ -68,7 +73,7 @@ public final class GuardCheckCommand {
     }
 
     private static int usage(PrintStream out) {
-        out.println("Usage: guard-check <target> --subnet <cidr> --ssid <name> [--allow <cidr>]... [--confirm]");
+        out.println("Usage: guard-check <target> --subnet <cidr> --ssid <name> [--team <name>] [--allow <cidr>]... [--confirm]");
         return EXIT_USAGE;
     }
 }

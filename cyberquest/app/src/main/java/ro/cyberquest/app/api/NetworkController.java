@@ -2,20 +2,20 @@ package ro.cyberquest.app.api;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ro.cyberquest.app.net.NetworkAdapter;
-import ro.cyberquest.app.net.NetworkInfo;
+import ro.cyberquest.app.net.TeamHotspot;
+import ro.cyberquest.app.net.TeamHotspot.NetworkStatus;
 
 @RestController
 public class NetworkController {
 
-    private final NetworkAdapter network;
+    private final TeamHotspot team;
 
-    public NetworkController(NetworkAdapter network) {
-        this.network = network;
+    public NetworkController(TeamHotspot team) {
+        this.team = team;
     }
 
     @GetMapping("/api/network/info")
-    public NetworkInfo info() {
-        return network.detect();
+    public NetworkStatus info() {
+        return team.currentStatus();
     }
 }

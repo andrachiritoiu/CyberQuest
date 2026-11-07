@@ -25,10 +25,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ProcessNmapRunnerTest {
 
+    /** Hotspot-ul echipei: SSID exact "RSH-" + cyberquest.team-name (implicit devspark). */
     private static final NetworkContext HOTSPOT =
-            new NetworkContext("192.168.1.0/24", "RSH-12", List.of());
-    private static final NetworkContext NON_NUMERIC_SSID =
-            new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of());
+            new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), "devspark");
+    /** Vechea regula RSH-<numar> nu mai este acceptata. */
+    private static final NetworkContext OLD_NUMERIC_SSID =
+            new NetworkContext("192.168.1.0/24", "RSH-12", List.of(), "devspark");
 
     @TempDir
     Path outputDir;
@@ -132,10 +134,10 @@ class ProcessNmapRunnerTest {
     }
 
     @Test
-    void nonNumericSsidIsRejected() {
+    void oldNumericSsidIsRejected() {
         Recorder process = Recorder.success();
         NmapScanException error = assertThrows(NmapScanException.class,
-                () -> runner(process).scan("192.168.1.5", NON_NUMERIC_SSID, true));
+                () -> runner(process).scan("192.168.1.5", OLD_NUMERIC_SSID, true));
 
         assertEquals(GuardCode.NOT_TEAM_HOTSPOT, error.decision().code());
         assertTrue(process.commands.isEmpty());

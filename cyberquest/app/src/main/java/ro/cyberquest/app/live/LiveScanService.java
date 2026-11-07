@@ -10,7 +10,7 @@ import ro.cyberquest.app.api.GuardErrors;
 import ro.cyberquest.app.history.ImportService;
 import ro.cyberquest.app.history.ScanRepository;
 import ro.cyberquest.app.model.ScanRecord;
-import ro.cyberquest.app.net.NetworkAdapter;
+import ro.cyberquest.app.net.TeamHotspot;
 import ro.cyberquest.app.scan.NmapRunner;
 import ro.cyberquest.app.scan.NmapScanException;
 import ro.cyberquest.app.scan.NmapScanResult;
@@ -42,7 +42,7 @@ public class LiveScanService {
     public record LiveScanAccepted(long scanId, String status, String target) {
     }
 
-    private final NetworkAdapter network;
+    private final TeamHotspot team;
     private final NmapRunner nmap;
     private final ScanRepository scans;
     private final ImportService importer;
@@ -54,15 +54,15 @@ public class LiveScanService {
 
     private Long running;
 
-    public LiveScanService(NetworkAdapter network, NmapRunner nmap, ScanRepository scans, ImportService importer) {
-        this.network = network;
+    public LiveScanService(TeamHotspot team, NmapRunner nmap, ScanRepository scans, ImportService importer) {
+        this.team = team;
         this.nmap = nmap;
         this.scans = scans;
         this.importer = importer;
     }
 
     public LiveScanAccepted start(String target, boolean confirm) {
-        GuardDecision decision = ScopeGuard.check(target, network.detect().toGuardContext(), confirm);
+        GuardDecision decision = ScopeGuard.check(target, team.currentContext(), confirm);
         if (!decision.allowed()) {
             throw GuardErrors.toException(decision);
         }
@@ -90,7 +90,7 @@ public class LiveScanService {
     private void run(long id, String target, Instant start) {
         try {
             // Reteaua se detecteaza din nou: guardrail-ul din NmapRunner vede starea de acum, nu cea de la cerere.
-            NmapScanResult result = nmap.scan(target, network.detect().toGuardContext(), true);
+            NmapScanResult result = nmap.scan(target, team.currentContext(), true);
             byte[] xml = Files.readAllBytes(result.xmlFile());
             importer.completeLive(id, result.xmlFile().getFileName().toString(), xml, start, result.target());
         } catch (NmapScanException e) {

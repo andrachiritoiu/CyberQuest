@@ -14,8 +14,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ScopeGuardTest {
 
-    /** Laptopul este pe hotspot-ul echipei, in 192.168.1.0/24. */
-    private static final NetworkContext HOTSPOT = new NetworkContext("192.168.1.0/24", "RSH-12", List.of());
+    private static final String TEAM = "devspark";
+
+    /** Laptopul este pe hotspot-ul echipei (RSH-devspark), in 192.168.1.0/24. */
+    private static final NetworkContext HOTSPOT = new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), TEAM);
+
+    private static NetworkContext onSsid(String ssid) {
+        return new NetworkContext("192.168.1.0/24", ssid, List.of(), TEAM);
+    }
 
     @ParameterizedTest(name = "[{index}] {0} confirm={1} -> {2}")
     @CsvSource(delimiter = '|', textBlock = """
@@ -72,34 +78,72 @@ class ScopeGuardTest {
     @Test
     void venueWifiIsRefusedEvenForItsOwnSubnet() {
         // Laptopul e conectat la Wi-Fi-ul locului: subreteaua lui e privata si "activa", dar nu e hotspot-ul echipei.
-        NetworkContext venue = new NetworkContext("10.20.0.0/24", "SmartHack-Guest", List.of());
+        NetworkContext venue = new NetworkContext("10.20.0.0/24", "SmartHack-Guest", List.of(), TEAM);
         assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check("10.20.0.0/24", venue, true).code());
     }
 
-    @Test
-    void unknownSsidIsRefused() {
-        NetworkContext ctx = new NetworkContext("192.168.1.0/24", null, List.of());
-        assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check("192.168.1.5", ctx, true).code());
+    /** Regula hotspot-ului: SSID exact "RSH-" + numele echipei (aici devspark). */
+    @ParameterizedTest(name = "[{index}] ssid=<{0}> -> {1}")
+    @CsvSource(delimiter = '|', nullValues = "NULL", textBlock = """
+            # ssid               | cod asteptat
+            RSH-devspark         | OK
+            RSH-12               | NOT_TEAM_HOTSPOT
+            RSH-12345            | NOT_TEAM_HOTSPOT
+            RSH-altechipa        | NOT_TEAM_HOTSPOT
+            RSH-devspark2        | NOT_TEAM_HOTSPOT
+            devspark             | NOT_TEAM_HOTSPOT
+            RSH-                 | NOT_TEAM_HOTSPOT
+            ''                   | NOT_TEAM_HOTSPOT
+            NULL                 | NOT_TEAM_HOTSPOT
+            rsh-devspark         | NOT_TEAM_HOTSPOT
+            RSH-DEVSPARK         | NOT_TEAM_HOTSPOT
+            ' RSH-devspark'      | NOT_TEAM_HOTSPOT
+            'RSH-devspark '      | NOT_TEAM_HOTSPOT
+            xRSH-devspark        | NOT_TEAM_HOTSPOT
+            RSH-devspark-guest   | NOT_TEAM_HOTSPOT
+            RSH devspark         | NOT_TEAM_HOTSPOT
+            SmartHack-Guest      | NOT_TEAM_HOTSPOT
+            """)
+    void hotspotRule(String ssid, GuardCode expected) {
+        GuardDecision d = ScopeGuard.check("192.168.1.5", onSsid(ssid), true);
+        assertEquals(expected, d.code(), "ssid=<" + ssid + "> " + d.messageEn());
+        assertEquals(expected == GuardCode.OK, ScopeGuard.isTeamHotspot(ssid, TEAM));
+        if (expected == GuardCode.NOT_TEAM_HOTSPOT) {
+            assertTrue(d.messageRo().contains("RSH-devspark"), d.messageRo());
+            assertTrue(d.messageEn().contains("RSH-devspark"), d.messageEn());
+        }
     }
 
     @Test
-    void ssidMustMatchExactly() {
-        for (String ssid : List.of("RSH-", "RSH-12a", "rsh-12", "xRSH-12", "RSH 12")) {
-            NetworkContext ctx = new NetworkContext("192.168.1.0/24", ssid, List.of());
-            assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check("192.168.1.5", ctx, true).code(), ssid);
+    void teamNameComesFromTheContext() {
+        NetworkContext other = new NetworkContext("192.168.1.0/24", "RSH-altechipa", List.of(), "altechipa");
+        assertTrue(ScopeGuard.check("192.168.1.5", other, true).allowed());
+        NetworkContext devsparkOnOther = new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), "altechipa");
+        assertEquals(GuardCode.NOT_TEAM_HOTSPOT, ScopeGuard.check("192.168.1.5", devsparkOnOther, true).code());
+        assertEquals("RSH-devspark", ScopeGuard.expectedSsid(ScopeGuard.DEFAULT_TEAM_NAME));
+    }
+
+    @Test
+    void missingTeamNameRefusesEveryHotspot() {
+        for (String team : new String[]{null, "", "   "}) {
+            NetworkContext ctx = new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of(), team);
+            GuardDecision d = ScopeGuard.check("192.168.1.5", ctx, true);
+            assertEquals(GuardCode.NOT_TEAM_HOTSPOT, d.code(), String.valueOf(team));
+            assertTrue(d.messageEn().contains("team name is not configured"), d.messageEn());
+            assertFalse(ScopeGuard.isTeamHotspot("RSH-", team));
+            assertNull(ScopeGuard.expectedSsid(team));
         }
-        assertTrue(ScopeGuard.isTeamHotspot("RSH-7"));
     }
 
     @Test
     void unknownActiveSubnetIsRefused() {
-        NetworkContext ctx = new NetworkContext(null, "RSH-12", List.of());
+        NetworkContext ctx = new NetworkContext(null, "RSH-devspark", List.of(), TEAM);
         assertEquals(GuardCode.OUT_OF_SCOPE, ScopeGuard.check("192.168.1.5", ctx, true).code());
     }
 
     @Test
     void allowlistNarrowsTheActiveSubnet() {
-        NetworkContext ctx = new NetworkContext("192.168.1.0/24", "RSH-12", List.of("192.168.1.0/25"));
+        NetworkContext ctx = new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of("192.168.1.0/25"), TEAM);
         assertTrue(ScopeGuard.check("192.168.1.5", ctx, true).allowed());
         assertEquals(GuardCode.OUT_OF_SCOPE, ScopeGuard.check("192.168.1.200", ctx, true).code());
         assertEquals(GuardCode.OUT_OF_SCOPE, ScopeGuard.check("192.168.1.0/24", ctx, true).code());
@@ -107,7 +151,7 @@ class ScopeGuardTest {
 
     @Test
     void allowlistCannotWidenBeyondActiveSubnet() {
-        NetworkContext ctx = new NetworkContext("192.168.1.0/24", "RSH-12", List.of("192.168.0.0/16"));
+        NetworkContext ctx = new NetworkContext("192.168.1.0/24", "RSH-devspark", List.of("192.168.0.0/16"), TEAM);
         assertEquals(GuardCode.OUT_OF_SCOPE, ScopeGuard.check("192.168.2.5", ctx, true).code());
     }
 

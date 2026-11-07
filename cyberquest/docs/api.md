@@ -56,13 +56,20 @@ Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
 
 ```json
 { "interface_name": "Wi-Fi", "local_ip": "172.20.10.2", "subnet": "172.20.10.0/28",
-  "gateway": "172.20.10.1", "ssid": "RSH-12345", "is_team_hotspot": true }
+  "gateway": "172.20.10.1", "ssid": "RSH-devspark", "is_team_hotspot": true,
+  "expected_ssid": "RSH-devspark" }
 ```
 
 Rețeaua **reală** a laptopului: `cyberquest.network.adapter=auto` (implicit) alege Windows
 (`Get-NetRoute`/`Get-NetIPAddress` + `netsh wlan`) sau Linux (`ip -j` + `nmcli`) după sistem.
 Orice câmp poate fi `null` dacă nu se poate afla (atunci guardrail-ul refuză scanarea live).
-`mock` (192.168.1.0/24, RSH-12) se folosește doar în teste. Primul apel pe Windows poate dura ~3 s (PowerShell).
+`mock` (192.168.1.0/24, RSH-devspark) se folosește doar în teste. Primul apel pe Windows poate dura ~3 s (PowerShell).
+
+**Hotspot-ul echipei:** SSID-ul trebuie să fie **exact** `"RSH-" + cyberquest.team-name` (implicit `devspark`,
+deci `RSH-devspark`); potrivirea ține cont de litere mari/mici și nu ignoră spațiile. `is_team_hotspot` spune
+dacă rețeaua activă e hotspot-ul echipei, iar `expected_ssid` arată ce SSID se așteaptă (de afișat în UI când
+`is_team_hotspot` e `false`). Numele echipei se schimbă cu `--cyberquest.team-name=<nume>` (doar litere, cifre,
+`-`, `_`; maximum 28 de caractere; altfel aplicația nu pornește).
 
 ### `POST /api/scans/import`
 
@@ -85,7 +92,8 @@ Un /24 poate dura câteva minute (nmap TCP top 1000 + UDP pe 5 porturi, ~100 pac
   (aplicația s-a oprit în timpul scanării), `INTERNAL_ERROR`.
 
 Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fără nume de gazdă) →
-nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID `RSH-<număr>` → `confirm: true`.
+nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID exact `RSH-<nume echipă>`
+(`RSH-devspark`; altfel `403 NOT_TEAM_HOTSPOT`) → `confirm: true`.
 
 ### `GET /api/scans`
 
@@ -240,5 +248,6 @@ java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar --spring.profiles.acti
 Verificare offline a guardrail-ului (verificarea live nr. 4):
 
 ```bash
-java -cp engine/target/classes ro.cyberquest.engine.guard.GuardCheckCommand 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-12 --confirm
+java -cp engine/target/classes ro.cyberquest.engine.guard.GuardCheckCommand 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
+# --team <nume> schimbă echipa (implicit devspark: hotspot-ul acceptat este RSH-devspark)
 ```

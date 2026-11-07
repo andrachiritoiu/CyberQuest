@@ -66,8 +66,9 @@ class MockApiTest {
         mvc.perform(get("/api/network/info"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.subnet").value("192.168.1.0/24"))
-                .andExpect(jsonPath("$.ssid").value("RSH-12"))
-                .andExpect(jsonPath("$.is_team_hotspot").value(true));
+                .andExpect(jsonPath("$.ssid").value("RSH-devspark"))
+                .andExpect(jsonPath("$.is_team_hotspot").value(true))
+                .andExpect(jsonPath("$.expected_ssid").value("RSH-devspark"));
     }
 
     @Test

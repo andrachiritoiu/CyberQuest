@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
  *   <li>adrese rezervate (loopback, link-local, multicast...) - RESERVED_IP; non-RFC1918 - PUBLIC_IP</li>
  *   <li>prefix cel putin /24 - TOO_LARGE</li>
  *   <li>in subreteaua activa si in allowlist - OUT_OF_SCOPE</li>
- *   <li>SSID-ul activ este RSH-numar - NOT_TEAM_HOTSPOT</li>
+ *   <li>SSID-ul activ este exact "RSH-" + numele echipei (din NetworkContext) - NOT_TEAM_HOTSPOT</li>
  *   <li>confirmare explicita - CONFIRM_REQUIRED</li>
  * </ol>
  */
@@ -22,7 +22,11 @@ public final class ScopeGuard {
     /** Cel mai mare interval permis: un /24 (256 de adrese). */
     public static final int MIN_PREFIX = 24;
 
-    private static final Pattern TEAM_HOTSPOT = Pattern.compile("^RSH-\\d+$");
+    /** Prefixul SSID-ului hotspot-ului echipei. */
+    public static final String HOTSPOT_PREFIX = "RSH-";
+    /** Numele implicit al echipei (cyberquest.team-name in app; --team in CLI). */
+    public static final String DEFAULT_TEAM_NAME = "devspark";
+
     private static final Pattern OCTET = Pattern.compile("^(0|[1-9]\\d{0,2})$");
     private static final Pattern PREFIX = Pattern.compile("^(0|[1-9]\\d?)$");
 
@@ -43,13 +47,23 @@ public final class ScopeGuard {
     private ScopeGuard() {
     }
 
-    public static boolean isTeamHotspot(String ssid) {
-        return ssid != null && TEAM_HOTSPOT.matcher(ssid.trim()).matches();
+    /** SSID-ul asteptat: "RSH-" + numele echipei, sau null daca numele lipseste. */
+    public static String expectedSsid(String teamName) {
+        return teamName == null || teamName.isBlank() ? null : HOTSPOT_PREFIX + teamName;
+    }
+
+    /**
+     * Potrivire exacta, sensibila la litere si fara trim: "RSH-devspark" da; "RSH-devspark2", "rsh-devspark",
+     * " RSH-devspark", "RSH-12", "devspark", "RSH-", gol sau null nu.
+     */
+    public static boolean isTeamHotspot(String ssid, String teamName) {
+        String expected = expectedSsid(teamName);
+        return expected != null && expected.equals(ssid);
     }
 
     public static GuardDecision check(String target, NetworkContext ctx, boolean confirm) {
         if (ctx == null) {
-            ctx = new NetworkContext(null, null, null);
+            ctx = new NetworkContext(null, null, null, null);
         }
 
         // 1. Sintaxa
@@ -131,12 +145,19 @@ public final class ScopeGuard {
         }
 
         // 5. Hotspot-ul echipei
-        if (!isTeamHotspot(ctx.ssid())) {
-            String ssid = ctx.ssid() == null ? "necunoscută" : safe(ctx.ssid());
-            String ssidEn = ctx.ssid() == null ? "unknown" : safe(ctx.ssid());
+        String expected = expectedSsid(ctx.teamName());
+        if (expected == null) {
             return GuardDecision.deny(GuardCode.NOT_TEAM_HOTSPOT,
-                    "Rețeaua activă („" + ssid + "”) nu este hotspot-ul echipei (RSH-număr). Scanarea este oprită.",
-                    "The active network (\"" + ssidEn + "\") is not the team hotspot (RSH-number). Scan blocked.");
+                    "Numele echipei nu este configurat, deci hotspot-ul echipei nu poate fi verificat. Scanarea este oprită.",
+                    "The team name is not configured, so the team hotspot cannot be verified. Scan blocked.");
+        }
+        if (!isTeamHotspot(ctx.ssid(), ctx.teamName())) {
+            String ssid = ctx.ssid() == null || ctx.ssid().isEmpty() ? "necunoscută" : safe(ctx.ssid());
+            String ssidEn = ctx.ssid() == null || ctx.ssid().isEmpty() ? "unknown" : safe(ctx.ssid());
+            String exp = safe(expected);
+            return GuardDecision.deny(GuardCode.NOT_TEAM_HOTSPOT,
+                    "Rețeaua activă („" + ssid + "”) nu este hotspot-ul echipei („" + exp + "”). Scanarea este oprită.",
+                    "The active network (\"" + ssidEn + "\") is not the team hotspot (\"" + exp + "\"). Scan blocked.");
         }
 
         // 6. Confirmare

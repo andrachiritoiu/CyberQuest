@@ -17,7 +17,7 @@ public enum GuardCode {
     TOO_LARGE,
     /** Tinta nu este in subreteaua activa sau in allowlist. */
     OUT_OF_SCOPE,
-    /** Reteaua activa nu este hotspot-ul echipei (RSH-numar). */
+    /** Reteaua activa nu este hotspot-ul echipei (exact "RSH-" + numele echipei), sau numele echipei lipseste. */
     NOT_TEAM_HOTSPOT,
     CONFIRM_REQUIRED
 }
