@@ -36,12 +36,12 @@ class ScanRepositoryTest {
 
     static ScanData sample() {
         DeviceView router = new DeviceView("192.168.1.1", "AA:BB:CC:xx:xx:xx", "TP-Link", "router.lan", "router",
-                List.of(new PortView(23, "tcp", "open", "telnet", null, null, null),
-                        new PortView(80, "tcp", "open", "http", "nginx", "1.18", "Admin Login")));
+                List.of(new PortView(23, "tcp", "open", "telnet", null, null, null, null),
+                        new PortView(80, "tcp", "open", "http", "nginx", "1.18", "Admin Login", null)));
         DeviceView weird = new DeviceView("192.168.1.77", "11:22:33:xx:xx:xx", null,
                 "<b>evil</b>'); DROP TABLE scans;--", "unknown", List.of());
         DeviceView pc = new DeviceView("192.168.1.30", "DD:EE:FF:xx:xx:xx", "Dell", "Router sufragerie ăîșțâ",
-                "computer", List.of(new PortView(445, "tcp", "open", "microsoft-ds", null, null, null)));
+                "computer", List.of(new PortView(445, "tcp", "open", "microsoft-ds", null, null, null, null)));
         return new ScanData("V1.xml", "192.168.1.0/24", 60,
                 new MostDangerous("192.168.1.1", "TELNET_OPEN"), "TELNET_OPEN",
                 List.of(router, weird, pc),
@@ -65,8 +65,12 @@ class ScanRepositoryTest {
         assertEquals(data.networkScore(), r.networkScore());
         assertEquals(data.mostDangerous(), r.mostDangerous());
         assertEquals(data.firstFixCode(), r.firstFixCode());
-        assertEquals(data.devices(), r.devices());
-        assertEquals(data.findings(), r.findings());
+        // Se salveaza in ordinea canonica (IP numeric, port, cod), nu in ordinea primita.
+        ScanData ordered = ScanRepository.canonicalOrder(data);
+        assertEquals(ordered.devices(), r.devices());
+        assertEquals(ordered.findings(), r.findings());
+        assertEquals(List.of("192.168.1.1", "192.168.1.30", "192.168.1.77"),
+                r.devices().stream().map(DeviceView::ip).toList());
         assertFalse(r.createdAt().isBlank());
         assertEquals("<nmaprun/>", repo.rawXml(id).orElseThrow());
     }
@@ -147,7 +151,7 @@ class ScanRepositoryTest {
     @Test
     void foreignKeysAndWalAreOn() {
         assertEquals(1, count("PRAGMA foreign_keys"));
-        assertEquals("wal", jdbc.queryForObject("PRAGMA journal_mode", String.class).toLowerCase());
+        assertEquals("wal", jdbc.queryForObject("PRAGMA journal_mode", String.class).toLowerCase(java.util.Locale.ROOT));
     }
 
     @Test
@@ -161,7 +165,7 @@ class ScanRepositoryTest {
         assertEquals("A1:B2:C3:xx:xx:xx", devices.get(0).macMasked());
         assertNull(devices.get(1).macMasked());
         String json = jdbc.queryForObject("SELECT result_json FROM scans WHERE id = ?", String.class, id);
-        assertFalse(json.toLowerCase().contains("d4"), json);
+        assertFalse(json.toLowerCase(java.util.Locale.ROOT).contains("d4"), json);
         assertEquals(0, count("SELECT COUNT(*) FROM devices WHERE mac_masked LIKE '%D4%'"));
     }
 

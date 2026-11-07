@@ -41,9 +41,9 @@
     }
   ],
   "findings": [
-    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "High", "points": 20, "evidence_id": "F-0001", "evidence_line": 18, "evidence": "23/tcp open telnet" },
-    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "code": "HTTP_ADMIN_CLEARTEXT", "severity": "Medium", "points": 10, "evidence_id": "F-0002", "evidence_line": 24, "evidence": "80/tcp open http, title \"Admin Login\"" },
-    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "code": "SMB_EXPOSED", "severity": "Medium", "points": 10, "evidence_id": "F-0003", "evidence_line": 41, "evidence": "445/tcp open microsoft-ds" },
-    { "ip": "192.168.1.1", "port": 22, "protocol": "tcp", "code": "SSH_OPEN", "severity": "Info", "points": 0, "evidence_id": "F-0004", "evidence_line": 12, "evidence": "22/tcp open ssh OpenSSH 8.9" }
+    { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20, "evidence_id": "F-0001", "evidence_line": 18, "evidence": "23/tcp open telnet" },
+    { "ip": "192.168.1.1", "port": 80, "protocol": "tcp", "code": "HTTP_ADMIN_CLEARTEXT", "severity": "medium", "points": 10, "evidence_id": "F-0002", "evidence_line": 24, "evidence": "80/tcp open http, title \"Admin Login\"" },
+    { "ip": "192.168.1.30", "port": 445, "protocol": "tcp", "code": "SMB_EXPOSED", "severity": "medium", "points": 10, "evidence_id": "F-0003", "evidence_line": 41, "evidence": "445/tcp open microsoft-ds" },
+    { "ip": "192.168.1.1", "port": 22, "protocol": "tcp", "code": "SSH_OPEN", "severity": "info", "points": 0, "evidence_id": "F-0004", "evidence_line": 12, "evidence": "22/tcp open ssh OpenSSH 8.9" }
   ]
 }

@@ -2,7 +2,6 @@ package ro.cyberquest.app.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -11,9 +10,8 @@ import java.io.InputStream;
 import java.io.UncheckedIOException;
 
 /**
- * Date mock din classpath:mock/*.json, ca D sa lucreze inainte de motor (B) si de SQLite (C2).
- * Cheile din JSON sunt deja snake_case si se trimit asa cum sunt.
- * TODO(C2/C3): dispare cand endpoint-urile citesc din baza de date.
+ * Date mock din classpath:mock/*.json pentru endpoint-urile care nu sunt gata (compare, trace, notificari)
+ * si pentru DevSeed. Cheile din JSON sunt deja snake_case si se trimit asa cum sunt.
  */
 @Component
 public class MockData {
@@ -31,12 +29,5 @@ public class MockData {
         } catch (IOException e) {
             throw new UncheckedIOException("Mock lipsa: " + name, e);
         }
-    }
-
-    public ObjectNode scan(long id) {
-        if (id != 1 && id != 2) {
-            throw ApiException.notFound("scanarea " + id);
-        }
-        return (ObjectNode) load("scan-" + id);
     }
 }

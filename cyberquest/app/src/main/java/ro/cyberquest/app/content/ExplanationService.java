@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -87,7 +88,15 @@ public class ExplanationService {
                 if (p.equals(loadedFrom) && modified == loadedModified) {
                     return root;
                 }
-                JsonNode parsed = Files.size(p) == 0 ? null : mapper.readTree(p.toFile());
+                JsonNode parsed;
+                if (Files.size(p) == 0) {
+                    parsed = null;
+                } else {
+                    // UTF-8 explicit: nu depindem de codificarea implicita a sistemului.
+                    try (var reader = Files.newBufferedReader(p, StandardCharsets.UTF_8)) {
+                        parsed = mapper.readTree(reader);
+                    }
+                }
                 loadedFrom = p;
                 loadedModified = modified;
                 root = parsed;

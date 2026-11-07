@@ -30,8 +30,8 @@ class LocalhostGuardFilterTest {
 
     @Test
     void localHostsAreAccepted() throws Exception {
-        mvc.perform(get("/api/scans/1").header("Host", "127.0.0.1:8080")).andExpect(status().isOk());
-        mvc.perform(get("/api/scans/1").header("Host", "localhost:8080")).andExpect(status().isOk());
+        mvc.perform(get("/api/network/info").header("Host", "127.0.0.1:8080")).andExpect(status().isOk());
+        mvc.perform(get("/api/network/info").header("Host", "localhost:8080")).andExpect(status().isOk());
     }
 
     @Test

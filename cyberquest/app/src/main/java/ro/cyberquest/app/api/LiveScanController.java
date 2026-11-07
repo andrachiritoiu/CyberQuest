@@ -5,6 +5,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import ro.cyberquest.app.history.ScanRepository;
+import ro.cyberquest.app.model.ScanRecord;
 import ro.cyberquest.app.net.NetworkAdapter;
 import ro.cyberquest.engine.guard.GuardDecision;
 import ro.cyberquest.engine.guard.ScopeGuard;
@@ -23,9 +25,11 @@ public class LiveScanController {
     }
 
     private final NetworkAdapter network;
+    private final ScanRepository scans;
 
-    public LiveScanController(NetworkAdapter network) {
+    public LiveScanController(NetworkAdapter network, ScanRepository scans) {
         this.network = network;
+        this.scans = scans;
     }
 
     @PostMapping("/api/scans/live")
@@ -36,7 +40,9 @@ public class LiveScanController {
         if (!d.allowed()) {
             throw GuardErrors.toException(d);
         }
-        // Mock: scanarea 1 exista deja cu status "done", deci polling-ul lui D se termina imediat.
-        return new LiveScanAccepted(1, "running", d.normalizedTarget());
+        // Pana la C8: cream randul real si il marcam imediat "failed", ca polling-ul lui D sa se termine.
+        long id = scans.create(ScanRecord.SOURCE_LIVE, null, d.normalizedTarget());
+        scans.fail(id, "LIVE_SCAN_NOT_READY");
+        return new LiveScanAccepted(id, ScanRecord.RUNNING, d.normalizedTarget());
     }
 }
