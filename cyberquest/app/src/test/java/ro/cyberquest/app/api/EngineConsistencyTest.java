@@ -2,6 +2,7 @@ package ro.cyberquest.app.api;
 
 import com.cyberquest.engine.Device;
 import com.cyberquest.engine.Finding;
+import com.cyberquest.engine.analysis.RiskPrioritizer;
 import com.cyberquest.engine.batch.BatchAnalyzer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -83,7 +84,10 @@ class EngineConsistencyTest {
                 .andExpect(jsonPath("$.first_fix_code").value("TELNET_OPEN"))
                 .andExpect(jsonPath("$.devices[0].ports[2].title").value("Admin Login"))
                 .andExpect(jsonPath("$.devices[0].ports[2].product").value("nginx"))
-                .andExpect(jsonPath("$.devices[0].ports[0].version").value("8.9"));
+                .andExpect(jsonPath("$.devices[0].ports[0].version").value("8.9"))
+                // B6: hostname-ul contine tokenul "router"; .30 nu are hostname -> "unknown"
+                .andExpect(jsonPath("$.devices[0].type").value("router"))
+                .andExpect(jsonPath("$.devices[1].type").value("unknown"));
     }
 
     @Test
@@ -113,5 +117,11 @@ class EngineConsistencyTest {
         expected.sort(null);
         actual.sort(null);
         assertEquals(expected, actual);
+
+        // Cel mai periculos dispozitiv si primul pas vin din B6 (RiskPrioritizer), nu din aplicatie.
+        var top = new RiskPrioritizer().select(batch.devices()).orElseThrow();
+        assertEquals(top.ip(), imported.get("most_dangerous").get("ip").asText());
+        assertEquals(top.firstFixCode(), imported.get("most_dangerous").get("code").asText());
+        assertEquals(top.firstFixCode(), imported.get("first_fix_code").asText());
     }
 }

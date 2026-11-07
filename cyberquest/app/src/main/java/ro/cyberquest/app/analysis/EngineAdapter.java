@@ -6,8 +6,10 @@ import com.cyberquest.engine.NmapParseException;
 import com.cyberquest.engine.NmapXmlParser;
 import com.cyberquest.engine.Port;
 import com.cyberquest.engine.analysis.DetectionEngine;
+import com.cyberquest.engine.analysis.DeviceClassifier;
 import com.cyberquest.engine.analysis.NetworkScorer;
 import com.cyberquest.engine.analysis.OfficialDetectionRules;
+import com.cyberquest.engine.analysis.RiskPrioritizer;
 import org.springframework.stereotype.Component;
 import ro.cyberquest.app.model.DeviceView;
 import ro.cyberquest.app.model.FindingView;
@@ -23,23 +25,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Singurul loc din app care apeleaza motorul lui B: XML -> parser -> cele 15 reguli -> scor -> ScanData.
- * Aplicatia nu calculeaza findings, severitati sau scoruri; le ia exact cum le da motorul
+ * Singurul loc din app care apeleaza motorul lui B:
+ * XML -> parser -> cele 15 reguli -> tip dispozitiv (B6) -> scor -> cel mai periculos + primul pas (B6).
+ * Aplicatia nu calculeaza nimic din acestea; le ia exact cum le da motorul
  * (acelasi cod ca CLI-ul care scrie findings.csv / scores.csv).
  *
- * <p>TODO(confirm cu B):
- * <ol>
- *   <li>most_dangerous / first_fix_code (B6): acum alegere provizorie in {@link PriorityPicker};</li>
- *   <li>tipul dispozitivului (B6): acum null;</li>
- *   <li>subreteaua scanarii (network) din nmaprun: acum null;</li>
- *   <li>parse(InputStream) ca sa nu mai scriem un fisier temporar; evidenceLine pentru Scan Trace.</li>
- * </ol>
+ * <p>TODO(confirm cu B): subreteaua scanarii (network) din nmaprun - acum null;
+ * parse(InputStream) ca sa nu mai scriem un fisier temporar; evidenceLine pentru Scan Trace.
  */
 @Component
 public class EngineAdapter {
 
     private final NmapXmlParser parser = new NmapXmlParser();
     private final DetectionEngine engine = OfficialDetectionRules.engine();
+    private final DeviceClassifier classifier = new DeviceClassifier();
+    private final RiskPrioritizer prioritizer = new RiskPrioritizer();
 
     /**
      * Analizeaza un XML nmap deja citit in memorie.
@@ -47,8 +47,11 @@ public class EngineAdapter {
      * @throws NmapParseException fisier ilizibil, prea mare, nesigur (DOCTYPE/entitati) sau fara radacina nmaprun
      */
     public ScanData analyze(String fileName, byte[] xml) throws NmapParseException {
-        List<Device> analyzed = parse(xml).stream().map(engine::analyze).toList();
+        List<Device> analyzed = parse(xml).stream().map(engine::analyze).map(classifier::classify).toList();
         int score = NetworkScorer.score(analyzed);
+        MostDangerous top = prioritizer.select(analyzed)
+                .map(m -> new MostDangerous(m.ip(), m.firstFixCode()))
+                .orElse(null);
 
         List<DeviceView> devices = new ArrayList<>(analyzed.size());
         List<FindingView> findings = new ArrayList<>();
@@ -60,7 +63,6 @@ public class EngineAdapter {
             }
         }
 
-        MostDangerous top = PriorityPicker.pick(findings);
         return new ScanData(fileName, null, score, top, top == null ? null : top.code(), devices, findings);
     }
 

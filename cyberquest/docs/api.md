@@ -4,7 +4,7 @@ Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JS
 
 > **Stare:** importul, lista și detaliul scanărilor sunt **reale**: parser-ul lui B, cele 15 reguli
 > oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
-> `most_dangerous` / `first_fix_code` sunt o alegere **provizorie** până la B6; `network` și `type` sunt încă `null`.
+> `most_dangerous`, `first_fix_code` și `type` vin din B6 (motorul lui B); `network` este încă `null`.
 > Compare, trace și notificările sunt încă mock (marcate *(mock)*; compare și trace au în plus `"mock": true`).
 > Guardrail-ul folosește `ScopeGuard` real, pe o rețea mock (`192.168.1.0/24`, SSID `RSH-12`).
 >
@@ -107,8 +107,10 @@ Cele mai noi primele:
 - Ordinea e mereu aceeași: dispozitive după IP numeric; findings după IP, port, protocol, cod.
   Pentru lista „după risc” sortați în UI după `points`.
 - `most_dangerous` și `first_fix_code` vin din backend, nu se calculează în UI. Sunt `null` când nu există
-  niciun finding cu puncte (ex. doar `SSH_OPEN`). Alegerea provizorie (până la B6): dispozitivul cu cele mai
-  multe puncte pierdute; primul pas = finding-ul lui cu cele mai multe puncte.
+  niciun finding cu puncte (ex. doar `SSH_OPEN`). Regula este a motorului (B6, `engine/B6-POLICIES.md`):
+  dispozitivul cu cele mai multe puncte pierdute, apoi severitatea; primul pas = finding-ul lui cel mai grav.
+- `type` (B6): `router` | `printer` | `camera` | `phone` | `computer` | `unknown`. Este o presupunere
+  explicabilă (servicii + hostname), nu o identificare sigură.
 - `evidence_line` este `null` până la Scan Trace (C7).
 
 Răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
