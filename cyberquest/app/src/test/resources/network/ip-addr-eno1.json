@@ -1,0 +1,5 @@
+[
+  {"ifindex":2,"ifname":"eno1","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"operstate":"UP","addr_info":[
+    {"family":"inet","local":"10.0.0.50","prefixlen":24,"scope":"global"}
+  ]}
+]

@@ -1,0 +1,3 @@
+[
+  {"dst":"default","gateway":"172.17.0.1","dev":"docker0","metric":0}
+]

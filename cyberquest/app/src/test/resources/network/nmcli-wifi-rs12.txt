@@ -1,0 +1,3 @@
+ :UnivBuc:wlp2s0
+*:RSH-12:wlp2s0
+ :eduroam:wlp2s0

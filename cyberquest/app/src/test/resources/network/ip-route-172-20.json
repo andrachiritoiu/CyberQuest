@@ -1,0 +1,4 @@
+[
+  {"dst":"default","gateway":"172.20.10.1","dev":"wlp2s0","metric":600},
+  {"dst":"172.20.10.0/28","dev":"wlp2s0","scope":"link","prefsrc":"172.20.10.12","metric":600}
+]
