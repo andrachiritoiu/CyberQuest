@@ -95,6 +95,9 @@ Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fă
 nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID exact `RSH-<nume echipă>`
 (`RSH-devspark`; altfel `403 NOT_TEAM_HOTSPOT`) → `confirm: true`.
 
+Allowlist: `cyberquest.scan.allowlist` (rețele IPv4 separate prin virgulă, ex. `192.168.1.0/25`). Gol (implicit) =
+doar subrețeaua activă. Poate doar restrânge zona permisă; o intrare invalidă oprește pornirea aplicației.
+
 ### `GET /api/scans`
 
 Cele mai noi primele:
@@ -272,6 +275,8 @@ java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar --spring.profiles.acti
 Verificare offline a guardrail-ului (verificarea live nr. 4):
 
 ```bash
-java -cp engine/target/classes ro.cyberquest.engine.guard.GuardCheckCommand 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
+java -cp engine/target/classes com.cyberquest.engine.CyberQuestCli guard-check 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
+java -cp engine/target/classes com.cyberquest.engine.CyberQuestCli guard-check 10.0.0.0/24 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
 # --team <nume> schimbă echipa (implicit devspark: hotspot-ul acceptat este RSH-devspark)
+# Coduri de ieșire: 0 = permis, 2 = refuzat, 1 = utilizare greșită. Pe Windows: java "-Dfile.encoding=UTF-8" ...
 ```
