@@ -1000,7 +1000,7 @@ export const ro: Record<TranslationKey, string> = {
   "senior.home.action.learn.title":
     "Învață să te protejezi online",
   "senior.home.action.learn.description":
-    "Lecții simple despre înșelăciuni și parole.",
+    "Exersează situații realiste de înșelăciune, în ritmul tău.",
   "senior.page.backHome": "Înapoi la Modul senior",
   "senior.network.pageSubtitle":
     "O privire simplă asupra rețelei casei tale.",
@@ -1043,7 +1043,7 @@ export const ro: Record<TranslationKey, string> = {
   "senior.learn.title":
     "Lecții simple pentru siguranța online",
   "senior.learn.subtitle":
-    "Citește un sfat pe rând. Nu este nevoie să reții totul deodată.",
+    "Exersează situații realiste și alege răspunsul cel mai sigur.",
   "senior.learn.tip": "Sfatul {number}",
   "senior.learn.moreComing":
     "Mai multe lecții vor apărea în curând.",
@@ -1154,4 +1154,52 @@ export const ro: Record<TranslationKey, string> = {
   "phishingCheck.rule.reward.title": "Oferă un premiu surprinzător",
   "phishingCheck.rule.reward.explanation":
     "Premiile neașteptate sunt folosite des pentru a obține bani sau date private.",
+
+  "antiScam.category.banking": "Bancă",
+  "antiScam.category.parcel": "Livrare colet",
+  "antiScam.category.prize": "Premiu sau loterie",
+  "antiScam.category.family": "Impersonare familie",
+  "antiScam.introTitle": "Exersează recunoașterea înșelăciunilor",
+  "antiScam.introBody":
+    "Citește o situație fictivă scurtă, alege răspunsul cel mai sigur și vezi un sfat practic.",
+  "antiScam.instructions1":
+    "Nu te grăbi. Citește toată situația.",
+  "antiScam.instructions2": "Alege răspunsul care ți se pare mai sigur.",
+  "antiScam.instructions3":
+    "Citește explicația și sfatul după fiecare alegere.",
+  "antiScam.fictionalNote":
+    "Toate situațiile, persoanele și organizațiile sunt fictive. Nu introduce date personale reale.",
+  "antiScam.start": "Începe învățarea",
+  "antiScam.progress": "Scenariul {current} din {total}",
+  "antiScam.progressLabel": "Progresul învățării",
+  "antiScam.situationLabel": "Situația",
+  "antiScam.answerHint": "Alege un răspuns.",
+  "antiScam.feedback.correctTitle":
+    "Acesta este răspunsul cel mai sigur.",
+  "antiScam.feedback.incorrectTitle":
+    "Această alegere poate fi riscantă.",
+  "antiScam.feedback.yourChoice": "Ai ales: {answer}",
+  "antiScam.feedback.correctChoice": "Răspunsul cel mai sigur: {answer}",
+  "antiScam.explanationTitle": "De ce contează",
+  "antiScam.adviceTitle": "Ce să faci",
+  "antiScam.next": "Scenariul următor",
+  "antiScam.seeRecap": "Vezi rezumatul",
+  "antiScam.recapTitle": "Exersarea s-a încheiat",
+  "antiScam.recapSubtitle":
+    "Ai terminat toate situațiile. Aceste idei te pot ajuta, dar nimeni nu poate garanta că orice înșelăciune va fi recunoscută.",
+  "antiScam.recapCount":
+    "{correct} din {total} răspunsuri au ales varianta cea mai sigură.",
+  "antiScam.principlesTitle": "Cinci idei de reținut",
+  "antiScam.principle1":
+    "Nu te grăbi când cineva îți cere să acționezi imediat.",
+  "antiScam.principle2":
+    "Nu împărtăși niciodată parole, coduri PIN sau coduri de verificare.",
+  "antiScam.principle3":
+    "Nu trimite bani doar pe baza unui mesaj neașteptat.",
+  "antiScam.principle4":
+    "Verifică cererile prin contacte oficiale sau cunoscute anterior.",
+  "antiScam.principle5":
+    "Cere ajutorul unei persoane de încredere dacă nu ești sigur.",
+  "antiScam.practiceAgain": "Exersează din nou",
+  "antiScam.backHome": "Înapoi la Modul senior",
 };
