@@ -4,8 +4,8 @@ Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JS
 
 > **Stare:** importul, lista și detaliul scanărilor sunt **reale**: parser-ul lui B, cele 15 reguli
 > oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
-> `most_dangerous` / `first_fix_code` sunt o alegere **provizorie** până la B6; `network` și `type` sunt încă `null`.
-> Compare, trace și notificările sunt încă mock (marcate *(mock)*; compare și trace au în plus `"mock": true`).
+> `most_dangerous`, `first_fix_code` și `type` vin din B6 (motorul lui B); `network` este încă `null`.
+> Compare (C5), notificările (C6) și preferințele sunt reale. Doar trace este încă mock (are `"mock": true`).
 > Guardrail-ul folosește `ScopeGuard` real, pe o rețea mock (`192.168.1.0/24`, SSID `RSH-12`).
 >
 > **Pentru UI cu date complete:** porniți cu profilul `dev`. Dacă istoricul e gol, se încarcă două scanări
@@ -107,25 +107,39 @@ Cele mai noi primele:
 - Ordinea e mereu aceeași: dispozitive după IP numeric; findings după IP, port, protocol, cod.
   Pentru lista „după risc” sortați în UI după `points`.
 - `most_dangerous` și `first_fix_code` vin din backend, nu se calculează în UI. Sunt `null` când nu există
-  niciun finding cu puncte (ex. doar `SSH_OPEN`). Alegerea provizorie (până la B6): dispozitivul cu cele mai
-  multe puncte pierdute; primul pas = finding-ul lui cu cele mai multe puncte.
+  niciun finding cu puncte (ex. doar `SSH_OPEN`). Regula este a motorului (B6, `engine/B6-POLICIES.md`):
+  dispozitivul cu cele mai multe puncte pierdute, apoi severitatea; primul pas = finding-ul lui cel mai grav.
+- `type` (B6): `router` | `printer` | `camera` | `phone` | `computer` | `unknown`. Este o presupunere
+  explicabilă (servicii + hostname), nu o identificare sigură.
 - `evidence_line` este `null` până la Scan Trace (C7).
 
 Răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
 altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
 Cât timp `status` este `running`, `devices` și `findings` sunt liste goale și `network_score` este `null`.
 
-### `GET /api/scans/{id}/compare/{other}` *(mock)*
+### `GET /api/scans/{id}/compare/{other}`
+
+`id` = înainte, `other` = după.
 
 ```json
-{ "before_scan_id": 1, "after_scan_id": 2, "score_before": 60, "score_after": 100, "score_delta": 40,
-  "devices_new": [], "devices_gone": [], "devices_possible_change": [],
-  "ports_opened": [], "ports_closed": [ { "ip": "…", "port": 23, "protocol": "tcp", "service": "telnet" } ],
-  "findings_resolved": [ { "ip": "…", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20 } ],
-  "findings_new": [] }
+{ "before_scan_id": 1, "after_scan_id": 2, "score_before": 60, "score_after": 65, "score_delta": 5, "score_trend": "up",
+  "devices_new": [ { "ip": "192.168.1.60", "hostname": null, "vendor": "HP", "mac_masked": "77:88:99:xx:xx:xx", "type": "printer" } ],
+  "devices_gone": [],
+  "devices_possible_change": [ { "ip": "…", "before": { "…": "…" }, "after": { "…": "…" } } ],
+  "ports_opened": [ { "ip": "192.168.1.30", "port": 3389, "protocol": "tcp", "service": "ms-wbt-server" } ],
+  "ports_closed": [ { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "service": "telnet" } ],
+  "findings_resolved": [ { "ip": "192.168.1.1", "port": 23, "protocol": "tcp", "code": "TELNET_OPEN", "severity": "high", "points": 20 } ],
+  "findings_new": [ { "ip": "192.168.1.30", "port": 3389, "protocol": "tcp", "code": "RDP_EXPOSED", "severity": "high", "points": 20 } ],
+  "findings_unverified": [] }
 ```
 
-`devices_possible_change`: același IP, dar vendor/hostname diferit (nu presupunem că e același dispozitiv).
+- `score_trend`: `up` | `down` | `same` (`null` dacă lipsește un scor).
+- `devices_possible_change`: același IP, dar hostname/vendor/MAC diferit (ambele valori prezente). Nu presupunem
+  că e același dispozitiv. O valoare lipsă nu e o schimbare.
+- Porturile (doar starea `open`) și findings rezolvate/noi se compară pentru dispozitivele prezente în ambele scanări.
+  Findings pe un dispozitiv nou sunt în `findings_new`.
+- `findings_unverified`: problemele unui dispozitiv **dispărut**. Nu le numim „rezolvate” (poate e doar oprit).
+- Erori: `400 SAME_SCAN`, `404 NOT_FOUND`, `409 SCAN_NOT_COMPLETE` (o scanare `running` sau `failed`).
 
 ### `GET /api/scans/{id}/trace` *(mock)*
 
@@ -141,23 +155,40 @@ Din `content/explanations.json` (E). Dacă textul lipsește: `"fallback": true` 
   "steps": ["…"], "references": ["…"], "fallback": false }
 ```
 
-### `GET /api/notifications` *(mock)* · `POST /api/notifications/{id}/read` → `204`
+### `GET /api/notifications[?unread_only=true]` · `POST /api/notifications/{id}/read` → `204`
+
+Cele mai noi primele. Generate automat după fiecare import.
 
 ```json
 [ { "id": 2, "scan_id": 1, "event_type": "HIGH_FINDING", "subject_key": "192.168.1.1|TELNET_OPEN|23|tcp",
     "severity": "high", "category": "risk", "read": false, "created_at": "…",
-    "message_ro": "…", "message_en": "…" } ]
+    "message_ro": "Risc mare pe 192.168.1.1: Serviciu Telnet accesibil (port 23/tcp).",
+    "message_en": "High risk on 192.168.1.1: Telnet service accessible (port 23/tcp)." } ]
 ```
 
-`event_type`: `SCORE_BELOW_THRESHOLD`, `NEW_DEVICE`, `NEW_PORT`, `HIGH_FINDING`, `FINDING_RESOLVED`.
+| `event_type` | `category` | `subject_key` | Când |
+|---|---|---|---|
+| `SCORE_BELOW_THRESHOLD` | `score` | `score` | scorul scanării e sub pragul **curent** din preferințe |
+| `HIGH_FINDING` | `risk` | `ip\|cod\|port\|protocol` | un finding `high` |
+| `NEW_DEVICE` | `inventory` | `ip` | față de scanarea anterioară comparabilă |
+| `NEW_PORT` | `inventory` | `ip\|port\|protocol` | față de scanarea anterioară comparabilă |
+| `FINDING_RESOLVED` | `progress` | `ip\|cod\|port\|protocol` | față de scanarea anterioară comparabilă |
 
-### `GET /api/preferences` · `PUT /api/preferences` *(în memorie până la C13)*
+- Scanarea anterioară comparabilă = cea mai recentă scanare reușită, din aceeași rețea și cu cel puțin un IP comun.
+  Două fișiere fără legătură nu se compară (altfel ar apărea zeci de „dispozitiv nou” false).
+- Aceeași scanare nu produce niciodată notificări duble.
+- Schimbarea pragului se vede imediat (filtrul se aplică la citire).
+- `POST …/read` pe un id inexistent: `404 NOT_FOUND`.
+
+### `GET /api/preferences` · `PUT /api/preferences`
+
+Salvate în SQLite; rămân după repornire și după `DELETE /api/history`.
 
 ```json
 { "notification_threshold": 70, "mode": "family", "language": "ro" }
 ```
 
-`PUT` acceptă câmpuri parțiale. `mode`: `family` | `enterprise`. `language`: `ro` | `en`.
+`PUT` acceptă câmpuri parțiale. `notification_threshold`: 0–100. `mode`: `family` | `enterprise`. `language`: `ro` | `en`.
 
 ### `DELETE /api/history?confirm=true` → `204` (șterge tot istoricul din SQLite)
 

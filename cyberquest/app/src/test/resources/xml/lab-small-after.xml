@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<nmaprun scanner="nmap" args="nmap -sV -oX lab-small-after.xml 192.168.1.0/24" start="1762527200" version="7.94">
+  <host>
+    <status state="up" reason="arp-response"/>
+    <address addr="192.168.1.1" addrtype="ipv4"/>
+    <address addr="AA:BB:CC:DD:EE:FF" addrtype="mac" vendor="TP-Link"/>
+    <hostnames><hostname name="&lt;b&gt;router&lt;/b&gt;-sufragerie-ăîșț" type="PTR"/></hostnames>
+    <ports>
+      <port protocol="tcp" portid="22"><state state="open" reason="syn-ack"/><service name="ssh" product="OpenSSH" version="8.9"/></port>
+      <port protocol="tcp" portid="23"><state state="closed" reason="reset"/><service name="telnet"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="arp-response"/>
+    <address addr="192.168.1.30" addrtype="ipv4"/>
+    <address addr="11-22-33-44-55-66" addrtype="mac" vendor="Dell"/>
+    <ports>
+      <port protocol="tcp" portid="445"><state state="open" reason="syn-ack"/><service name="microsoft-ds"/></port>
+      <port protocol="tcp" portid="3389"><state state="open" reason="syn-ack"/><service name="ms-wbt-server"/></port>
+      <port protocol="udp" portid="1900"><state state="open|filtered" reason="no-response"/><service name="upnp"/></port>
+    </ports>
+  </host>
+  <host>
+    <status state="up" reason="arp-response"/>
+    <address addr="192.168.1.60" addrtype="ipv4"/>
+    <address addr="77:88:99:AA:BB:CC" addrtype="mac" vendor="HP"/>
+    <ports>
+      <port protocol="tcp" portid="9100"><state state="open" reason="syn-ack"/><service name="jetdirect"/></port>
+    </ports>
+  </host>
+</nmaprun>

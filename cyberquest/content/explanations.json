@@ -1,24 +1,24 @@
 {
   "TELNET_OPEN": {
     "ro": {
-      "title": "Serviciu Telnet accesibil",
-      "explanation": "Dispozitivul permite conexiuni prin Telnet, un protocol care nu criptează comunicația. Datele transmise pot fi interceptate de cineva care are acces la trafic.",
+      "title": "Parole trimise fără protecție",
+      "explanation": "Scanarea a găsit o cale de a controla dispozitivul care, în mod obișnuit, trimite datele fără să le ascundă. Cineva care poate urmări datele trimise ar putea citi parolele.",
       "steps": [
-        "Accesează setările dispozitivului.",
-        "Dezactivează serviciul Telnet dacă nu este necesar.",
-        "Folosește SSH pentru administrare, dacă dispozitivul permite."
+        "Cere unui adult să verifice setările dispozitivului.",
+        "Opriți Telnet, opțiunea de control de la distanță fără protecția datelor, dacă nu este necesară.",
+        "Dacă aveți nevoie de control de la distanță, folosiți SSH, o variantă care ascunde datele trimise, dacă este disponibilă."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Telnet service accessible",
-      "explanation": "The device allows connections through Telnet, a protocol that does not encrypt communication. Transmitted data may be intercepted by someone with access to the traffic.",
+      "title": "Passwords sent without protection",
+      "explanation": "The scan found a way to control the device that normally sends data without hiding it. Someone who can watch the data being sent could read passwords.",
       "steps": [
-        "Open the device settings.",
-        "Disable Telnet if it is not needed.",
-        "Use SSH for administration if supported."
+        "Ask an adult to check the device settings.",
+        "Turn off Telnet, the remote-control option without data protection, if it is not needed.",
+        "If you need remote control, use SSH, an option that hides data being sent, when available."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
@@ -39,24 +39,26 @@
   },
   "RDP_EXPOSED": {
     "ro": {
-      "title": "Serviciu Remote Desktop accesibil",
-      "explanation": "Scanarea a găsit un serviciu deschis identificat ca ms-wbt-server, folosit pentru controlul unui calculator de la distanță. Accesul prea larg poate fi riscant, dar regula nu verifică parolele și nu dovedește că cineva s-a conectat fără permisiune.",
+      "title": "Cine îți poate controla calculatorul?",
+      "explanation": "Scanarea a găsit o funcție pentru controlul calculatorului de la distanță. Dacă nu este bine protejată, cineva ar putea încerca să o folosească fără permisiune.",
       "steps": [
-        "Dezactivează Remote Desktop dacă nu este necesar.",
-        "Permite accesul doar de pe dispozitive și din rețele de încredere.",
-        "Folosește parole puternice și autentificare multifactor, dacă este disponibilă."
+        "Cere unui adult să verifice setările de control de la distanță.",
+        "Opriți funcția dacă nu o folosiți.",
+        "Permiteți accesul doar persoanelor și dispozitivelor de încredere.",
+        "Alegeți o parolă lungă și unică și activați confirmarea suplimentară a conectării, dacă există."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible Remote Desktop service",
-      "explanation": "The scan found an open service identified as ms-wbt-server, used to control a computer remotely. Broad access can be risky, but the rule does not check passwords or prove that anyone connected without permission.",
+      "title": "Who can control your computer?",
+      "explanation": "The scan found a feature for controlling the computer remotely. If it is not well protected, someone could try to use it without permission.",
       "steps": [
-        "Disable Remote Desktop if it is not needed.",
-        "Allow access only from trusted devices and networks.",
-        "Use strong passwords and multi-factor authentication when available."
+        "Ask an adult to check the remote-control settings.",
+        "Turn the feature off if you do not use it.",
+        "Allow access only to trusted people and devices.",
+        "Choose a long, unique password and enable an extra sign-in check when available."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -77,24 +79,26 @@
   },
   "VNC_EXPOSED": {
     "ro": {
-      "title": "Serviciu VNC accesibil",
-      "explanation": "Scanarea a găsit un serviciu VNC deschis, care poate permite controlul unui ecran de la distanță. Regula nu verifică autentificarea sau criptarea, deci arată un posibil risc dacă accesul nu este bine protejat.",
+      "title": "Acces la ecran de la distanță",
+      "explanation": "Scanarea a găsit o funcție pentru a vedea și controla ecranul de pe alt dispozitiv. Dacă accesul nu este bine protejat, cineva ar putea vedea sau schimba lucruri fără permisiune.",
       "steps": [
-        "Oprește VNC dacă nu îl folosești.",
-        "Restricționează accesul la utilizatorii și rețelele de încredere.",
-        "Activează autentificarea și criptarea, dacă sunt disponibile."
+        "Verifică împreună cu un adult dacă folosiți controlul ecranului de la distanță.",
+        "Opriți funcția dacă nu este necesară.",
+        "Dacă o păstrați, cereți o parolă și permiteți accesul doar persoanelor de încredere.",
+        "Activați protejarea datelor trimise, dacă această opțiune există."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible VNC service",
-      "explanation": "The scan found an open VNC service, which can allow remote control of a screen. The rule does not check authentication or encryption, so it shows a potential risk if access is not well protected.",
+      "title": "Remote access to the screen",
+      "explanation": "The scan found a feature for viewing and controlling the screen from another device. If access is not well protected, someone could view or change things without permission.",
       "steps": [
-        "Turn off VNC if you do not use it.",
-        "Restrict access to trusted users and networks.",
-        "Enable authentication and encryption when available."
+        "Check with an adult whether you use remote screen control.",
+        "Turn the feature off if it is not needed.",
+        "If you keep it, require a password and allow only trusted people to connect.",
+        "Enable protection for data being sent if that option is available."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -115,26 +119,26 @@
   },
   "DB_EXPOSED": {
     "ro": {
-      "title": "Serviciu de bază de date accesibil",
-      "explanation": "Scanarea a găsit un serviciu deschis identificat ca MySQL, PostgreSQL, Redis sau MongoDB, folosit pentru stocarea datelor. Regula nu verifică accesul la date sau parolele, dar accesul prea larg poate pune datele în pericol.",
+      "title": "Cine poate ajunge la date?",
+      "explanation": "Scanarea a găsit un program care păstrează date și acceptă legături de la alte dispozitive. Dacă accesul este prea larg, datele ar putea fi citite sau schimbate fără permisiune.",
       "steps": [
-        "Verifică dacă baza de date trebuie să accepte conexiuni din rețea.",
-        "Permite accesul doar aplicațiilor și dispozitivelor care au nevoie de el.",
-        "Activează autentificarea și conexiunile criptate, dacă sunt disponibile.",
-        "Actualizează software-ul bazei de date."
+        "Roagă un adult care se ocupă de program să verifice cine are nevoie de acces.",
+        "Permiteți accesul doar programelor și dispozitivelor care au nevoie de el.",
+        "Cereți o parolă pentru conectare și activați protejarea datelor trimise, dacă este disponibilă.",
+        "Instalați actualizările oferite de producător."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible database service",
-      "explanation": "The scan found an open service identified as MySQL, PostgreSQL, Redis, or MongoDB, used to store data. The rule does not check data access or passwords, but overly broad access may put data at risk.",
+      "title": "Who can reach the data?",
+      "explanation": "The scan found a program that stores data and accepts connections from other devices. If access is too broad, the data could be read or changed without permission.",
       "steps": [
-        "Check whether the database needs to accept network connections.",
-        "Allow access only to applications and devices that need it.",
-        "Enable authentication and encrypted connections when available.",
-        "Update the database software."
+        "Ask an adult who manages the program to check who needs access.",
+        "Allow only the programs and devices that need it to connect.",
+        "Require a password to connect and enable protection for data being sent when available.",
+        "Install updates provided by the maker."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -155,26 +159,26 @@
   },
   "CAMERA_STREAM_EXPOSED": {
     "ro": {
-      "title": "Serviciu de streaming RTSP accesibil",
-      "explanation": "Scanarea a găsit un serviciu RTSP deschis, folosit adesea pentru transmisii audio sau video de la camere. Regula nu confirmă că dispozitivul este o cameră sau că imaginile pot fi văzute fără parolă, dar accesul la transmisii merită verificat.",
+      "title": "Cine poate vedea imaginile?",
+      "explanation": "Scanarea a găsit o funcție folosită adesea pentru a trimite imagini sau sunet în direct. Dacă este folosită de o cameră, merită verificat cine poate urmări imaginile.",
       "steps": [
-        "Oprește RTSP dacă nu este necesar.",
-        "Limitează accesul la transmisii la dispozitive și rețele de încredere.",
-        "Activează autentificarea cu o parolă unică și puternică.",
-        "Instalează actualizările oferite de producător."
+        "Cere unui adult să verifice ce dispozitiv trimite imagini sau sunet.",
+        "Opriți transmiterea în direct dacă nu o folosiți.",
+        "Permiteți vizionarea doar persoanelor și dispozitivelor de încredere.",
+        "Cereți o parolă lungă și unică pentru acces, dacă această opțiune există."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible RTSP streaming service",
-      "explanation": "The scan found an open RTSP service, often used for audio or video streams from cameras. The rule does not confirm that the device is a camera or that images can be viewed without a password, but stream access should be reviewed.",
+      "title": "Who can see the pictures?",
+      "explanation": "The scan found a feature often used to send live pictures or sound. If a camera uses it, it is worth checking who can watch the pictures.",
       "steps": [
-        "Turn off RTSP if it is not needed.",
-        "Limit stream access to trusted devices and networks.",
-        "Enable authentication with a unique, strong password.",
-        "Install updates provided by the vendor."
+        "Ask an adult to check which device sends pictures or sound.",
+        "Turn off live streaming if you do not use it.",
+        "Allow viewing only by trusted people and devices.",
+        "Require a long, unique password for access when that option is available."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -195,26 +199,26 @@
   },
   "OUTDATED_SERVICE": {
     "ro": {
-      "title": "Versiune veche de serviciu raportată",
-      "explanation": "Pe un port deschis, produsul și versiunea raportate corespund listei regulii: exact vsftpd 2.3.4, familiile OpenSSH până la 7.3 inclusiv, Apache httpd până la 2.2 inclusiv, Microsoft IIS până la 7.5 inclusiv sau Samba cu versiunea majoră cel mult 3. Aceasta indică software posibil învechit, dar nu confirmă o vulnerabilitate anume, deoarece informațiile raportate pot fi incomplete sau pot exista remedieri instalate de furnizor.",
+      "title": "Un program care merită verificat",
+      "explanation": "Scanarea a găsit un program care pare să fie o versiune veche. Este posibil să aibă probleme de siguranță pe care actualizările le pot rezolva.",
       "steps": [
-        "Confirmă produsul, versiunea și actualizările instalate în setările dispozitivului.",
-        "Fă o copie de siguranță a configurației și datelor importante.",
-        "Instalează o versiune suportată, recomandată de producător.",
-        "Dacă actualizarea nu este posibilă, limitează accesul și planifică înlocuirea serviciului."
+        "Cere unui adult să verifice versiunea programului și actualizările deja instalate.",
+        "Salvați o copie a datelor importante înainte de actualizare.",
+        "Instalați actualizările recomandate de producător, din sursa lui oficială.",
+        "Dacă programul nu mai primește actualizări, cereți ajutor pentru a-l înlocui sau a-i limita accesul."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I5 Use of Insecure or Outdated Components — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Old service version reported",
-      "explanation": "On an open port, the reported product and version match the rule's list: exactly vsftpd 2.3.4, OpenSSH release families up to and including 7.3, Apache httpd up to and including 2.2, Microsoft IIS up to and including 7.5, or Samba with a major version of 3 or lower. This indicates potentially outdated software but does not confirm a specific vulnerability, because reported details may be incomplete or vendor fixes may already be installed.",
+      "title": "A program worth checking",
+      "explanation": "The scan found a program that appears to be an old version. It may have security problems that updates can fix.",
       "steps": [
-        "Confirm the product, version, and installed updates in the device settings.",
-        "Back up the configuration and important data.",
-        "Install a supported version recommended by the vendor.",
-        "If an update is not possible, restrict access and plan to replace the service."
+        "Ask an adult to check the program version and updates already installed.",
+        "Save a copy of important data before updating.",
+        "Install updates recommended by the maker from its official source.",
+        "If the program no longer receives updates, ask for help replacing it or limiting access."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I5 Use of Insecure or Outdated Components — https://owasp.org/www-project-internet-of-things/"
@@ -235,24 +239,26 @@
   },
   "FTP_CLEARTEXT": {
     "ro": {
-      "title": "Serviciu FTP accesibil",
-      "explanation": "Scanarea a găsit un serviciu FTP deschis, iar FTP obișnuit transmite parolele și fișierele fără criptare, astfel încât cineva care vede traficul le-ar putea citi. Regula verifică doar numele serviciului și starea deschisă, deci nu confirmă dacă este disponibilă sau folosită protecția TLS.",
+      "title": "Fișiere trimise cu grijă",
+      "explanation": "Scanarea a găsit o funcție de transfer de fișiere care poate trimite parolele și fișierele fără protecție. Dacă datele nu sunt ascunse în timpul trimiterii, cineva care le poate urmări le-ar putea citi.",
       "steps": [
-        "Oprește FTP dacă nu este necesar.",
-        "Folosește SFTP sau FTPS configurat să impună criptarea, dacă dispozitivul permite.",
-        "Restricționează accesul la utilizatorii și rețelele de încredere."
+        "Cere unui adult să verifice cum sunt trimise fișierele.",
+        "Opriți funcția dacă nu o folosiți.",
+        "Alegeți o metodă de transfer care ascunde datele trimise și cereți ca această protecție să fie obligatorie.",
+        "Permiteți transferul doar persoanelor și dispozitivelor de încredere."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible FTP service",
-      "explanation": "The scan found an open FTP service, and regular FTP sends passwords and files without encryption, so someone who can see the traffic could read them. The rule checks only the service name and open state, so it does not confirm whether TLS protection is available or used.",
+      "title": "Send files with care",
+      "explanation": "The scan found a file-transfer feature that may send passwords and files without protection. If the data is not hidden while being sent, someone who can watch it could read it.",
       "steps": [
-        "Turn off FTP if it is not needed.",
-        "Use SFTP or FTPS configured to require encryption if the device supports it.",
-        "Restrict access to trusted users and networks."
+        "Ask an adult to check how files are sent.",
+        "Turn the feature off if you do not use it.",
+        "Choose a transfer method that hides data being sent and require that protection.",
+        "Allow transfers only for trusted people and devices."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
@@ -273,24 +279,26 @@
   },
   "HTTP_ADMIN_CLEARTEXT": {
     "ro": {
-      "title": "Posibilă pagină de administrare prin HTTP",
-      "explanation": "Scanarea a găsit un serviciu HTTP deschis, fără tunel marcat SSL sau TLS, al cărui titlu conține login, admin, config, setup, router sau settings. Acest indiciu sugerează o pagină de autentificare sau configurare, unde datele pot circula necriptat, dar nu confirmă funcția paginii sau o vulnerabilitate exploatată.",
+      "title": "Parola pe pagina de setări",
+      "explanation": "Scanarea a găsit o pagină care pare să fie pentru conectare sau setări. Este posibil ca parolele introduse acolo să fie trimise fără protecție.",
       "steps": [
-        "Verifică dacă pagina este folosită pentru autentificare sau administrare.",
-        "Activează HTTPS și folosește adresa HTTPS înainte de a introduce parole.",
-        "Limitează accesul la pagina de administrare la rețelele de încredere."
+        "Arată pagina unui adult care se ocupă de dispozitiv înainte să introduci o parolă.",
+        "Cere-i să verifice dacă pagina este pentru conectare sau setări.",
+        "Activați și folosiți HTTPS, varianta de conectare la pagină care ascunde datele trimise, dacă este disponibilă.",
+        "Permiteți accesul la setări doar persoanelor și dispozitivelor de încredere."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Possible administration page over HTTP",
-      "explanation": "The scan found an open HTTP service with no tunnel marked SSL or TLS and a page title containing login, admin, config, setup, router, or settings. This suggests a sign-in or configuration page where data may travel without encryption, but it does not confirm the page's purpose or an exploited vulnerability.",
+      "title": "Passwords on the settings page",
+      "explanation": "The scan found a page that appears to be for signing in or changing settings. Passwords entered there may be sent without protection.",
       "steps": [
-        "Check whether the page is used for signing in or administration.",
-        "Enable HTTPS and use the HTTPS address before entering passwords.",
-        "Limit access to the administration page to trusted networks."
+        "Show the page to an adult who manages the device before entering a password.",
+        "Ask them to check whether it is a sign-in or settings page.",
+        "Enable and use HTTPS, the way to connect to a page that hides data being sent, when available.",
+        "Allow access to settings only for trusted people and devices."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
@@ -311,26 +319,26 @@
   },
   "SMB_EXPOSED": {
     "ro": {
-      "title": "Serviciu de partajare SMB accesibil",
-      "explanation": "Scanarea a găsit un serviciu deschis identificat ca microsoft-ds sau netbios-ssn, asociat de obicei cu partajarea fișierelor și imprimantelor. Regula nu verifică versiunile SMB sau permisiunile, dar accesul prea larg poate permite folosirea unor resurse de către persoane neautorizate.",
+      "title": "Fișiere împărțite cu grijă",
+      "explanation": "Scanarea a găsit o funcție folosită de obicei pentru a împărți fișiere sau imprimante cu alte dispozitive. Dacă accesul este prea larg, cineva ar putea folosi aceste lucruri fără permisiune.",
       "steps": [
-        "Dezactivează partajarea dacă nu este necesară.",
-        "Restricționează accesul la rețelele și utilizatorii care au nevoie de el.",
-        "Verifică permisiunile folderelor partajate și elimină accesul inutil.",
-        "Actualizează sistemul și dezactivează versiunile vechi de SMB, dacă este posibil."
+        "Verifică împreună cu un adult ce fișiere și imprimante sunt oferite altor dispozitive.",
+        "Opriți împărțirea lucrurilor pe care nu vreți să le oferiți altora.",
+        "Alegeți cine poate vedea fișierele și cine le poate schimba.",
+        "Instalați actualizările disponibile pentru dispozitiv."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible SMB sharing service",
-      "explanation": "The scan found an open service identified as microsoft-ds or netbios-ssn, usually associated with sharing files and printers. The rule does not check SMB versions or permissions, but broad access may allow unauthorized people to use resources.",
+      "title": "Share files with care",
+      "explanation": "The scan found a feature usually used to share files or printers with other devices. If access is too broad, someone could use them without permission.",
       "steps": [
-        "Disable sharing if it is not needed.",
-        "Restrict access to networks and users that need it.",
-        "Review shared-folder permissions and remove unnecessary access.",
-        "Update the system and disable old SMB versions when possible."
+        "Check with an adult which files and printers are shared with other devices.",
+        "Stop sharing things you do not want others to use.",
+        "Choose who can view files and who can change them.",
+        "Install available updates for the device."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -351,26 +359,28 @@
   },
   "MQTT_EXPOSED": {
     "ro": {
-      "title": "Serviciu MQTT accesibil",
-      "explanation": "Scanarea a găsit un serviciu MQTT deschis, folosit de dispozitive pentru schimbul de mesaje. Regula nu testează autentificarea, criptarea sau permisiunile, dar setările slabe ar putea permite citirea sau trimiterea unor mesaje fără autorizare.",
+      "title": "Mesaje între dispozitive",
+      "explanation": "Scanarea a găsit o funcție prin care dispozitivele își trimit mesaje. Dacă accesul nu este bine protejat, cineva ar putea citi sau trimite mesaje fără permisiune.",
       "steps": [
-        "Oprește MQTT dacă nu este necesar.",
-        "Activează autentificarea și acordă fiecărui dispozitiv doar permisiunile necesare.",
-        "Limitează accesul la rețelele de încredere.",
-        "Activează criptarea TLS, dacă este disponibilă."
+        "Cere unui adult să verifice dacă dispozitivele folosesc această funcție.",
+        "Opriți-o dacă nu este necesară.",
+        "Permiteți conectarea doar dispozitivelor cunoscute, cu o parolă sau altă verificare de acces.",
+        "Limitați mesajele pe care fiecare dispozitiv le poate citi sau trimite.",
+        "Activați protejarea datelor trimise, dacă această opțiune există."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible MQTT service",
-      "explanation": "The scan found an open MQTT service, used by devices to exchange messages. The rule does not test authentication, encryption, or permissions, but weak settings could allow messages to be read or sent without authorization.",
+      "title": "Messages between devices",
+      "explanation": "The scan found a feature that devices use to exchange messages. If access is not well protected, someone could read or send messages without permission.",
       "steps": [
-        "Turn off MQTT if it is not needed.",
-        "Enable authentication and give each device only the permissions it needs.",
-        "Limit access to trusted networks.",
-        "Enable TLS encryption when available."
+        "Ask an adult to check whether your devices use this feature.",
+        "Turn it off if it is not needed.",
+        "Allow only known devices to connect, using a password or another access check.",
+        "Limit which messages each device can read or send.",
+        "Enable protection for data being sent when available."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -391,26 +401,26 @@
   },
   "UPNP_EXPOSED": {
     "ro": {
-      "title": "Serviciu UPnP accesibil prin UDP",
-      "explanation": "Scanarea a găsit un serviciu UPnP deschis prin UDP, folosit pentru descoperirea și configurarea automată a dispozitivelor. Aceasta nu dovedește că routerul a deschis accesul din internet, dar serviciul poate crea riscuri dacă este disponibil unor dispozitive care nu sunt de încredere.",
+      "title": "Dispozitive care se conectează automat",
+      "explanation": "Scanarea a găsit o funcție care ajută dispozitivele să se găsească și să se configureze automat. Dacă este disponibilă unor dispozitive necunoscute, acestea ar putea încerca schimbări nedorite.",
       "steps": [
-        "Dezactivează UPnP dacă dispozitivele tale nu au nevoie de el.",
-        "Permite accesul numai din rețeaua locală de încredere.",
-        "Verifică regulile de acces create automat în router și elimină-le pe cele inutile.",
-        "Actualizează software-ul routerului sau dispozitivului."
+        "Cere unui adult să verifice UPnP, funcția de găsire și configurare automată a dispozitivelor.",
+        "Opriți funcția dacă nu este necesară.",
+        "Dacă o păstrați, permiteți folosirea ei doar în rețeaua de acasă, de către dispozitive de încredere.",
+        "Verificați împreună legăturile permise automat de router, aparatul care conectează dispozitivele la rețea, și eliminați-le pe cele inutile."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible UPnP service over UDP",
-      "explanation": "The scan found an open UPnP service over UDP, used to discover and configure devices automatically. This does not prove that the router has opened access from the internet, but the service may create risks if it is available to untrusted devices.",
+      "title": "Devices that connect automatically",
+      "explanation": "The scan found a feature that helps devices find and set up each other automatically. If unknown devices can reach it, they could try to make unwanted changes.",
       "steps": [
-        "Disable UPnP if your devices do not need it.",
-        "Allow access only from the trusted local network.",
-        "Review access rules created automatically on the router and remove unnecessary ones.",
-        "Update the router or device software."
+        "Ask an adult to check UPnP, the feature for finding and setting up devices automatically.",
+        "Turn the feature off if it is not needed.",
+        "If you keep it, allow it only on your home network for trusted devices.",
+        "Review connections allowed automatically by the router, the box that connects devices to the network, and remove unnecessary ones."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -431,26 +441,28 @@
   },
   "SNMP_EXPOSED": {
     "ro": {
-      "title": "Serviciu SNMP accesibil prin UDP",
-      "explanation": "Scanarea a găsit un serviciu SNMP deschis prin UDP, folosit pentru monitorizarea și administrarea dispozitivelor. Regula nu verifică versiunea sau datele de autentificare, dar setările slabe pot dezvălui informații ori permite modificări nedorite.",
+      "title": "Cine poate verifica dispozitivul?",
+      "explanation": "Scanarea a găsit o funcție pentru verificarea stării dispozitivului și, uneori, schimbarea setărilor lui. Dacă accesul nu este bine protejat, cineva ar putea afla informații sau încerca schimbări fără permisiune.",
       "steps": [
-        "Oprește SNMP dacă nu este folosit.",
-        "Permite accesul doar sistemelor de monitorizare autorizate.",
-        "Folosește SNMPv3 cu autentificare și criptare, dacă este disponibil.",
-        "Înlocuiește valorile implicite de acces și permite doar citirea datelor dacă modificările nu sunt necesare."
+        "Cere unui adult să verifice dacă folosiți această funcție de verificare a dispozitivului.",
+        "Opriți-o dacă nu este necesară.",
+        "Dacă o păstrați, permiteți accesul doar programelor de încredere care au nevoie de ea.",
+        "Cereți ajutor pentru a activa verificarea accesului și protejarea datelor trimise, dacă sunt disponibile.",
+        "Permiteți doar citirea informațiilor dacă nu este nevoie de schimbarea setărilor."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible SNMP service over UDP",
-      "explanation": "The scan found an open SNMP service over UDP, used to monitor and manage devices. The rule does not check the version or credentials, but weak settings may reveal information or allow unwanted changes.",
+      "title": "Who can check the device?",
+      "explanation": "The scan found a feature for checking the device's status and sometimes changing its settings. If access is not well protected, someone could learn information or try changes without permission.",
       "steps": [
-        "Turn off SNMP if it is not used.",
-        "Allow access only to authorized monitoring systems.",
-        "Use SNMPv3 with authentication and encryption when available.",
-        "Replace default access credentials and allow read-only access when changes are not needed."
+        "Ask an adult to check whether you use this device-checking feature.",
+        "Turn it off if it is not needed.",
+        "If you keep it, allow only trusted programs that need it to connect.",
+        "Ask for help enabling access checks and protection for data being sent when available.",
+        "Allow only reading information if changing settings is not needed."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -471,26 +483,26 @@
   },
   "PRINTER_RAW_EXPOSED": {
     "ro": {
-      "title": "Serviciu de imprimare JetDirect accesibil",
-      "explanation": "Scanarea a găsit un serviciu JetDirect deschis, folosit de obicei pentru trimiterea directă a lucrărilor către o imprimantă. Regula nu verifică protecțiile imprimantei, dar accesul prea larg poate permite tipăriri nedorite.",
+      "title": "Cine poate trimite la imprimantă?",
+      "explanation": "Scanarea a găsit o funcție folosită de obicei pentru a trimite fișiere direct la o imprimantă. Dacă accesul este prea larg, cineva ar putea trimite lucrări pe care nu le dorești.",
       "steps": [
-        "Dezactivează JetDirect dacă nu este necesar.",
-        "Permite accesul doar dispozitivelor sau serverelor care trebuie să imprime.",
-        "Folosește imprimare cu autentificare și criptare, dacă este disponibilă.",
-        "Actualizează software-ul imprimantei."
+        "Verifică împreună cu un adult dacă folosiți imprimarea directă.",
+        "Opriți funcția dacă nu este necesară.",
+        "Permiteți imprimarea doar de pe dispozitive cunoscute.",
+        "Instalați actualizările oferite de producătorul imprimantei."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Accessible JetDirect printing service",
-      "explanation": "The scan found an open JetDirect service, usually used to send jobs directly to a printer. The rule does not check the printer's protections, but broad access may allow unwanted printing.",
+      "title": "Who can send things to the printer?",
+      "explanation": "The scan found a feature usually used to send files directly to a printer. If access is too broad, someone could send unwanted print jobs.",
       "steps": [
-        "Disable JetDirect if it is not needed.",
-        "Allow access only from devices or servers that need to print.",
-        "Use printing with authentication and encryption when available.",
-        "Update the printer software."
+        "Check with an adult whether you use direct printing.",
+        "Turn the feature off if it is not needed.",
+        "Allow printing only from known devices.",
+        "Install updates provided by the printer's maker."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I2 Insecure Network Services — https://owasp.org/www-project-internet-of-things/"
@@ -511,26 +523,26 @@
   },
   "UNKNOWN_DEVICE": {
     "ro": {
-      "title": "Dispozitiv neidentificat",
-      "explanation": "Dispozitivul are cel puțin un port deschis, dar scanarea nu a raportat nici numele gazdei, nici producătorul asociat adresei MAC. Lipsa acestor informații nu arată că dispozitivul este periculos sau că a fost compromis.",
+      "title": "Un dispozitiv de recunoscut",
+      "explanation": "Scanarea a găsit un dispozitiv care acceptă legături, dar nu a aflat numele sau producătorul lui. Merită să verifici cui îi aparține, fără să presupui că este periculos.",
       "steps": [
-        "Compară dispozitivul cu lista echipamentelor cunoscute.",
-        "Verifică lista dispozitivelor conectate din router, împreună cu proprietarul rețelei.",
-        "Cere ajutorul administratorului dacă dispozitivul rămâne necunoscut.",
-        "Adaugă un nume clar în inventar după identificare."
+        "Întreabă familia dacă recunoaște dispozitivul.",
+        "Verificați împreună lista dispozitivelor conectate din setările rețelei.",
+        "Cereți ajutorul persoanei care se ocupă de rețea dacă dispozitivul rămâne necunoscut.",
+        "După identificare, notați ce dispozitiv este și cui îi aparține."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I8 Lack of Device Management — https://owasp.org/www-project-internet-of-things/"
       ]
     },
     "en": {
-      "title": "Unidentified device",
-      "explanation": "The device has at least one open port, but the scan reported neither a hostname nor a vendor associated with its MAC address. Missing identification does not show that the device is dangerous or has been compromised.",
+      "title": "A device to identify",
+      "explanation": "The scan found a device that accepts connections but could not learn its name or maker. It is worth checking who owns it without assuming it is dangerous.",
       "steps": [
-        "Compare the device with the list of known equipment.",
-        "Review the router's connected-device list with the network owner.",
-        "Ask the administrator for help if the device remains unknown.",
-        "Add a clear name to the inventory after identifying it."
+        "Ask your family whether they recognize the device.",
+        "Review the list of connected devices together in the network settings.",
+        "Ask the person who manages the network for help if the device remains unknown.",
+        "Once identified, write down what the device is and who owns it."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I8 Lack of Device Management — https://owasp.org/www-project-internet-of-things/"
@@ -551,24 +563,26 @@
   },
   "SSH_OPEN": {
     "ro": {
-      "title": "Serviciu SSH accesibil",
-      "explanation": "Scanarea a găsit un serviciu SSH deschis, folosit pentru administrare de la distanță prin conexiuni criptate. Aceasta este o constatare informativă, iar regula nu confirmă o vulnerabilitate și nu verifică parolele sau configurația serviciului.",
+      "title": "O legătură pentru ajutor de la distanță",
+      "explanation": "Scanarea a găsit o funcție pentru controlul dispozitivului de la distanță care ascunde datele trimise. Prezența ei nu arată o problemă în sine, dar merită verificat cine are acces.",
       "steps": [
-        "Păstrează SSH activ doar dacă este necesar.",
-        "Limitează accesul la utilizatorii și rețelele de încredere.",
-        "Folosește chei SSH sau parole puternice și dezactivează conturile nefolosite.",
-        "Menține serviciul actualizat."
+        "Cere unui adult să verifice dacă aveți nevoie de această funcție de control de la distanță.",
+        "Opriți-o dacă nu o folosiți.",
+        "Permiteți accesul doar persoanelor și dispozitivelor de încredere.",
+        "Folosiți parole lungi și unice și eliminați conturile nefolosite.",
+        "Instalați actualizările disponibile pentru această funcție."
       ],
       "references": []
     },
     "en": {
-      "title": "Accessible SSH service",
-      "explanation": "The scan found an open SSH service, used for remote administration over encrypted connections. This is an informational finding, and the rule neither confirms a vulnerability nor checks passwords or service settings.",
+      "title": "A connection for remote help",
+      "explanation": "The scan found a remote-control feature that hides data being sent. Its presence does not show a problem by itself, but it is worth checking who has access.",
       "steps": [
-        "Keep SSH enabled only if it is needed.",
-        "Limit access to trusted users and networks.",
-        "Use SSH keys or strong passwords and disable unused accounts.",
-        "Keep the service updated."
+        "Ask an adult to check whether you need this remote-control feature.",
+        "Turn it off if you do not use it.",
+        "Allow access only to trusted people and devices.",
+        "Use long, unique passwords and remove unused accounts.",
+        "Install available updates for this feature."
       ],
       "references": []
     },

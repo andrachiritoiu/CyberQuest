@@ -208,9 +208,9 @@ public final class B7RobustnessTest {
         equal(70, NetworkScorer.score(devices));
         Path output = root.resolve("reports");
         new OfficialCsvExporter().write(List.of(new BatchAnalyzer.Result("synthetic.xml", devices, 70, null)), output);
-        equal("file,ip,port,finding_code,severity\r\n"
-                + "synthetic.xml,192.0.2.1,2121,FTP_CLEARTEXT,medium\r\n"
-                + "synthetic.xml,192.0.2.1,2121,OUTDATED_SERVICE,high\r\n", Files.readString(output.resolve("findings.csv")));
+        equal("file,ip,port,finding_code,severity\n"
+                + "synthetic.xml,192.0.2.1,2121,FTP_CLEARTEXT,medium\n"
+                + "synthetic.xml,192.0.2.1,2121,OUTDATED_SERVICE,high\n", Files.readString(output.resolve("findings.csv")));
     }
 
     private static void manyFindings(Path root) throws Exception {
@@ -245,7 +245,7 @@ public final class B7RobustnessTest {
         var results = new BatchAnalyzer().analyze(input);
         Path output = root.resolve("reports");
         new OfficialCsvExporter().write(results, output);
-        equal("file,network_score\r\na.xml,80\r\nb.xml,ERROR\r\nc.xml,ERROR\r\nd.xml,100\r\n",
+        equal("file,network_score\na.xml,80\nb.xml,ERROR\nc.xml,ERROR\nd.xml,100\n",
                 Files.readString(output.resolve("scores.csv")));
         equal(1, results.stream().flatMap(r -> r.devices().stream()).mapToInt(d -> d.findings().size()).sum());
         byte[] before = Files.readAllBytes(output.resolve("findings.csv"));
@@ -282,8 +282,8 @@ public final class B7RobustnessTest {
             var devices = analyzed(root, scan(host("192.0.2.1", "known", port(22, "tcp", "open", "ssh"))));
             new OfficialCsvExporter().write(List.of(new BatchAnalyzer.Result(filename, devices, 100, null)), output);
             String escaped = filename.equals("șpecial.xml") ? filename : "\"" + filename.replace("\"", "\"\"") + "\"";
-            equal("file,network_score\r\n" + escaped + ",100\r\n", Files.readString(output.resolve("scores.csv")));
-            equal("file,ip,port,finding_code,severity\r\n" + escaped + ",192.0.2.1,22,SSH_OPEN,info\r\n",
+            equal("file,network_score\n" + escaped + ",100\n", Files.readString(output.resolve("scores.csv")));
+            equal("file,ip,port,finding_code,severity\n" + escaped + ",192.0.2.1,22,SSH_OPEN,info\n",
                     Files.readString(output.resolve("findings.csv")));
         }
     }
@@ -313,7 +313,11 @@ public final class B7RobustnessTest {
         Path target = root.resolve("target.xml");
         Files.writeString(target, "<nmaprun/>");
         Path link = root.resolve("link.xml");
-        Files.createSymbolicLink(link, target);
+        try {
+            Files.createSymbolicLink(link, target);
+        } catch (UnsupportedOperationException | java.nio.file.FileSystemException e) {
+            throw new Skip("symlink-uri indisponibile pe acest sistem");
+        }
         equal(List.of(), new NmapXmlParser().parse(link));
         expectParseError(root);
     }
@@ -335,7 +339,7 @@ public final class B7RobustnessTest {
                 throw new AssertionError("XML-named pipe blocked the batch");
             }
             equal(0, child.exitValue());
-            equal("file,network_score\r\na-pipe.xml,ERROR\r\nz-good.xml,100\r\n",
+            equal("file,network_score\na-pipe.xml,ERROR\nz-good.xml,100\n",
                     Files.readString(root.resolve("reports/scores.csv")));
         } finally {
             if (child.isAlive()) {
@@ -404,12 +408,21 @@ public final class B7RobustnessTest {
             test.run(root);
             passed++;
             System.out.println("PASS: " + name);
+        } catch (Skip skip) {
+            skipped++;
+            System.out.println("SKIP: " + name + " (" + skip.getMessage() + ")");
         } finally {
             try (var entries = Files.walk(root)) {
                 for (Path path : entries.sorted(Comparator.reverseOrder()).toList()) {
                     Files.delete(path);
                 }
             }
+        }
+    }
+
+    private static final class Skip extends RuntimeException {
+        Skip(String message) {
+            super(message);
         }
     }
 

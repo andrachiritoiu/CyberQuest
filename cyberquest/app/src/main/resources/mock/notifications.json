@@ -1,8 +1,0 @@
-[
-  { "id": 3, "scan_id": 2, "event_type": "FINDING_RESOLVED", "subject_key": "192.168.1.1|TELNET_OPEN|23|tcp", "severity": "high", "category": "progress", "read": false, "created_at": "2026-11-07T12:00:01Z",
-    "message_ro": "Telnet pe 192.168.1.1 a fost închis. Bravo!", "message_en": "Telnet on 192.168.1.1 was closed. Well done!" },
-  { "id": 2, "scan_id": 1, "event_type": "HIGH_FINDING", "subject_key": "192.168.1.1|TELNET_OPEN|23|tcp", "severity": "high", "category": "risk", "read": false, "created_at": "2026-11-07T10:00:01Z",
-    "message_ro": "Routerul 192.168.1.1 are Telnet deschis (risc mare).", "message_en": "Router 192.168.1.1 has Telnet open (high risk)." },
-  { "id": 1, "scan_id": 1, "event_type": "SCORE_BELOW_THRESHOLD", "subject_key": "score", "severity": "medium", "category": "score", "read": true, "created_at": "2026-11-07T10:00:01Z",
-    "message_ro": "Scorul rețelei este 60, sub pragul tău de 70.", "message_en": "Network score is 60, below your threshold of 70." }
-]
