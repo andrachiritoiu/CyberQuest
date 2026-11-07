@@ -1,4 +1,6 @@
-import { Building2, Menu, Users } from "lucide-react";
+import { Building2, Menu, Users, LogOut } from "lucide-react";
+import { useState } from "react";
+import { useAuth } from "../../auth/AuthContext";
 import { useLocation } from "react-router-dom";
 import { getPageTitleKey } from "../../config/navigation";
 import { usePreferences } from "../../contexts/PreferencesContext";
@@ -10,6 +12,9 @@ import { NotificationBell } from "../notifications/NotificationBell";
 import { Button } from "../ui/button";
 
 export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
+  const auth = useAuth();
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState<string | null>(null);
   const { t } = useTranslation();
   const { mode } = usePreferences();
   const location = useLocation();
@@ -58,11 +63,19 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         </div>
 
         <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
+          <span className="max-w-28 truncate text-xs text-ink-300" title={auth.user?.email}>{auth.user?.username}</span>
+          <Button variant="outline" size="sm" disabled={signingOut} aria-label="Sign out" onClick={async () => {
+            setSigningOut(true); setLogoutError(null);
+            try { await auth.logout(); }
+            catch (error) { setLogoutError(error instanceof Error ? error.message : 'Logout failed.'); }
+            finally { setSigningOut(false); }
+          }}><LogOut className="size-4" /><span className="hidden sm:inline">{signingOut ? '…' : 'Sign out'}</span></Button>
           <ModeSwitcher />
           <NotificationBell />
           <ThemeSwitcher />
           <LanguageSwitcher />
         </div>
+        {logoutError && <p role="alert" className="w-full text-sm text-berry-400">{logoutError}</p>}
       </div>
     </header>
   );
