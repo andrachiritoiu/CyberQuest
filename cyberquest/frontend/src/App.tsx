@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
+import { ConnectAgentPage } from "./pages/ConnectAgentPage";
 import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
 import { NAV_ITEMS } from "./config/navigation";
 import { MissionProgressProvider } from "./contexts/MissionProgressContext";
@@ -76,6 +77,7 @@ function Workspace() {
         <Route path="/education" element={<LegacyEducationRedirect />} />
 
         <Route element={<AppLayout />}>
+          <Route path="/management/agent" element={<ConnectAgentPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/scan" element={<ScanPage />} />
           <Route path="/scan/:scanId" element={<ScanDetailsPage />} />

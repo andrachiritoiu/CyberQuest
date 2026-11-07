@@ -1,9 +1,41 @@
 # CyberQuest Local Agent 0.1.0
 
+## Local pairing and downloadable distribution
+
+Build the whole Maven reactor with `mvnw.cmd verify` from cyberquest.
+The agent also produces `agent/target/cyberquest-agent.zip`, containing its
+executable JAR (including Java dependencies), Windows/Linux launcher scripts,
+and this README. Java 21+ and Nmap are NOT bundled.
+
+Download it through CyberQuest's Management -> Connect Agent page.
+Generate a fresh code there, then run from the extracted distribution:
+
+```powershell
+.\start-agent.cmd pair
+# Or:
+java -jar cyberquest-agent.jar pair --backend=http://127.0.0.1:8080
+```
+
+Enter the generated code when prompted, approve the pending claim in the browser,
+and keep this CLI window open to send heartbeats. Codes expire after five minutes.
+Ctrl+C stops heartbeats. After restarting, run `start-agent.cmd resume` to reuse
+the saved owner-private credential. Linux: `sh start-agent.sh pair` or `resume`.
+
+This is a single-computer demo connection, NOT account authentication. Do not
+expose it publicly. The paired credential is distinct from the existing local
+API token: starting the scanning API without a command still requires
+`CYBERQUEST_AGENT_TOKEN`. Pairing/resume do not execute Nmap.
+Saved credential: `~/.cyberquest/paired-agent.json`; optionally override with
+`CYBERQUEST_AGENT_CREDENTIAL_FILE`. Never share that file.
+
+Full backend/frontend startup, API/security details and manual tests:
+[LOCAL-AGENT-PAIRING.md](../docs/LOCAL-AGENT-PAIRING.md).
+The ZIP also includes this full guide as `PAIRING.md` for offline reading.
+
 Separate Spring Boot module targeting Java 21, bound to 127.0.0.1:8765 even
 if server.address or server.port are overridden. V1 supports only the literal
 127.0.0.1. LAN subnets, public IPs, hostnames and IPv6 are intentionally rejected.
-The app module's placeholder live-scan endpoint is unchanged.
+The app module's existing live-scan behavior is unchanged by pairing.
 
 ## Build and run on Windows
 
