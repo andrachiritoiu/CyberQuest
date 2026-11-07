@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- Synthetic E6 fixture; not a real network scan. -->
+<nmaprun>
+  <host><address addr="192.0.2.10" addrtype="ipv4"/><hostnames><hostname name="known-a"/></hostnames><ports>
+    <port protocol="tcp" portid="9100"><state state="open"/><service name="jetdirect"/></port>
+  </ports></host>
+  <host><address addr="192.0.2.20" addrtype="ipv4"/><hostnames><hostname name="known-b"/></hostnames><ports>
+    <port protocol="tcp" portid="9100"><state state="closed"/><service name="jetdirect"/></port>
+  </ports></host>
+  <host><address addr="192.0.2.30" addrtype="ipv4"/><hostnames><hostname name="known-c"/></hostnames><ports>
+    <port protocol="tcp" portid="9100"><state state="open"/><service name="http"/></port>
+  </ports></host>
+  <host><address addr="192.0.2.40" addrtype="ipv4"/><hostnames><hostname name="known-d"/></hostnames><ports>
+    <port protocol="udp" portid="9100"><state state="open"/><service name="jetdirect"/></port>
+  </ports></host>
+</nmaprun>
