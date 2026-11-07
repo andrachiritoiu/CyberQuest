@@ -77,13 +77,23 @@ public class ScanRepository {
     /** Salveaza rezultatul complet al motorului si marcheaza scanarea "done". */
     @Transactional
     public void complete(long scanId, ScanData data, String rawXml) {
+        storeResult(scanId, data, rawXml);
+        markDone(scanId);
+    }
+
+    /**
+     * Salveaza rezultatul fara sa schimbe statusul (ramane "running"), ca trace-ul si notificarile sa fie
+     * scrise inainte ca UI-ul (polling) sa vada "done". Dupa aceea: {@link #markDone}.
+     */
+    @Transactional
+    public void storeResult(long scanId, ScanData data, String rawXml) {
         ScanData safe = canonicalOrder(maskMacs(data));
 
         int updated = jdbc.update("""
-                        UPDATE scans SET file = ?, network = ?, status = ?, error = NULL, network_score = ?,
+                        UPDATE scans SET file = ?, network = ?, error = NULL, network_score = ?,
                                most_dangerous_ip = ?, first_fix_code = ?, raw_xml = ?, result_json = ?
                         WHERE id = ?""",
-                safe.file(), safe.network(), ScanRecord.DONE, safe.networkScore(),
+                safe.file(), safe.network(), safe.networkScore(),
                 safe.mostDangerous() == null ? null : safe.mostDangerous().ip(),
                 safe.firstFixCode(), rawXml, toJson(safe), scanId);
         if (updated != 1) {
@@ -111,6 +121,11 @@ public class ScanRepository {
                     scanId, f.ip(), f.code(), f.port(), f.protocol(), f.severity(), f.points(),
                     f.evidenceId(), f.evidenceLine(), f.evidence() == null ? null : toJson(f.evidence()));
         }
+    }
+
+    @Transactional
+    public void markDone(long scanId) {
+        jdbc.update("UPDATE scans SET status = ?, error = NULL WHERE id = ?", ScanRecord.DONE, scanId);
     }
 
     /** Marcheaza scanarea "failed" cu un cod de eroare (ex. PARSE_ERROR, NMAP_FAILED, INTERRUPTED). */

@@ -1,8 +1,6 @@
 package ro.cyberquest.app.api;
 
 import com.cyberquest.engine.NmapXmlParser;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,25 +17,26 @@ import ro.cyberquest.app.history.ImportService;
 import ro.cyberquest.app.history.ScanRepository;
 import ro.cyberquest.app.model.ScanRecord;
 import ro.cyberquest.app.model.ScanSummary;
+import ro.cyberquest.app.trace.TraceService;
 
 import java.io.IOException;
 import java.util.List;
 
-/** Scanari: import (C3), lista si detaliu din SQLite, compare (C5). Trace (C7) este inca mock. */
+/** Scanari: import (C3), lista si detaliu din SQLite, compare (C5), trace (C7). */
 @RestController
 @RequestMapping("/api/scans")
 public class ScanController {
 
     private final ScanRepository scans;
     private final ImportService importer;
-    private final MockData mock;
     private final DiffService diffs;
+    private final TraceService traces;
 
-    public ScanController(ScanRepository scans, ImportService importer, MockData mock, DiffService diffs) {
+    public ScanController(ScanRepository scans, ImportService importer, DiffService diffs, TraceService traces) {
         this.scans = scans;
         this.importer = importer;
-        this.mock = mock;
         this.diffs = diffs;
+        this.traces = traces;
     }
 
     @GetMapping
@@ -69,14 +68,10 @@ public class ScanController {
         return diffs.compare(id, other);
     }
 
-    /** TODO(C7): TraceService. Acum: verifica ca scanarea exista, apoi intoarce mock-ul marcat "mock": true. */
+    /** Scan Trace (C7): etapele de audit si linia din XML pentru fiecare finding. */
     @GetMapping("/{id}/trace")
-    public JsonNode trace(@PathVariable long id) {
-        get(id);
-        ObjectNode trace = (ObjectNode) mock.load("trace");
-        trace.put("scan_id", id);
-        trace.put("mock", true);
-        return trace;
+    public TraceService.Trace trace(@PathVariable long id) {
+        return traces.trace(id);
     }
 
     /** Numele fisierului vine de la utilizator: pastram doar numele de baza, fara cai si caractere de control. */

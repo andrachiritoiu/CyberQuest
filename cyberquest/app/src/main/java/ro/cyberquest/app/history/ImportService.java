@@ -7,16 +7,29 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import ro.cyberquest.app.analysis.EngineAdapter;
+import ro.cyberquest.app.analysis.EngineAdapter.Analysis;
 import ro.cyberquest.app.api.ApiException;
+import ro.cyberquest.app.diff.DiffService;
+import ro.cyberquest.app.diff.ScanDiff;
+import ro.cyberquest.app.model.FindingView;
 import ro.cyberquest.app.model.ScanData;
 import ro.cyberquest.app.model.ScanRecord;
 import ro.cyberquest.app.notifications.NotificationService;
+import ro.cyberquest.app.trace.EvidenceLocator;
+import ro.cyberquest.app.trace.TraceService;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import java.util.TreeSet;
 
 /**
- * Import offline al unui XML nmap: analiza (motorul lui B) + salvare in istoric.
- * Un fisier stricat nu se salveaza si nu afecteaza importurile urmatoare.
+ * Fluxul comun pentru import (C3) si scanarea live (C8):
+ * analiza (motorul lui B) -> linia din XML pentru fiecare finding -> salvare -> notificari (C6)
+ * -> cele 6 etape Scan Trace (C7).
+ * Un fisier importat stricat nu se salveaza; o scanare live cu XML stricat devine "failed".
  */
 @Service
 public class ImportService {
@@ -26,34 +39,123 @@ public class ImportService {
     private final EngineAdapter engine;
     private final ScanRepository scans;
     private final NotificationService notifications;
+    private final TraceService trace;
 
-    public ImportService(EngineAdapter engine, ScanRepository scans, NotificationService notifications) {
+    public ImportService(EngineAdapter engine, ScanRepository scans, NotificationService notifications,
+                         TraceService trace) {
         this.engine = engine;
         this.scans = scans;
         this.notifications = notifications;
+        this.trace = trace;
     }
 
+    /** Import offline: fisier invalid -> 422 si nimic salvat. */
     public ScanRecord importXml(String fileName, byte[] xml) {
         if (xml.length > NmapXmlParser.MAX_XML_BYTES) {
             throw fileTooLarge();
         }
-        ScanData data;
+        Instant start = Instant.now();
+        Analysis analysis;
         try {
-            data = engine.analyze(fileName, xml);
+            analysis = engine.analyzeTimed(fileName, xml);
         } catch (NmapParseException e) {
             // Mesajul tehnic ramane in log; utilizatorul primeste un text clar, fara detalii interne.
             log.info("Import refuzat ({}): {}", fileName, e.getMessage());
             throw parseError();
         }
-        // TODO(C7): etapele de audit (start, xml_read, rules, score, history_compared, report).
-        long id = scans.save(ScanRecord.SOURCE_IMPORT, data, new String(xml, StandardCharsets.UTF_8));
+        long id = scans.create(ScanRecord.SOURCE_IMPORT, fileName, analysis.data().network());
+        Map<String, Object> startDetail = new LinkedHashMap<>();
+        startDetail.put("source", ScanRecord.SOURCE_IMPORT);
+        startDetail.put("file", fileName);
+        finish(id, start, startDetail, xml, analysis);
+        return scans.findById(id).orElseThrow();
+    }
+
+    /**
+     * Scanare live (C8): randul exista deja cu status "running". La final devine "done" sau "failed".
+     */
+    public void completeLive(long scanId, String fileName, byte[] xml, Instant start, String target) {
+        Map<String, Object> startDetail = new LinkedHashMap<>();
+        startDetail.put("source", ScanRecord.SOURCE_LIVE);
+        startDetail.put("target", target);
+        startDetail.put("file", fileName);
+        Analysis analysis;
         try {
-            notifications.onScanCompleted(id);
+            analysis = engine.analyzeTimed(fileName, xml);
+        } catch (NmapParseException e) {
+            log.warn("Scanarea live {} a produs XML invalid: {}", scanId, e.getMessage());
+            trace.record(scanId, "start", start, startDetail);
+            scans.fail(scanId, "PARSE_ERROR");
+            return;
+        }
+        finish(scanId, start, startDetail, xml, analysis);
+    }
+
+    private void finish(long id, Instant start, Map<String, Object> startDetail, byte[] xml, Analysis analysis) {
+        String raw = new String(xml, StandardCharsets.UTF_8);
+        ScanData data = EvidenceLocator.withLines(analysis.data(), raw);
+        try {
+            scans.storeResult(id, data, raw); // statusul ramane "running" pana la final
+            recordSteps(id, start, startDetail, xml, analysis, data);
+            scans.markDone(id);               // abia acum UI-ul vede "done", cu trace si notificari complete
+        } catch (RuntimeException e) {
+            scans.fail(id, "INTERNAL_ERROR");
+            throw e;
+        }
+    }
+
+    private void recordSteps(long id, Instant start, Map<String, Object> startDetail, byte[] xml, Analysis analysis,
+                             ScanData data) {
+        trace.record(id, "start", start, startDetail);
+        Map<String, Object> read = new LinkedHashMap<>();
+        read.put("bytes", xml.length);
+        read.put("hosts", analysis.hosts());
+        read.put("open_ports", analysis.openPorts());
+        trace.record(id, "xml_read", analysis.parsedAt(), read);
+
+        TreeSet<String> codes = new TreeSet<>();
+        int points = 0;
+        for (FindingView f : data.findings()) {
+            codes.add(f.code());
+            points += f.points();
+        }
+        Map<String, Object> rules = new LinkedHashMap<>();
+        rules.put("rules", 15);
+        rules.put("findings", data.findings().size());
+        rules.put("codes", codes);
+        rules.put("located_in_xml", data.findings().stream().filter(f -> f.evidenceLine() != null).count());
+        trace.record(id, "rules", analysis.rulesAt(), rules);
+
+        Map<String, Object> score = new LinkedHashMap<>();
+        score.put("formula", "max(0, 100 - sum(points))");
+        score.put("points", points);
+        score.put("network_score", data.networkScore());
+        trace.record(id, "score", analysis.scoredAt(), score);
+
+        ScanRecord saved = scans.findById(id).orElseThrow();
+        Map<String, Object> history = new LinkedHashMap<>();
+        Optional<ScanRecord> previous = notifications.previousComparable(saved);
+        history.put("previous_scan_id", previous.map(ScanRecord::scanId).orElse(null));
+        previous.ifPresent(prev -> {
+            ScanDiff diff = DiffService.diff(prev, saved);
+            history.put("score_delta", diff.scoreDelta());
+            history.put("findings_resolved", diff.findingsResolved().size());
+            history.put("findings_new", diff.findingsNew().size());
+            history.put("devices_new", diff.devicesNew().size());
+        });
+        try {
+            notifications.onScanCompleted(saved);
         } catch (RuntimeException e) {
             // Scanarea e deja salvata; o problema la notificari nu are voie sa strice importul.
             log.warn("Notificarile pentru scanarea {} nu au putut fi generate", id, e);
         }
-        return scans.findById(id).orElseThrow();
+        trace.record(id, "history_compared", Instant.now(), history);
+
+        Map<String, Object> report = new LinkedHashMap<>();
+        report.put("stored", true);
+        report.put("most_dangerous_ip", data.mostDangerous() == null ? null : data.mostDangerous().ip());
+        report.put("first_fix_code", data.firstFixCode());
+        trace.record(id, "report", Instant.now(), report);
     }
 
     public static ApiException parseError() {

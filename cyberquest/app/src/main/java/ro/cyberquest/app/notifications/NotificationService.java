@@ -70,6 +70,12 @@ public class NotificationService {
         if (scan == null || !ScanRecord.DONE.equals(scan.status())) {
             return;
         }
+        onScanCompleted(scan);
+    }
+
+    /** Pentru fluxul de import: rezultatul e salvat, dar statusul devine "done" abia dupa notificari si trace. */
+    public void onScanCompleted(ScanRecord scan) {
+        long scanId = scan.scanId();
         if (scan.networkScore() != null && scan.networkScore() < 100) {
             repo.insertIgnore(scanId, SCORE_BELOW_THRESHOLD, "score", "medium", "score");
         }
@@ -119,7 +125,7 @@ public class NotificationService {
         }
     }
 
-    Optional<ScanRecord> previousComparable(ScanRecord scan) {
+    public Optional<ScanRecord> previousComparable(ScanRecord scan) {
         Set<String> ips = new HashSet<>();
         for (DeviceView d : scan.devices()) {
             ips.add(d.ip());

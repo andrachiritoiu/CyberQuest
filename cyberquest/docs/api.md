@@ -5,8 +5,8 @@ Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JS
 > **Stare:** importul, lista și detaliul scanărilor sunt **reale**: parser-ul lui B, cele 15 reguli
 > oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
 > `most_dangerous`, `first_fix_code` și `type` vin din B6 (motorul lui B); `network` este încă `null`.
-> Compare (C5), notificările (C6) și preferințele sunt reale. Doar trace este încă mock (are `"mock": true`).
-> Guardrail-ul folosește `ScopeGuard` real, pe o rețea mock (`192.168.1.0/24`, SSID `RSH-12`).
+> Compare (C5), notificările (C6), trace (C7), preferințele și scanarea live (C8) sunt reale; nu mai e nimic mock.
+> Guardrail-ul folosește rețeaua **reală** a laptopului (Windows sau Linux). Doar raportul PDF (C9) lipsește.
 >
 > **Pentru UI cu date complete:** porniți cu profilul `dev`. Dacă istoricul e gol, se încarcă două scanări
 > demonstrative (60 → 100, 3 findings rezolvate).
@@ -40,6 +40,8 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | 403 | `FORBIDDEN_HOST`, `FORBIDDEN_ORIGIN`, `CONFIRM_HEADER_REQUIRED` | filtrul localhost |
 | 404 | `NOT_FOUND` | scanare sau rută inexistentă |
 | 405 | `METHOD_NOT_ALLOWED` | |
+| 409 | `SCAN_IN_PROGRESS` | o scanare live rulează deja |
+| 409 | `SCAN_NOT_COMPLETE` | compare pe o scanare `running` sau `failed` |
 | 413 | `FILE_TOO_LARGE` | fișier > 10 MB |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | |
 | 422 | `PARSE_ERROR` | fișierul nu e nmap XML valid (ex. V7) |
@@ -53,9 +55,14 @@ Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
 ### `GET /api/network/info`
 
 ```json
-{ "interface_name": "wlan0", "local_ip": "192.168.1.42", "subnet": "192.168.1.0/24",
-  "gateway": "192.168.1.1", "ssid": "RSH-12", "is_team_hotspot": true }
+{ "interface_name": "Wi-Fi", "local_ip": "172.20.10.2", "subnet": "172.20.10.0/28",
+  "gateway": "172.20.10.1", "ssid": "RSH-12345", "is_team_hotspot": true }
 ```
+
+Rețeaua **reală** a laptopului: `cyberquest.network.adapter=auto` (implicit) alege Windows
+(`Get-NetRoute`/`Get-NetIPAddress` + `netsh wlan`) sau Linux (`ip -j` + `nmcli`) după sistem.
+Orice câmp poate fi `null` dacă nu se poate afla (atunci guardrail-ul refuză scanarea live).
+`mock` (192.168.1.0/24, RSH-12) se folosește doar în teste. Primul apel pe Windows poate dura ~3 s (PowerShell).
 
 ### `POST /api/scans/import`
 
@@ -67,9 +74,15 @@ Erori: `422 PARSE_ERROR` (XML stricat, gol, alt document decât `nmaprun`, DOCTY
 
 Corp: `{ "target": "192.168.1.0/24", "confirm": true }`.
 Răspuns `202`: `{ "scan_id": 1, "status": "running", "target": "192.168.1.0/24" }`.
-UI-ul face apoi polling pe `GET /api/scans/{scan_id}` până când `status` ≠ `running`.
-Până la C8, scanarea se creează în istoric și devine imediat `failed` cu `error: "LIVE_SCAN_NOT_READY"`.
-Refuzuri: vezi tabelul de erori (codurile guardrail).
+UI-ul face apoi polling pe `GET /api/scans/{scan_id}` (de ex. la 2 s) până când `status` ≠ `running`.
+Un /24 poate dura câteva minute (nmap TCP top 1000 + UDP pe 5 porturi, ~100 pachete/s).
+
+- Refuzurile guardrail sunt imediate (400/403, vezi tabelul de erori) și nu creează nicio scanare.
+- `409 SCAN_IN_PROGRESS`: o scanare live rulează deja (una singură odată).
+- La final: `done` (cu findings, trace, notificări) sau `failed` cu `error`:
+  `NMAP_FAILED` (nmap lipsă, eșuat sau timeout), `PARSE_ERROR` (XML invalid de la nmap),
+  un cod guardrail (ex. `NOT_TEAM_HOTSPOT` dacă laptopul a schimbat rețeaua între timp), `INTERRUPTED`
+  (aplicația s-a oprit în timpul scanării), `INTERNAL_ERROR`.
 
 Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fără nume de gazdă) →
 nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID `RSH-<număr>` → `confirm: true`.
@@ -111,7 +124,7 @@ Cele mai noi primele:
   dispozitivul cu cele mai multe puncte pierdute, apoi severitatea; primul pas = finding-ul lui cel mai grav.
 - `type` (B6): `router` | `printer` | `camera` | `phone` | `computer` | `unknown`. Este o presupunere
   explicabilă (servicii + hostname), nu o identificare sigură.
-- `evidence_line` este `null` până la Scan Trace (C7).
+- `evidence_line`: linia din XML-ul original care susține finding-ul (vezi trace).
 
 Răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
 altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
@@ -141,10 +154,28 @@ Cât timp `status` este `running`, `devices` și `findings` sunt liste goale și
 - `findings_unverified`: problemele unui dispozitiv **dispărut**. Nu le numim „rezolvate” (poate e doar oprit).
 - Erori: `400 SAME_SCAN`, `404 NOT_FOUND`, `409 SCAN_NOT_COMPLETE` (o scanare `running` sau `failed`).
 
-### `GET /api/scans/{id}/trace` *(mock)*
+### `GET /api/scans/{id}/trace`
 
-`steps`: 6 etape, în ordine: `start`, `xml_read`, `rules`, `score`, `history_compared`, `report`,
-fiecare cu `ts` și `detail`. `findings`: `evidence_id`, `code`, `ip`, `port`, `protocol`, `evidence_line`, `evidence`.
+Scan Trace pentru Enterprise: cum s-a ajuns la rezultat, pas cu pas, și de unde din XML vine fiecare finding.
+
+```json
+{ "scan_id": 1, "status": "done", "file": "lab-small.xml",
+  "steps": [
+    { "step": "start",            "ts": "…", "detail": { "source": "import", "file": "lab-small.xml" } },
+    { "step": "xml_read",         "ts": "…", "detail": { "bytes": 1367, "hosts": 2, "open_ports": 4 } },
+    { "step": "rules",            "ts": "…", "detail": { "rules": 15, "findings": 4, "codes": ["…"], "located_in_xml": 4 } },
+    { "step": "score",            "ts": "…", "detail": { "formula": "max(0, 100 - sum(points))", "points": 40, "network_score": 60 } },
+    { "step": "history_compared", "ts": "…", "detail": { "previous_scan_id": null } },
+    { "step": "report",           "ts": "…", "detail": { "stored": true, "most_dangerous_ip": "192.168.1.1", "first_fix_code": "TELNET_OPEN" } } ],
+  "findings": [
+    { "evidence_id": "TELNET_OPEN:…", "code": "TELNET_OPEN", "ip": "192.168.1.1", "port": 23, "protocol": "tcp",
+      "evidence_line": 11, "xml_excerpt": "<port protocol=\"tcp\" portid=\"23\">…", "evidence": "state=open; service=telnet" } ] }
+```
+
+- Pentru o comparație, `history_compared.detail` are și `score_delta`, `findings_resolved`, `findings_new`, `devices_new`.
+- `xml_excerpt` este linia din fișier: **text nesigur**, se afișează doar ca text.
+- `evidence_line` e `null` doar dacă linia nu poate fi găsită; o scanare live eșuată are doar etapa `start`.
+- Scanările încărcate cu profilul `dev` (date demo) nu au trace.
 
 ### `GET /api/findings/{code}/explanation?lang=ro|en`
 

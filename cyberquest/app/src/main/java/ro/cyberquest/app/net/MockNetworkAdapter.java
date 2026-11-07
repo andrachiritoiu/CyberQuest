@@ -5,10 +5,10 @@ import org.springframework.stereotype.Component;
 
 /**
  * Retea falsa, ca hotspot-ul echipei: 192.168.1.0/24, SSID RSH-12.
- * Activ cand cyberquest.network.adapter=mock (implicit pana la C8 / A5).
+ * Activ doar cand cyberquest.network.adapter=mock (teste). Niciodata in demo: ar pacali guardrail-ul.
  */
 @Component
-@ConditionalOnProperty(name = "cyberquest.network.adapter", havingValue = "mock", matchIfMissing = true)
+@ConditionalOnProperty(name = "cyberquest.network.adapter", havingValue = "mock")
 public class MockNetworkAdapter implements NetworkAdapter {
 
     @Override

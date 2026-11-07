@@ -15,7 +15,18 @@ import java.util.concurrent.TimeUnit;
  */
 final class ProcessCommandRunner implements CommandRunner {
 
-    private static final Duration TIMEOUT = Duration.ofSeconds(3);
+    private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(3);
+
+    private final Duration timeout;
+
+    ProcessCommandRunner() {
+        this(DEFAULT_TIMEOUT);
+    }
+
+    /** PowerShell porneste in ~2-3 s pe Windows, deci adaptorul Windows foloseste un timeout mai mare. */
+    ProcessCommandRunner(Duration timeout) {
+        this.timeout = timeout;
+    }
 
     @Override
     public CommandResult run(List<String> command) {
@@ -35,7 +46,7 @@ final class ProcessCommandRunner implements CommandRunner {
             reader.setDaemon(true);
             reader.start();
 
-            if (!process.waitFor(TIMEOUT.toMillis(), TimeUnit.MILLISECONDS)) {
+            if (!process.waitFor(timeout.toMillis(), TimeUnit.MILLISECONDS)) {
                 process.destroyForcibly();
                 reader.join(500);
                 return CommandResult.failed();

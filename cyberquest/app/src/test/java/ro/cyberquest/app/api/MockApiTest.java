@@ -23,6 +23,9 @@ class MockApiTest {
     @Autowired
     MockMvc mvc;
 
+    @Autowired
+    ro.cyberquest.app.live.LiveScanService live;
+
     /** Cum trimite UI-ul cererile care modifica ceva. */
     private static MockHttpServletRequestBuilder ui(MockHttpServletRequestBuilder b) {
         return b.header("X-CyberQuest-Confirm", "1");
@@ -99,6 +102,10 @@ class MockApiTest {
                 .andExpect(jsonPath("$.scan_id").isNumber())
                 .andExpect(jsonPath("$.status").value("running"))
                 .andExpect(jsonPath("$.target").value("192.168.1.0/24"));
+        // scanarea (FakeNmapRunner) ruleaza in fundal: asteptam sa se termine ca sa nu atinga alte teste
+        for (int i = 0; i < 200 && live.running() != null; i++) {
+            Thread.sleep(25);
+        }
     }
 
     @Test

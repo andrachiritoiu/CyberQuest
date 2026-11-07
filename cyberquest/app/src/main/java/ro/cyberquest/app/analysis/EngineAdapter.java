@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,11 +48,26 @@ public class EngineAdapter {
      * @throws NmapParseException fisier ilizibil, prea mare, nesigur (DOCTYPE/entitati) sau fara radacina nmaprun
      */
     public ScanData analyze(String fileName, byte[] xml) throws NmapParseException {
-        List<Device> analyzed = parse(xml).stream().map(engine::analyze).map(classifier::classify).toList();
+        return analyzeTimed(fileName, xml).data();
+    }
+
+    /** Rezultatul plus momentele etapelor, pentru Scan Trace (C7). */
+    public record Analysis(ScanData data, Instant parsedAt, Instant rulesAt, Instant scoredAt,
+                           int hosts, int openPorts) {
+    }
+
+    public Analysis analyzeTimed(String fileName, byte[] xml) throws NmapParseException {
+        List<Device> parsed = parse(xml);
+        Instant parsedAt = Instant.now();
+        List<Device> analyzed = parsed.stream().map(engine::analyze).map(classifier::classify).toList();
+        Instant rulesAt = Instant.now();
         int score = NetworkScorer.score(analyzed);
         MostDangerous top = prioritizer.select(analyzed)
                 .map(m -> new MostDangerous(m.ip(), m.firstFixCode()))
                 .orElse(null);
+        Instant scoredAt = Instant.now();
+        int openPorts = (int) parsed.stream().flatMap(d -> d.ports().stream())
+                .filter(p -> "open".equals(p.state())).count();
 
         List<DeviceView> devices = new ArrayList<>(analyzed.size());
         List<FindingView> findings = new ArrayList<>();
@@ -63,7 +79,8 @@ public class EngineAdapter {
             }
         }
 
-        return new ScanData(fileName, null, score, top, top == null ? null : top.code(), devices, findings);
+        ScanData data = new ScanData(fileName, null, score, top, top == null ? null : top.code(), devices, findings);
+        return new Analysis(data, parsedAt, rulesAt, scoredAt, parsed.size(), openPorts);
     }
 
     /** Parser-ul lui B primeste un Path: scriem un fisier temporar si il stergem imediat. */
