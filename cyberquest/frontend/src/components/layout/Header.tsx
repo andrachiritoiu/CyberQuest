@@ -5,7 +5,6 @@ import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
 import { LanguageSwitcher } from "../common/LanguageSwitcher";
 import { ThemeSwitcher } from "../common/ThemeSwitcher";
-import { NotificationBell } from "../notifications/NotificationBell";
 import { Button } from "../ui/button";
 
 export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
@@ -57,7 +56,6 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         </div>
 
         <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
-          <NotificationBell />
           <ThemeSwitcher />
           <LanguageSwitcher />
         </div>
