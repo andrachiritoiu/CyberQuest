@@ -1,9 +1,12 @@
+import { ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "../../hooks/useTranslation";
 import { localizeText } from "../../lib/format";
 import { getSeverityLabel } from "../../lib/labels";
 import type { AppMode, Device, SecurityFinding } from "../../types";
 import { severityTone, StatusBadge } from "../common/StatusBadge";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 
 const SEVERITY_ACCENTS: Record<string, string> = {
@@ -18,9 +21,16 @@ interface FindingCardProps {
   finding: SecurityFinding;
   device?: Device;
   mode: AppMode;
+  /** Optional deep link to the finding evidence workspace. */
+  detailHref?: string;
 }
 
-export function FindingCard({ finding, device, mode }: FindingCardProps) {
+export function FindingCard({
+  finding,
+  device,
+  mode,
+  detailHref,
+}: FindingCardProps) {
   const { t, language } = useTranslation();
   const title =
     mode === "family"
@@ -100,6 +110,17 @@ export function FindingCard({ finding, device, mode }: FindingCardProps) {
           {t("findings.noRecommendation")}
         </p>
       )}
+
+      {detailHref ? (
+        <div className="mt-4">
+          <Button asChild variant="outline" size="sm">
+            <Link to={detailHref}>
+              {t("findings.page.viewEvidence")}
+              <ChevronRight aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      ) : null}
     </Card>
   );
 }

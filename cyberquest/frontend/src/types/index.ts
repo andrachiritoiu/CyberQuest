@@ -104,7 +104,9 @@ export interface SecurityFinding {
   /** Backend explanation of why the finding matters. */
   explanation: LocalizedText | null;
   /** Raw evidence text; preserved verbatim and rendered as plain text. */
-  evidenceLine: string | null;
+  evidence: string | null;
+  /** Line in the original XML that supports the finding, when reported. */
+  evidenceLine: number | null;
   /** Backend-provided remediation guidance. Null means "not provided". */
   recommendation: LocalizedText | null;
   /** Plain-language remediation supplied for Family mode. */
@@ -139,11 +141,46 @@ export interface FindingSummary {
   bySeverity: Record<string, number>;
 }
 
+/** One recorded stage of the backend scan trace. */
+export interface ScanTraceStep {
+  /** Backend stage identifier, e.g. "start" or "xml_read". */
+  step: string;
+  ts: string | null;
+  detail: Record<string, unknown>;
+}
+
+/** A finding as located in the original XML by the backend trace. */
+export interface ScanTraceFinding {
+  evidenceId: string | null;
+  code: string;
+  ip: string;
+  port: number | null;
+  protocol: string | null;
+  evidenceLine: number | null;
+  /** Untrusted XML text; render as plain text only. */
+  xmlExcerpt: string | null;
+  /** Untrusted evidence text; render as plain text only. */
+  evidence: string | null;
+}
+
+/** Result of `GET /api/scans/{id}/trace`. */
+export interface ScanTrace {
+  scanId: string;
+  status: string;
+  file: string | null;
+  steps: ScanTraceStep[];
+  findings: ScanTraceFinding[];
+}
+
 export interface ScanResult {
   scan_id: string;
   status: ScanStatus;
   /** Backend error message for a failed scan; untrusted text. */
   error: string | null;
+  /** Backend source of the scan: "import" or "live". */
+  source?: string | null;
+  /** Original scan file name reported by the backend; untrusted text. */
+  file?: string | null;
   network: NetworkInfo;
   meta: ScanMeta;
   /** Null while running or when the backend did not provide a score. */

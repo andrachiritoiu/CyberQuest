@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { NetworkMapRoute } from "./features/network-map/NetworkMapRoute";
 import { AuthProvider } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
@@ -17,6 +18,8 @@ import { ConnectAgentPage } from "./pages/ConnectAgentPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DeviceDetailsPage } from "./pages/DeviceDetailsPage";
 import { DevicesPage } from "./pages/DevicesPage";
+import { FindingDetailPage } from "./pages/FindingDetailPage";
+import { FindingsPage } from "./pages/FindingsPage";
 import { KidsAcademyPage } from "./pages/KidsAcademyPage";
 import { MissionPage } from "./pages/MissionPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -82,7 +85,10 @@ function Workspace() {
           <Route path="/scan" element={<ScanPage />} />
           <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
           <Route path="/devices" element={<DevicesPage />} />
+          <Route path="/network-map" element={<NetworkMapRoute />} />
           <Route path="/devices/:deviceId" element={<DeviceDetailsPage />} />
+          <Route path="/findings" element={<FindingsPage />} />
+          <Route path="/findings/:findingId" element={<FindingDetailPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
 

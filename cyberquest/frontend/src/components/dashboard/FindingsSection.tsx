@@ -1,5 +1,7 @@
-import { Info } from "lucide-react";
+import { ChevronRight, Info } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "../../hooks/useTranslation";
+import { findingHref } from "../../lib/findings";
 import { localizeText } from "../../lib/format";
 import {
   getSeverityLabel,
@@ -10,6 +12,7 @@ import {
 import type { AppMode, ScanResult } from "../../types";
 import { DeviceIcon } from "../common/DeviceIcon";
 import { severityTone, StatusBadge } from "../common/StatusBadge";
+import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { FindingCard } from "./FindingCard";
 import { SectionHeading } from "./SectionHeading";
@@ -106,7 +109,21 @@ export function FindingsSection({ scan, mode }: FindingsSectionProps) {
         eyebrow={eyebrow}
         title={t("findings.title")}
         subtitle={t("findings.subtitle", { count: findings.length })}
-        action={severityChips}
+        action={
+          mode === "enterprise" ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {severityChips}
+              <Button asChild variant="outline" size="sm">
+                <Link
+                  to={`/findings?scan_id=${encodeURIComponent(scan.scan_id)}`}
+                >
+                  {t("findings.page.openWorkspace")}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          ) : null
+        }
       />
 
       {mode === "enterprise" && totalSeverityCount > 0 ? (
@@ -167,8 +184,11 @@ export function FindingsSection({ scan, mode }: FindingsSectionProps) {
                     <th scope="col" className={`${HEAD_CLASS} w-[11%]`}>
                       {t("findings.table.code")}
                     </th>
-                    <th scope="col" className={`${HEAD_CLASS} w-[30%]`}>
+                    <th scope="col" className={`${HEAD_CLASS} w-[24%]`}>
                       {t("findings.table.recommendation")}
+                    </th>
+                    <th scope="col" className={`${HEAD_CLASS} w-[6%]`}>
+                      {t("findings.page.actions")}
                     </th>
                   </tr>
                 </thead>
@@ -251,6 +271,18 @@ export function FindingsSection({ scan, mode }: FindingsSectionProps) {
                             </p>
                           )}
                         </td>
+                        <td className="px-4 py-4">
+                          <Button asChild variant="ghost" size="sm">
+                            <Link
+                              to={findingHref(scan.scan_id, finding.id)}
+                              aria-label={t("findings.page.viewEvidenceAria", {
+                                code: finding.code || t("findings.detailsUnavailable"),
+                              })}
+                            >
+                              <ChevronRight aria-hidden="true" />
+                            </Link>
+                          </Button>
+                        </td>
                       </tr>
                     );
                   })}
@@ -270,6 +302,7 @@ export function FindingsSection({ scan, mode }: FindingsSectionProps) {
                     : undefined
                 }
                 mode={mode}
+                detailHref={findingHref(scan.scan_id, finding.id)}
               />
             ))}
           </div>

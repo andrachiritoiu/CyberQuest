@@ -5,6 +5,7 @@ import {
   History,
   LayoutDashboard,
   MonitorSmartphone,
+  Network,
   Radar,
   Settings,
   Plug,
@@ -43,11 +44,18 @@ const DEVICES: NavItem = {
   comingSoon: false,
 };
 
+const NETWORK_MAP: NavItem = {
+  path: "/network-map",
+  labelKey: "nav.networkMap",
+  icon: Network,
+  comingSoon: false,
+};
+
 const FINDINGS: NavItem = {
   path: "/findings",
   labelKey: "nav.findings",
   icon: ShieldAlert,
-  comingSoon: true,
+  comingSoon: false,
 };
 
 const HISTORY: NavItem = {
@@ -97,6 +105,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  NETWORK_MAP,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,
@@ -108,6 +117,7 @@ const FAMILY_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  NETWORK_MAP,
   HISTORY,
   ACADEMY,
   SENIOR,
@@ -120,6 +130,7 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  NETWORK_MAP,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,
