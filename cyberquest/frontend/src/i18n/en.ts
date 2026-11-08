@@ -155,8 +155,8 @@ export const en = {
   "device.category.printer": "Printer",
   "device.category.other": "Device",
 
-  "priority.kickerFamily": "Device that needs attention",
-  "priority.kickerEnterprise": "Priority asset",
+  "priority.kickerFamily": "Most dangerous device",
+  "priority.kickerEnterprise": "Most dangerous asset",
   "priority.familyBody":
     "This device has a reported security issue that should be reviewed.",
   "priority.highestSeverity": "Highest severity",
@@ -171,8 +171,8 @@ export const en = {
   "priority.unavailable.body":
     "The scan does not provide enough information to identify a single highest-risk device.",
 
-  "action.kickerFamily": "Your first step",
-  "action.kickerEnterprise": "Priority remediation",
+  "action.kickerFamily": "What to do first",
+  "action.kickerEnterprise": "What to fix first",
   "action.recommended": "Recommended action",
   "action.unavailable.title": "No recommended action available",
   "action.unavailable.body":
@@ -649,6 +649,13 @@ export const en = {
     "Review previous scans, follow score trends and compare security findings.",
   "history.totalCount": "{count} scans",
   "history.completedCount": "{count} completed",
+  "history.delete.button": "Delete my history",
+  "history.delete.title": "Delete the whole history?",
+  "history.delete.body":
+    "All saved scans, devices, findings and alerts are deleted from this laptop. This cannot be undone.",
+  "history.delete.confirm": "Delete",
+  "history.delete.cancel": "Cancel",
+  "history.delete.error": "The history could not be deleted. Try again.",
   "history.allScans": "All scans",
   "history.allScansSubtitle":
     "Scans returned by the backend, newest first.",
