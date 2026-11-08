@@ -1,6 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { Building2, ShieldCheck, Users, X } from "lucide-react";
 import { getNavItems } from "../../config/navigation";
+import { useNotifications } from "../../contexts/NotificationsContext";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
 import { Button } from "../ui/button";
@@ -12,6 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "../ui/sheet";
+import { SidebarProfile } from "./SidebarProfile";
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
@@ -48,6 +50,7 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { mode } = usePreferences();
+  const { unreadCount } = useNotifications();
   const items = getNavItems(mode);
 
   return (
@@ -99,6 +102,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       <span className="flex-1 truncate">
                         {t(item.labelKey)}
                       </span>
+                      {item.path === "/notifications" && unreadCount > 0 ? (
+                        <span className="grid min-h-5 min-w-5 place-items-center rounded-full bg-berry-400 px-1 text-[9px] font-bold leading-none text-night-950">
+                          {unreadCount}
+                        </span>
+                      ) : null}
                       {item.comingSoon ? (
                         <span className="rounded-full border border-line/80 bg-night-800/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-500">
                           {t("nav.soon")}
@@ -112,7 +120,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           })}
         </ul>
       </nav>
-
+      <SidebarProfile onNavigate={onNavigate} />
     </div>
   );
 }

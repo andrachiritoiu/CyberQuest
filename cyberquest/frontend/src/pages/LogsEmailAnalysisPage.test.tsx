@@ -107,6 +107,11 @@ describe("LogsEmailAnalysisPage", () => {
     const user = userEvent.setup();
     renderPage();
     expect(
+      screen.getByRole("tab", { name: "Email Analysis" }),
+    ).toHaveAttribute("aria-selected", "true");
+
+    await user.click(screen.getByRole("tab", { name: "System Logs" }));
+    expect(
       screen.getByRole("heading", {
         name: "System log analysis is not available",
       }),

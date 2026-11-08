@@ -17,7 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
-    public record RegisterRequest(String username, String email, String password) {
+    public record RegisterRequest(String username, String email, String password, String accountType) {
         @Override public String toString() { return "RegisterRequest[REDACTED]"; }
     }
     public record LoginRequest(String email, String password) {
@@ -46,7 +46,7 @@ public class AuthController {
     public SessionView register(@RequestBody RegisterRequest input, HttpServletRequest request, HttpServletResponse response) {
         check(request, response);
         limit(request.getRemoteAddr());
-        return signIn(auth.register(input.username(), input.email(), input.password()), request);
+        return signIn(auth.register(input.username(), input.email(), input.password(), input.accountType()), request);
     }
 
     @PostMapping("/login")

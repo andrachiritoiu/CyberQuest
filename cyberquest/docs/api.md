@@ -54,6 +54,37 @@ Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
 
 ## Endpoint-uri
 
+### Autentificare locală (`/api/auth`)
+
+Sesiune locală Spring (`JSESSIONID`, HttpOnly, SameSite=Strict). `POST` cere
+`X-CyberQuest-Confirm: 1` și tokenul CSRF primit de la `GET /api/auth/session`.
+
+`GET /api/auth/session` → `200`
+
+```json
+{
+  "user": { "id": 1, "username": "demo", "email": "demo@example.com", "account_type": "family" },
+  "csrf_token": "…"
+}
+```
+
+Fără sesiune, `user` este `null` (tokenul CSRF este tot returnat).
+
+`POST /api/auth/register` → `201`, corp:
+
+```json
+{ "username": "demo", "email": "demo@example.com", "password": "…", "account_type": "family" }
+```
+
+`account_type` este `family` sau `enterprise` (implicit `family` dacă lipsește).
+Este doar preferința de experiență din interfață: **nu acordă roluri sau drepturi
+suplimentare** și nu schimbă autorizarea API-urilor. Conturile existente primesc
+`family` prin migrarea aditivă a coloanei.
+
+`POST /api/auth/login` → `200` cu `{email, password}`. `POST /api/auth/logout` →
+`204` și invalidează sesiunea. Toate răspunsurile de autentificare sunt
+`Cache-Control: no-store`; erorile folosesc formatul comun.
+
 ### `GET /api/network/info`
 
 ```json

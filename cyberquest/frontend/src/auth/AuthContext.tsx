@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { authApi, type Session, type User } from './api';
+import { authApi, type AccountType, type Session, type User } from './api';
 
 interface Auth {
   user: User | null; loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (username: string, email: string, password: string) => Promise<void>;
+  register: (username: string, email: string, password: string, accountType: AccountType) => Promise<void>;
   logout: () => Promise<void>;
 }
 const Context = createContext<Auth | null>(null);
@@ -23,7 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <Context.Provider value={{
     user: session?.user ?? null, loading,
     login: async (email, password) => setSession(await authApi.login(email, password, await fresh())),
-    register: async (username, email, password) => setSession(await authApi.register(username, email, password, await fresh())),
+    register: async (username, email, password, accountType) => setSession(await authApi.register(username, email, password, accountType, await fresh())),
     logout: async () => { await authApi.logout(await fresh()); setSession(null); },
   }}>{children}</Context.Provider>;
 }

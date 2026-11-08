@@ -14,6 +14,27 @@ export const en = {
   "nav.history": "Scan History",
   "nav.education": "Security Education",
   "nav.settings": "Settings",
+  "account.title": "Account settings",
+  "account.subtitle": "Your local profile and display preferences.",
+  "account.menu": "Account menu",
+  "account.myAccount": "My Account",
+  "account.editProfile": "Edit Profile",
+  "account.darkMode": "Dark mode",
+  "account.logout": "Log out",
+  "account.logoutError": "Sign out failed. Please try again.",
+  "account.username": "Username",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Username, email and account type are managed by the local account service. Profile editing is not available without a backend profile endpoint.",
+  "account.preferencesTitle": "Preferences",
+  "account.preferencesBody": "Theme and language are stored in this browser.",
+  "account.theme": "Theme",
+  "account.language": "Language",
+  "account.accountTypeNote":
+    "Account type changes the workspace experience only. It does not grant additional backend roles or permissions.",
+  "account.securityTitle": "Account security",
+  "account.securityBody":
+    "Passwords are stored as salted PBKDF2 hashes. The session cookie is HttpOnly, and sign-out invalidates the session.",
   "nav.soon": "Soon",
   "nav.aria": "Main navigation",
 
@@ -545,6 +566,7 @@ export const en = {
   "nav.senior": "Senior Mode",
   "nav.phishingAwareness": "Phishing Awareness",
   "nav.logsEmail": "Logs & Email",
+  "nav.emailFindings": "Email Findings",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -958,6 +980,11 @@ export const en = {
   "academy.playGame": "Play",
   "academy.continueGame": "Continue",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Phishing Awareness",
+  "academy.awarenessDescription":
+    "Read four fictional messages, learn the warning signs and get an awareness score. This is not an XP game.",
+  "academy.awarenessBadge": "Awareness score",
+  "academy.awarenessCta": "Start assessment",
   "academy.gamesNote":
     "Only finished games can be played. Games marked Coming Soon open a preview and do not award XP yet.",
   "academy.achievementUnlocked": "Unlocked",

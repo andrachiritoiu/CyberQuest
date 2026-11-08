@@ -18,6 +18,28 @@ export const ro: Record<TranslationKey, string> = {
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
+  "account.title": "Setările contului",
+  "account.subtitle": "Profilul local și preferințele de afișare.",
+  "account.menu": "Meniul contului",
+  "account.myAccount": "Contul meu",
+  "account.editProfile": "Editează profilul",
+  "account.darkMode": "Tema întunecată",
+  "account.logout": "Deconectare",
+  "account.logoutError": "Deconectarea a eșuat. Încearcă din nou.",
+  "account.username": "Nume de utilizator",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Numele de utilizator, emailul și tipul contului sunt gestionate de serviciul local de conturi. Editarea profilului nu este disponibilă fără un endpoint de profil în backend.",
+  "account.preferencesTitle": "Preferințe",
+  "account.preferencesBody":
+    "Tema și limba sunt salvate în acest browser.",
+  "account.theme": "Temă",
+  "account.language": "Limbă",
+  "account.accountTypeNote":
+    "Tipul contului schimbă doar experiența din interfață. Nu acordă roluri sau permisiuni suplimentare în backend.",
+  "account.securityTitle": "Securitatea contului",
+  "account.securityBody":
+    "Parolele sunt salvate ca hash PBKDF2 cu salt. Cookie-ul de sesiune este HttpOnly, iar deconectarea invalidează sesiunea.",
   "nav.soon": "În curând",
   "nav.aria": "Navigare principală",
 
@@ -557,6 +579,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.senior": "Mod senior",
   "nav.phishingAwareness": "Conștientizare phishing",
   "nav.logsEmail": "Jurnale și e-mail",
+  "nav.emailFindings": "Constatări e-mail",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",
@@ -991,6 +1014,11 @@ export const ro: Record<TranslationKey, string> = {
   "academy.playGame": "Joacă",
   "academy.continueGame": "Continuă",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Conștientizare phishing",
+  "academy.awarenessDescription":
+    "Citește patru mesaje fictive, învață semnele de alarmă și află un scor de conștientizare. Nu este un joc cu XP.",
+  "academy.awarenessBadge": "Scor de conștientizare",
+  "academy.awarenessCta": "Începe evaluarea",
   "academy.gamesNote":
     "Doar jocurile finalizate pot fi jucate. Jocurile marcate „În curând” deschid o previzualizare și nu acordă încă XP.",
   "academy.achievementUnlocked": "Deblocată",
