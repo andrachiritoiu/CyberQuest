@@ -17,6 +17,8 @@ import { ConnectAgentPage } from "./pages/ConnectAgentPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { DeviceDetailsPage } from "./pages/DeviceDetailsPage";
 import { DevicesPage } from "./pages/DevicesPage";
+import { FindingDetailPage } from "./pages/FindingDetailPage";
+import { FindingsPage } from "./pages/FindingsPage";
 import { KidsAcademyPage } from "./pages/KidsAcademyPage";
 import { MissionPage } from "./pages/MissionPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -83,6 +85,8 @@ function Workspace() {
           <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
           <Route path="/devices" element={<DevicesPage />} />
           <Route path="/devices/:deviceId" element={<DeviceDetailsPage />} />
+          <Route path="/findings" element={<FindingsPage />} />
+          <Route path="/findings/:findingId" element={<FindingDetailPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
 

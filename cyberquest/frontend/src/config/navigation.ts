@@ -47,7 +47,7 @@ const FINDINGS: NavItem = {
   path: "/findings",
   labelKey: "nav.findings",
   icon: ShieldAlert,
-  comingSoon: true,
+  comingSoon: false,
 };
 
 const HISTORY: NavItem = {
