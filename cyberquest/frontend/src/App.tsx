@@ -21,6 +21,7 @@ import { DevicesPage } from "./pages/DevicesPage";
 import { FindingDetailPage } from "./pages/FindingDetailPage";
 import { FindingsPage } from "./pages/FindingsPage";
 import { KidsAcademyPage } from "./pages/KidsAcademyPage";
+import { LogsEmailAnalysisPage } from "./pages/LogsEmailAnalysisPage";
 import { MissionPage } from "./pages/MissionPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
@@ -96,6 +97,7 @@ function Workspace() {
             path="/phishing-awareness"
             element={<PhishingAwarenessPage />}
           />
+          <Route path="/logs-email" element={<LogsEmailAnalysisPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
 
