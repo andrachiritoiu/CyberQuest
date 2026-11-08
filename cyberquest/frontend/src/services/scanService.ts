@@ -754,6 +754,8 @@ export function fetchScanHistory(
   return promise;
 }
 
+export const HISTORY_DELETED_EVENT = "cyberquest:history-deleted";
+
 /**
  * NFR-02 "delete my history": removes every stored scan (with its devices,
  * findings, trace and notifications) after the user confirmed in the UI.
@@ -764,4 +766,5 @@ export async function deleteHistory(): Promise<void> {
     method: "DELETE",
   });
   scanHistoryCache = null;
+  window.dispatchEvent(new Event(HISTORY_DELETED_EVENT));
 }

@@ -278,6 +278,28 @@ Requires the existing confirmation header plus a trusted authenticated Principal
 and scan ownership authorization. Without C's authentication/ACL integration,
 requests fail closed with 401 or 503; localhost access is not authorization.
 
+### `POST /api/assistant/ask` (FR-12, asistentul din pagina Agent)
+
+Corp: `{"scan_id": 3, "question": "E sigur portul 9100?", "language": "ro"}` (`scanId` acceptat ca alias).
+Răspuns `200`: `{"answer": "...", "source": "llm" | "fallback", "grounded": true, "scan_id": 3}`.
+
+- `source: "llm"`: răspuns Claude care a trecut verificarea: fiecare IP, port și cod de finding menționat
+  apare în dovezile scanării; un cod din întrebare nu devine automat dovadă. Orice CVE sau număr de
+  telefon respinge răspunsul.
+- `source: "fallback"`: răspuns din reguli interne (cheie lipsă, `cyberquest.assistant.enabled=false`,
+  eroare de rețea, timeout, refuz, răspuns trunchiat sau verificare picată).
+- `grounded: false` doar când scanarea nu poate răspunde („Scanarea nu arată informații despre asta.”).
+- Contextul trimis este limitat la 64 de dispozitive, 32 de porturi pe dispozitiv și 128 de findings;
+  când datele sunt trunchiate, acest lucru este explicit în dovezi și absența unei intrări nu dovedește
+  că portul este închis sau că dispozitivul este sigur.
+- Erori: `400 INVALID_ASSISTANT_REQUEST` (scan_id lipsă, întrebare goală sau peste 500 de caractere, limbă
+  alta decât ro/en), `404 NOT_FOUND` (scanare inexistentă), `409 SCAN_NOT_READY` (scanare nefinalizată),
+  `429 ASSISTANT_RATE_LIMIT` (peste 20 de întrebări pe minut; `cyberquest.assistant.rate-limit-per-minute`).
+- Acces ca la `/api/scans/{id}`: doar localhost și antetul `X-CyberQuest-Confirm` la POST.
+- Findings, severitățile și scorul nu sunt produse și nici modificate de LLM. Conversația nu se stochează;
+  în log și în mecanismul existent de audit apar doar `scan_id`, sursa și durata. Ștergerea istoricului
+  golește și conversația din interfață și auditul asociat scanărilor.
+
 ### `POST /api/eml/analyze` (C12, P3 – bonus)
 
 Analiza locală a unui e-mail salvat (`.eml`) cu motorul B11 (`engine`, pachetul `ro.cyberquest.engine.eml`).
