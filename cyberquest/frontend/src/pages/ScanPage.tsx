@@ -412,6 +412,22 @@ export function ScanPage() {
               <FolderOpen aria-hidden="true" />
               {t("scan.import.choose")}
             </Button>
+            <div className="mt-3 flex justify-center">
+              <Button
+                type="button"
+                onClick={() => void handleImport()}
+                disabled={!selectedFile || !!fileError || isUploading}
+              >
+                {isUploading ? (
+                  <LoaderCircle className="animate-spin" aria-hidden="true" />
+                ) : (
+                  <UploadCloud aria-hidden="true" />
+                )}
+                {isUploading
+                  ? t("scan.import.uploading")
+                  : t("scan.import.upload")}
+              </Button>
+            </div>
           </div>
 
           {selectedFile ? (
@@ -471,23 +487,6 @@ export function ScanPage() {
               </div>
             </div>
           ) : null}
-
-          <div className="mt-5">
-            <Button
-              type="button"
-              onClick={() => void handleImport()}
-              disabled={!selectedFile || !!fileError || isUploading}
-            >
-              {isUploading ? (
-                <LoaderCircle className="animate-spin" aria-hidden="true" />
-              ) : (
-                <UploadCloud aria-hidden="true" />
-              )}
-              {isUploading
-                ? t("scan.import.uploading")
-                : t("scan.import.upload")}
-            </Button>
-          </div>
         </Card>
 
         <Card className="cq-hero-card relative flex h-full flex-col overflow-hidden p-6">

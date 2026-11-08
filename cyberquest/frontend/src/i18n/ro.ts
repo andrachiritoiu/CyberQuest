@@ -68,9 +68,6 @@ export const ro: Record<TranslationKey, string> = {
   "common.close": "Închide",
   "common.skipToContent": "Sari la conținutul principal",
   "common.notProvided": "Nefurnizat",
-  "common.demoBannerTitle": "Date demo",
-  "common.demoBannerBody":
-    "Acest panou afișează o scanare simulată a unei rețele de domiciliu exemplu. CyberQuest nu a scanat o rețea reală.",
   "common.backToDashboard": "Înapoi la panoul de control",
   "common.retry": "Reîncearcă",
   "common.loading": "Se încarcă…",
@@ -79,9 +76,6 @@ export const ro: Record<TranslationKey, string> = {
   "common.emptyTitle": "Încă nu există date de scanare",
   "common.emptyBody":
     "După finalizarea unei scanări, dispozitivele și constatările vor apărea aici.",
-
-  "sidebar.demoTitle": "Spațiu demo",
-  "sidebar.demoBody": "Doar date simulate — nicio rețea reală nu a fost scanată.",
 
   "comingSoon.badge": "În dezvoltare",
   "comingSoon.title": "În curând",
@@ -473,9 +467,6 @@ export const ro: Record<TranslationKey, string> = {
     "Importă un raport de scanare sau pornește o verificare autorizată a rețelei.",
   "scan.page.subtitleEnterprise":
     "Importă rezultate XML sau pornește o evaluare autorizată de backend.",
-  "scan.mockNoticeTitle": "Mod demo",
-  "scan.mockNoticeBody":
-    "Importurile și scanările live sunt simulate în acest browser. Nu se efectuează operațiuni de rețea și XML-ul încărcat nu este executat.",
 
   "scan.import.title": "Importă rezultatele scanării",
   "scan.import.subtitleFamily":

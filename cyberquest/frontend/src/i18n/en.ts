@@ -63,9 +63,6 @@ export const en = {
   "common.close": "Close",
   "common.skipToContent": "Skip to main content",
   "common.notProvided": "Not provided",
-  "common.demoBannerTitle": "Demo scan data",
-  "common.demoBannerBody":
-    "This dashboard shows a simulated scan of a sample home network. CyberQuest has not scanned a real network.",
   "common.backToDashboard": "Back to dashboard",
   "common.retry": "Try again",
   "common.loading": "Loading…",
@@ -74,9 +71,6 @@ export const en = {
   "common.emptyTitle": "No scan data yet",
   "common.emptyBody":
     "Once a scan completes, the devices and findings will appear here.",
-
-  "sidebar.demoTitle": "Demo workspace",
-  "sidebar.demoBody": "Mock data only — no real network was scanned.",
 
   "comingSoon.badge": "In development",
   "comingSoon.title": "Coming soon",
@@ -461,9 +455,6 @@ export const en = {
     "Import a scan report or start an authorized network check.",
   "scan.page.subtitleEnterprise":
     "Import XML scan results or start a backend-authorized assessment.",
-  "scan.mockNoticeTitle": "Demo mode",
-  "scan.mockNoticeBody":
-    "Imports and live scans are simulated in this browser. No network operations are performed and uploaded XML is not executed.",
 
   "scan.import.title": "Import scan results",
   "scan.import.subtitleFamily":
