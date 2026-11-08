@@ -24,7 +24,8 @@ public final class AgentRuntime {
                 .filter(value -> !value.isEmpty())
                 .toList();
         Path directory = Path.of(env("CYBERQUEST_SCANS_DIRECTORY", "data/agent-scans"));
-        return new AgentScanService(nmap, new AgentUploader.Http(), team, allowlist, directory);
+        return new AgentScanService(nmap, new AgentUploader.Http(), new AgentHostnames(runner),
+                team, allowlist, directory);
     }
 
     private static String env(String key, String fallback) {

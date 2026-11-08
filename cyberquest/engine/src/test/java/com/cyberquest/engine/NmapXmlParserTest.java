@@ -20,6 +20,7 @@ public final class NmapXmlParserTest {
         run("normal XML, version and masked MAC", NmapXmlParserTest::normal);
         run("multiple hosts", NmapXmlParserTest::multipleHosts);
         run("missing optional information", NmapXmlParserTest::missingInformation);
+        run("hostname variants", NmapXmlParserTest::hostnameVariants);
         run("malformed XML", () -> rejects("<nmaprun><host></nmaprun>"));
         run("XXE local file", NmapXmlParserTest::xxe);
         run("valid bare Nmap DOCTYPE", NmapXmlParserTest::bareDoctype);
@@ -170,6 +171,18 @@ public final class NmapXmlParserTest {
         equal(null, device.macMasked());
         equal(new Port(80, "tcp", null, null, null), device.ports().getFirst());
         equal(new Port(443, "tcp", null, "https", null), device.ports().get(1));
+    }
+
+    private static void hostnameVariants() throws Exception {
+        equal("first.lan", parse(scan("<hostnames><hostname name=\"first.lan\"/>"
+                + "<hostname name=\"second.lan\"/></hostnames>")).getFirst().hostname());
+        equal(null, parse(scan("<hostnames><hostname name=\"   \"/></hostnames>"))
+                .getFirst().hostname());
+        equal(null, parse(scan("<hostnames><hostname name=\"" + "a".repeat(254)
+                + "\"/></hostnames>")).getFirst().hostname());
+        equal("<b>text</b>", parse(scan("<hostnames><hostname name=\"&lt;b&gt;text&lt;/b&gt;\"/>"
+                + "</hostnames>")).getFirst().hostname());
+        equal(null, parse(scan("")).getFirst().hostname());
     }
 
     private static void xxe() throws Exception {

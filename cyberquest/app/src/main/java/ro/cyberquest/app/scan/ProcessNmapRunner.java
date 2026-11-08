@@ -12,6 +12,7 @@ import ro.cyberquest.engine.guard.ScopeGuard;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.PosixFilePermissions;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
@@ -84,6 +85,7 @@ public class ProcessNmapRunner implements NmapRunner {
         Path mergedXml = null;
         try {
             Files.createDirectories(outputDirectory);
+            harden(outputDirectory, "rwx------");
             tempDirectory = Files.createTempDirectory("cyberquest-nmap-");
             tcpXml = tempDirectory.resolve("tcp.xml");
             udpXml = tempDirectory.resolve("udp.xml");
@@ -101,6 +103,7 @@ public class ProcessNmapRunner implements NmapRunner {
             requireSuccess("UDP scan", udp, udpTimeoutSeconds);
 
             merger.merge(List.of(tcpXml, udpXml), mergedXml);
+            harden(mergedXml, "rw-------");
             validateMergedXml(mergedXml);
             return new NmapScanResult(normalizedTarget, mergedXml);
         } catch (NmapScanException e) {
@@ -118,6 +121,17 @@ public class ProcessNmapRunner implements NmapRunner {
             deleteQuietly(tcpXml);
             deleteQuietly(udpXml);
             deleteQuietly(tempDirectory);
+        }
+    }
+
+    /** Raw reports may contain real MACs/hostnames: owner-only, best effort. */
+    private static void harden(Path path, String permissions) {
+        try {
+            if (Files.exists(path)) {
+                Files.setPosixFilePermissions(path, PosixFilePermissions.fromString(permissions));
+            }
+        } catch (Exception ignored) {
+            // Non-POSIX file systems keep their platform defaults.
         }
     }
 

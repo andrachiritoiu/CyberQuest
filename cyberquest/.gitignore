@@ -24,3 +24,15 @@ data/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Runtime scans, agent artifacts and local secrets
+# (data/ above already covers the default SQLite DB and raw scan directories)
+agent-scans/
+*.db-journal
+*.log
+hs_err_pid*
+replay_pid*
+cyberquest-agent.zip
+.cyberquest/
+paired-agent.json
+*.tmp

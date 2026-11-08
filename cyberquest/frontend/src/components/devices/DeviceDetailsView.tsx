@@ -107,7 +107,7 @@ export function DeviceDetailsView({
           />
           <InfoField
             label={t("devices.hostname")}
-            value={device.hostname || t("common.notProvided")}
+            value={device.hostname || t("devices.hostnameUnknown")}
             mono
           />
           <InfoField

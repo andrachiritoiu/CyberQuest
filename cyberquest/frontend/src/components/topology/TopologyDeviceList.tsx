@@ -155,7 +155,7 @@ export function TopologyDeviceList({
                           ) : null}
                         </span>
                         <span className="block truncate font-mono text-[10px] text-ink-500">
-                          {device.hostname || t("common.notProvided")}
+                          {device.hostname || t("devices.hostnameUnknown")}
                         </span>
                       </span>
                     </button>

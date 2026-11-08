@@ -2,10 +2,12 @@ package ro.cyberquest.app.pairing;
 
 import com.cyberquest.engine.NmapXmlParser;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.time.Instant;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipFile;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.FileSystemResource;
@@ -15,6 +17,7 @@ import org.springframework.web.multipart.MultipartFile;
 import ro.cyberquest.app.api.ApiException;
 import ro.cyberquest.app.history.ImportService;
 import ro.cyberquest.app.scan.NmapScanException;
+import ro.cyberquest.app.scan.NmapXmlHostnameEnricher;
 import ro.cyberquest.app.scan.NmapXmlMerger;
 
 @RestController
@@ -29,13 +32,16 @@ public class LocalPairingController {
 
     private final LocalPairingService service;
     private final NmapXmlMerger merger;
+    private final NmapXmlHostnameEnricher enricher;
     private final ImportService importer;
     private final Path artifact;
 
-    public LocalPairingController(LocalPairingService service, NmapXmlMerger merger, ImportService importer,
+    public LocalPairingController(LocalPairingService service, NmapXmlMerger merger,
+            NmapXmlHostnameEnricher enricher, ImportService importer,
             @Value("${cyberquest.pairing.download:agent/target/cyberquest-agent.zip}") String artifact) {
         this.service=service;
         this.merger=merger;
+        this.enricher=enricher;
         this.importer=importer;
         Path configured=Path.of(artifact);
         if ("agent/target/cyberquest-agent.zip".equals(artifact) && !Files.exists(configured))
@@ -61,7 +67,8 @@ public class LocalPairingController {
      */
     @PostMapping(path="/scans/import", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
     public ImportResult importAgentScan(@RequestHeader("X-Agent-Credential") String credential,
-            @RequestPart("tcp") MultipartFile tcp, @RequestPart("udp") MultipartFile udp) throws IOException {
+            @RequestPart("tcp") MultipartFile tcp, @RequestPart("udp") MultipartFile udp,
+            @RequestPart(value="hostnames", required=false) MultipartFile hostnames) throws IOException {
         service.verifyAgent(credential);
         if (tcp == null || udp == null || tcp.isEmpty() || udp.isEmpty()) {
             throw new ApiException(HttpStatus.BAD_REQUEST,"FILE_REQUIRED",
@@ -79,6 +86,11 @@ public class LocalPairingController {
             udp.transferTo(udpXml);
             merger.merge(List.of(tcpXml, udpXml), merged);
             byte[] xml = Files.readAllBytes(merged);
+            if (hostnames != null && !hostnames.isEmpty()) {
+                Map<String, String> hints = enricher.parseHints(
+                        new String(hostnames.getBytes(), StandardCharsets.UTF_8));
+                xml = enricher.apply(xml, hints);
+            }
             var scan = importer.importXml("agent-scan-" + Instant.now().toEpochMilli() + ".xml", xml);
             return new ImportResult(scan.scanId());
         } catch (NmapScanException e) {
