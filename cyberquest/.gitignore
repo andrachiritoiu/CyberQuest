@@ -4,8 +4,14 @@ frontend/node_modules/
 frontend/dist/
 app/src/main/resources/static/
 
-# Date locale (istoric SQLite)
-data/
+# Date locale (istoric SQLite, pairing.key, live-scans, agent-scans, loguri), create relativ la directorul de pornire:
+#   /data/        java -jar din cyberquest/ (README, scripts/windows/run.cmd), agentul pornit din cyberquest/
+#   /app/data/    ./mvnw -pl app spring-boot:run si testele app (directorul de lucru = app/)
+#   /agent/data/  ./mvnw -pl agent spring-boot:run si testele agent (directorul de lucru = agent/)
+# Ancorate: un director "data" din cod sursa (ex. frontend/.../visualization/data/) NU este ignorat.
+/data/
+/app/data/
+/agent/data/
 *.db
 *.db-wal
 *.db-shm
