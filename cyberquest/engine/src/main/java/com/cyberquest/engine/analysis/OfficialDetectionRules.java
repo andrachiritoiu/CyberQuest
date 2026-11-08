@@ -34,7 +34,8 @@ public enum OfficialDetectionRules implements DetectionRule {
     FTP_CLEARTEXT("medium", 10, p -> service(p, "ftp")),
     HTTP_ADMIN_CLEARTEXT("medium", 10, OfficialDetectionRules::isHttpAdmin),
     SMB_EXPOSED("medium", 10, p -> service(p, "microsoft-ds", "netbios-ssn")),
-    MQTT_EXPOSED("medium", 10, p -> service(p, "mqtt", "mosquitto")),
+    // Brief: numai serviciul nmap "mqtt". Un alias (ex. "mosquitto") ar adauga randuri fata de Validation Set.
+    MQTT_EXPOSED("medium", 10, p -> service(p, "mqtt")),
     UPNP_EXPOSED("medium", 10, p -> "udp".equals(p.protocol()) && service(p, "upnp")),
     SNMP_EXPOSED("medium", 10, p -> "udp".equals(p.protocol()) && service(p, "snmp")),
     PRINTER_RAW_EXPOSED("low", 5, p -> service(p, "jetdirect")),

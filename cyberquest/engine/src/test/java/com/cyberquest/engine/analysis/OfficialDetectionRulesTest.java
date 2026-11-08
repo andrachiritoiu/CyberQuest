@@ -53,16 +53,17 @@ public final class OfficialDetectionRulesTest {
         run("no port-number-only guesses", OfficialDetectionRulesTest::portNumbers);
         run("parser to registered engine integration", OfficialDetectionRulesTest::integration);
         run("MQTT exact mqtt service", () -> mqttXml(1883, "open", "mqtt", null, 1));
-        run("MQTT exact mosquitto service alias", () -> mqttXml(1883, "open", "mosquitto", null, 1));
-        run("closed mosquitto is not exposed", () -> mqttXml(1883, "closed", "mosquitto", null, 0));
+        // Brief: MQTT_EXPOSED se decide numai dupa numele de serviciu nmap "mqtt" (fara alias-uri).
+        run("mosquitto service name is not the brief's mqtt", () -> mqttXml(1883, "open", "mosquitto", null, 0));
+        run("closed mqtt is not exposed", () -> mqttXml(1883, "closed", "mqtt", null, 0));
         run("unrelated service on MQTT port is not MQTT", () -> mqttXml(1883, "open", "http", null, 0));
-        run("mosquitto on nonstandard port", () -> mqttXml(49123, "open", "mosquitto", null, 1));
+        run("mqtt on nonstandard port", () -> mqttXml(49123, "open", "mqtt", null, 1));
         run("mqtt service with Mosquitto product produces exactly one finding", () -> mqttXml(1883, "open", "mqtt", "Mosquitto", 1));
-        run("filtered and ambiguous mosquitto states are not open", () -> {
-            mqttXml(1883, "filtered", "mosquitto", null, 0);
-            mqttXml(1883, "open|filtered", "mosquitto", null, 0);
+        run("filtered and ambiguous mqtt states are not open", () -> {
+            mqttXml(1883, "filtered", "mqtt", null, 0);
+            mqttXml(1883, "open|filtered", "mqtt", null, 0);
         });
-        run("MQTT aliases preserve exact case-sensitive matching", () -> {
+        run("MQTT matching is exact and case-sensitive", () -> {
             for (String name : List.of("not-mqtt", "mqtt-proxy", "mosquitto-admin", "MQTT", "Mosquitto")) {
                 mqttXml(1883, "open", name, null, 0);
             }
