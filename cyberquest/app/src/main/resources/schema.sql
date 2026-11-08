@@ -115,3 +115,22 @@ CREATE TABLE IF NOT EXISTS local_agent_rate (
     window_start INTEGER NOT NULL,
     attempts INTEGER NOT NULL
 );
+-- One pending scan request at a time for the single paired local agent.
+-- The agent reports its detected network and the resulting scan_id through
+-- the existing heartbeat channel; the backend never contacts the agent.
+CREATE TABLE IF NOT EXISTS local_agent_scan (
+    id                INTEGER PRIMARY KEY CHECK(id=1),
+    request_id        TEXT,
+    target            TEXT,
+    confirm           INTEGER NOT NULL DEFAULT 0,
+    status            TEXT    NOT NULL DEFAULT 'IDLE',
+    scan_id           INTEGER,
+    error             TEXT,
+    network_interface TEXT,
+    network_ip        TEXT,
+    network_subnet    TEXT,
+    network_gateway   TEXT,
+    network_ssid      TEXT,
+    created_at        INTEGER,
+    updated_at        INTEGER
+);

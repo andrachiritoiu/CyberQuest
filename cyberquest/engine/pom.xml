@@ -22,4 +22,23 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <!-- The agent repackages itself in process-test-classes (so `mvn test` produces
+         the downloadable ZIP). Seed the engine JAR in an earlier phase so the
+         reactor resolves it as a JAR instead of a classes directory and includes
+         it in BOOT-INF/lib. `package` reuses this execution, it is not duplicated. -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-jar</id>
+                        <phase>process-classes</phase>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

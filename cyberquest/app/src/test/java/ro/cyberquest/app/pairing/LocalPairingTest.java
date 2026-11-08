@@ -39,6 +39,7 @@ class LocalPairingTest {
     @BeforeEach void reset(){
         db.update("DELETE FROM local_agent_pairing");
         db.update("DELETE FROM local_agent_rate");
+        db.update("DELETE FROM local_agent_scan");
     }
     String ticket(){return secrets.token();}
 
@@ -192,6 +193,40 @@ class LocalPairingTest {
         try{
             org.awaitility.Awaitility.await().atMost(Duration.ofSeconds(15)).until(()->"CONNECTED".equals(service.status().status()));
         }finally{resumed.destroyForcibly();resumed.waitFor(5,TimeUnit.SECONDS);}
+    }
+
+    @Test void scanRequestRequiresAPairedAgent() {
+        assertEquals(409,assertThrows(ApiException.class,()->service.requestScan("192.168.1.0/24",true)).status().value());
+    }
+
+    @Test void scanRequestIsDeliveredOnHeartbeatAndResultIsRecorded() throws Exception {
+        String ticket=ticket();
+        var claim=service.claim(service.generate().code(),"Agent",ticket);
+        service.confirm(claim.claimId());
+        String credential=service.poll(claim.claimId(),ticket).credential();
+        service.heartbeat(credential);
+        assertEquals("CONNECTED",service.status().status());
+
+        assertThrows(ApiException.class,()->service.requestScan("192.168.1.0/24",false));
+        var requested=service.requestScan("192.168.1.0/24",true);
+        assertEquals("PENDING",requested.status());
+        assertTrue(requested.confirm());
+
+        var delivered=service.heartbeat(credential,new LocalPairingService.Heartbeat(
+                new LocalPairingService.NetworkView("wlp2s0","192.168.1.42","192.168.1.0/24","192.168.1.1","RSH-devspark"),null));
+        assertEquals("RUNNING",delivered.scan().status());
+        assertEquals(requested.requestId(),delivered.scan().requestId());
+        assertEquals("192.168.1.0/24",delivered.scan().target());
+        assertEquals("wlp2s0",delivered.network().interfaceName());
+
+        // One scan at a time.
+        assertEquals(409,assertThrows(ApiException.class,()->service.requestScan("192.168.1.0/24",true)).status().value());
+
+        var done=service.heartbeat(credential,new LocalPairingService.Heartbeat(null,
+                new LocalPairingService.ScanResult(requested.requestId(),"DONE",42L,null)));
+        assertEquals("DONE",done.scan().status());
+        assertEquals(Long.valueOf(42),done.scan().scanId());
+        assertNull(done.scan().error());
     }
 
     private Process startCli(Path jar,String command,Path credential,String...args) throws Exception {
