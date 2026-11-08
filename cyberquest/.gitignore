@@ -8,7 +8,9 @@ app/src/main/resources/static/
 #   /data/        java -jar din cyberquest/ (README, scripts/windows/run.cmd), agentul pornit din cyberquest/
 #   /app/data/    ./mvnw -pl app spring-boot:run si testele app (directorul de lucru = app/)
 #   /agent/data/  ./mvnw -pl agent spring-boot:run si testele agent (directorul de lucru = agent/)
-# Ancorate: un director "data" din cod sursa (ex. frontend/.../visualization/data/) NU este ignorat.
+# Ancorate: un director "data" din cod sursa NU este ignorat (ex. Network Map:
+# frontend/src/features/network-map/visualization/data/DemoDataProvider.ts, smart-home-topology/src/data/),
+# deci nu mai e nevoie de exceptii "!" pentru ele.
 /data/
 /app/data/
 /agent/data/

@@ -1,0 +1,121 @@
+package ro.cyberquest.agent;
+
+import ro.cyberquest.engine.guard.GuardDecision;
+import ro.cyberquest.engine.guard.NetworkContext;
+import ro.cyberquest.engine.guard.ScopeGuard;
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/**
+ * Executes one browser-requested scan on the agent host.
+ *
+ * <p>Order is mandatory: detect network (caller) -&gt; ScopeGuard -&gt; Nmap TCP
+ * -&gt; Nmap UDP -&gt; backend import. ScopeGuard is the same engine class used by
+ * the backend; the agent never bypasses it and never derives Nmap arguments
+ * from raw request text (the normalized target is the only target passed).</p>
+ */
+public final class AgentScanService {
+    public record Job(String requestId, String target, Boolean confirm) { }
+
+    public record Outcome(String requestId, String status, Long scanId, String error) {
+        public static Outcome failed(String id, String error) {
+            return new Outcome(id, "FAILED", null, error);
+        }
+    }
+
+    private final NmapService nmap;
+    private final AgentUploader uploader;
+    private final String teamName;
+    private final List<String> allowlist;
+    private final Path directory;
+    private final Semaphore permit = new Semaphore(1);
+    private final AtomicInteger attempted = new AtomicInteger();
+
+    public AgentScanService(NmapService nmap, AgentUploader uploader, String teamName,
+                            List<String> allowlist, Path directory) {
+        this.nmap = nmap;
+        this.uploader = uploader;
+        this.teamName = teamName;
+        this.allowlist = allowlist == null ? List.of() : List.copyOf(allowlist);
+        this.directory = directory;
+    }
+
+    public Outcome run(Job job, AgentNetwork.Info network, URI backend, String credential) {
+        String id = job == null ? null : job.requestId();
+        Path tcp = null;
+        Path udp = null;
+        if (!permit.tryAcquire()) return Outcome.failed(id, "A scan is already running.");
+        try {
+            if (job == null || id == null || id.isBlank()) return Outcome.failed(id, "Invalid scan request.");
+            if (attempted.incrementAndGet() > 10) {
+                return Outcome.failed(id, "Session scan limit reached; restart the agent.");
+            }
+            String target = job.target() == null || job.target().isBlank()
+                    ? (network == null ? null : network.subnet())
+                    : job.target();
+            if (target == null || target.isBlank()) {
+                return Outcome.failed(id, "No target and no detected subnet. Connect to the authorized network first.");
+            }
+            NetworkContext context = new NetworkContext(
+                    network == null ? null : network.subnet(),
+                    network == null ? null : network.ssid(),
+                    allowlist, teamName);
+            GuardDecision decision = ScopeGuard.check(target, context, Boolean.TRUE.equals(job.confirm()));
+            if (!decision.allowed()) {
+                return Outcome.failed(id, decision.code().name() + ": " + decision.messageEn());
+            }
+
+            var status = nmap.status();
+            if (!status.installed()) return Outcome.failed(id, status.message());
+
+            Files.createDirectories(directory);
+            String scan = UUID.randomUUID().toString();
+            tcp = directory.resolve("scan-" + scan + "-tcp.xml");
+            udp = directory.resolve("scan-" + scan + "-udp.xml");
+
+            var tcpResult = nmap.scanTcp(tcp, decision.normalizedTarget());
+            if (tcpResult.timedOut()) return Outcome.failed(id, "TCP scan timed out.");
+            if (!Integer.valueOf(0).equals(tcpResult.exitCode())) {
+                return Outcome.failed(id, "TCP scan failed: " + trim(tcpResult.diagnostics()));
+            }
+            var udpResult = nmap.scanUdp(udp, decision.normalizedTarget());
+            if (udpResult.timedOut()) return Outcome.failed(id, "UDP scan timed out.");
+            if (!Integer.valueOf(0).equals(udpResult.exitCode())) {
+                return Outcome.failed(id, "UDP scan failed: " + trim(udpResult.diagnostics()));
+            }
+            if (!Files.isRegularFile(tcp) || !Files.isRegularFile(udp)) {
+                return Outcome.failed(id, "Nmap did not produce both XML reports.");
+            }
+
+            long scanId = uploader.upload(backend, credential, tcp, udp);
+            return new Outcome(id, "DONE", scanId, null);
+        } catch (Exception e) {
+            return Outcome.failed(id, e.getMessage() == null ? "Scan failed." : e.getMessage());
+        } finally {
+            deleteQuietly(tcp);
+            deleteQuietly(udp);
+            permit.release();
+        }
+    }
+
+    private static String trim(String diagnostics) {
+        if (diagnostics == null) return "no diagnostics";
+        String value = diagnostics.trim().replaceAll("\\s+", " ");
+        return value.length() <= 300 ? value : value.substring(0, 300);
+    }
+
+    private static void deleteQuietly(Path path) {
+        if (path == null) return;
+        try {
+            Files.deleteIfExists(path);
+        } catch (Exception ignored) {
+            // Scan output may contain sensitive data; a failure to delete is not
+            // fatal here, but the directory is private to the current user.
+        }
+    }
+}

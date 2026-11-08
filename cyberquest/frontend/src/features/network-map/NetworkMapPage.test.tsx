@@ -26,7 +26,7 @@ function fixture(): ScanResult {
     meta: { scannedAt: "2026-11-08T00:00:00Z", durationSeconds: 1, scannerVersion: "supplied" },
     score: { value: 90, status: "attention" },
     devices: [{ id: "actual-device", name: "Actual broker", ipAddress: "192.0.2.41", category: "other", ports: [{ port: 8183, protocol: "tcp", service: "mosquitto" }] }],
-    findings: [{ id: "actual-finding", deviceId: "actual-device", code: "MQTT_EXPOSED", severity: "medium", port: 8183, protocol: "tcp", title: localized, description: localized, familyTitle: null, familyDescription: null, explanation: null, evidenceLine: "Actual supplied evidence", recommendation: null, familyRecommendation: null, steps: null }],
+    findings: [{ id: "actual-finding", deviceId: "actual-device", code: "MQTT_EXPOSED", severity: "medium", port: 8183, protocol: "tcp", title: localized, description: localized, familyTitle: null, familyDescription: null, explanation: null, evidence: "Actual supplied evidence", evidenceLine: 11, recommendation: null, familyRecommendation: null, steps: null }],
     deviceSummary: { total: 1, safe: 0, attention: 1, highRisk: 0 }, findingSummary: { total: 1, bySeverity: { medium: 1 } },
   };
 }
@@ -56,7 +56,7 @@ describe("Additive network page integration", () => {
 describe("Existing menu preservation", () => {
   it.each(["family", "enterprise"] as const)("adds exactly one translated entry in %s", mode => {
     const items = getNavItems(mode); expect(items.filter(item => item.path === "/network-map")).toHaveLength(1);
-    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/settings", "/management/agent"] : ["/dashboard", "/scan", "/devices", "/findings", "/history", "/notifications", "/settings", "/management/agent"];
+    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/phishing-awareness", "/settings", "/management/agent"] : ["/dashboard", "/scan", "/devices", "/topology", "/findings", "/phishing-awareness", "/history", "/notifications", "/settings", "/management/agent"];
     expect(items.filter(item => item.path !== "/network-map").map(item => item.path)).toEqual(original);
     expect(translate("ro", "nav.networkMap")).toBe("Harta rețelei"); expect(translate("en", "nav.networkMap")).toBe("Network Map");
   });

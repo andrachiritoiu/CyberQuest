@@ -33,9 +33,11 @@ Full backend/frontend startup, API/security details and manual tests:
 The ZIP also includes this full guide as `PAIRING.md` for offline reading.
 
 Separate Spring Boot module targeting Java 21, bound to 127.0.0.1:8765 even
-if server.address or server.port are overridden. V1 supports only the literal
-127.0.0.1. LAN subnets, public IPs, hostnames and IPv6 are intentionally rejected.
-The app module's existing live-scan behavior is unchanged by pairing.
+if server.address or server.port are overridden. The legacy local scan API
+(`POST /api/local/scan`) still supports only the literal 127.0.0.1; LAN
+subnets, public IPs, hostnames and IPv6 are intentionally rejected there.
+The paired control channel below handles the authorized LAN. The app module's
+existing live-scan behavior is unchanged by pairing.
 
 ## Build and run on Windows
 
@@ -129,6 +131,31 @@ review old XML files and remove them when no longer needed.
 Keep the scan directory private to the current user; XML and diagnostics may
 contain sensitive information. A process already able to alter the user's
 files is outside this agent's protection boundary.
+
+## Browser-requested LAN scan (paired agent)
+
+After pairing, the agent heartbeats every 3 seconds. The browser queues one
+scan on the backend (`POST /api/local-agent/scan`); the next heartbeat returns
+it. The agent then:
+
+1. Detects the active interface, IPv4 address, subnet, gateway and Wi-Fi SSID
+   from the host (`ip -j route`, `ip -j addr`, optional `nmcli`).
+2. Runs the engine's ScopeGuard with the detected network, the optional
+   allowlist, the exact `RSH-<team>` SSID and the explicit confirmation.
+3. Runs Nmap as argument lists: top-1000 TCP (`-sS -sV --top-ports 1000`,
+   http-title) and UDP `53,123,161,1900,5353` (`-sU -sV --version-light`).
+4. Uploads both XML reports with its pairing credential; the backend merges
+   them with the existing merger and imports them through the official engine.
+5. Reports the `scan_id` on the next heartbeat; the UI links to the scan.
+
+No scan starts when the agent launches. Network detection is Linux-only in this
+build (Windows pairing works, but Windows network detection is not implemented;
+use the backend live scan on the same host). Nmap needs privileges for `-sS/-sU`
+(root or `cap_net_raw`). Environment overrides: `CYBERQUEST_TEAM_NAME` (default
+`devspark`), `CYBERQUEST_SCAN_ALLOWLIST` (comma-separated),
+`CYBERQUEST_TCP_TIMEOUT_SECONDS` (360), `CYBERQUEST_UDP_TIMEOUT_SECONDS` (180),
+`CYBERQUEST_SCANS_DIRECTORY` (default `data/agent-scans`). The legacy
+`POST /api/local/scan` loopback API is unchanged.
 
 ## Engine integration and coverage
 

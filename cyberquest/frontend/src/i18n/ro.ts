@@ -14,6 +14,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.networkMap": "Harta rețelei",
   "nav.devices": "Dispozitive",
   "nav.findings": "Constatări de securitate",
+  "nav.topology": "Topologia rețelei",
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
@@ -307,6 +308,60 @@ export const ro: Record<TranslationKey, string> = {
   "trace.detail.most_dangerous_ip": "IP prioritar",
   "trace.detail.first_fix_code": "Codul primei remedieri",
 
+  "topology.title": "Topologia rețelei",
+  "topology.subtitle":
+    "Vedere logică a rețelei {network}, din scanarea din {time}.",
+  "topology.subtitleEmpty":
+    "Vedere logică a dispozitivelor raportate de această scanare.",
+  "topology.selectScan": "Scanare",
+  "topology.devices": "{count} dispozitive",
+  "topology.canvasLabel":
+    "Diagrama topologiei rețelei cu {count} dispozitive",
+  "topology.gateway": "Router / poartă",
+  "topology.networkNode": "Rețea scanată",
+  "topology.networkNote":
+    "Nod neutru: backendul nu a identificat un singur router.",
+  "topology.viewDetails": "Vezi detalii",
+  "topology.viewDetailsAria": "Vezi detaliile pentru {device}",
+  "topology.selectDevice": "Evidențiază {device} în topologie",
+  "topology.disclaimer.title": "Apartenență logică la rețea",
+  "topology.disclaimer.body":
+    "Legăturile indică apartenența la rețea, nu traficul observat.",
+  "topology.gatewayNote":
+    "Poarta este afișată doar când backendul raportează exact un dispozitiv de tip router. Altfel, dispozitivele sunt grupate sub un nod neutru de rețea scanată.",
+  "topology.legend.title": "Legendă",
+  "topology.legend.subtitle":
+    "Cum se citesc topologia, indicatorii de risc și liniile de conexiune.",
+  "topology.legend.gatewayNode": "Nod router / poartă",
+  "topology.legend.deviceNode": "Dispozitiv descoperit",
+  "topology.legend.networkNode": "Nod de rețea scanată",
+  "topology.legend.connection": "Legătură logică",
+  "topology.legend.connectionBody":
+    "Doar apartenență la rețea. Nu implică trafic, fluxuri sau atacuri.",
+  "topology.legend.deviceRiskTitle": "Risc de dispozitiv de la backend",
+  "topology.legend.severityTitle":
+    "Cea mai mare severitate de constatare",
+  "topology.legend.unassessedTitle": "Necunoscut / neevaluat",
+  "topology.legend.noRisk":
+    "Această scanare nu a raportat risc de dispozitiv și nicio constatare pentru aceste dispozitive.",
+  "topology.legend.riskNote":
+    "Etichetele de risc folosesc riscul de dispozitiv de la backend când există, altfel cea mai mare severitate de constatare pentru dispozitiv. CyberQuest nu calculează un scor de risc.",
+  "topology.noDevices.title": "Niciun dispozitiv raportat",
+  "topology.noDevices.body":
+    "Această scanare finalizată nu a raportat dispozitive, deci nu există topologie de desenat.",
+  "topology.risk.unassessed": "Neevaluat",
+  "topology.deviceList.title": "Dispozitive în această scanare",
+  "topology.deviceList.subtitle":
+    "Listă accesibilă cu toate dispozitivele din diagramă. Selectează un dispozitiv pentru a-i evidenția nodul.",
+  "topology.deviceList.caption":
+    "Dispozitive în topologia rețelei pentru scanarea {id}",
+  "topology.deviceList.device": "Dispozitiv",
+  "topology.deviceList.ip": "Adresă IP",
+  "topology.deviceList.type": "Tip",
+  "topology.deviceList.risk": "Indicator de risc",
+  "topology.deviceList.actions": "Acțiuni",
+  "topology.deviceList.gateway": "Poartă",
+
   "report.download": "Descarcă raportul",
   "report.downloading": "Se generează PDF-ul…",
   "report.ready": "Raportul a fost descărcat.",
@@ -500,6 +555,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.notifications": "Notificări",
   "nav.academy": "Academia copiilor",
   "nav.senior": "Mod senior",
+  "nav.phishingAwareness": "Conștientizare phishing",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",
@@ -1319,4 +1375,83 @@ export const ro: Record<TranslationKey, string> = {
     "Cere ajutorul unei persoane de încredere dacă nu ești sigur.",
   "antiScam.practiceAgain": "Exersează din nou",
   "antiScam.backHome": "Înapoi la Modul senior",
+
+  "phishingAwareness.title": "Capcana phishing",
+  "phishingAwareness.subtitleFamily":
+    "Citește patru mesaje fictive, alege răspunsul cel mai sigur și află scorul tău de conștientizare.",
+  "phishingAwareness.subtitleEnterprise":
+    "O evaluare scurtă de conștientizare phishing cu mesaje fictive. Este independentă de scorul de securitate al rețelei.",
+  "phishingAwareness.backToAcademy":
+    "Înapoi la Academia pentru copii",
+  "phishingAwareness.backToDashboard": "Înapoi la panoul de control",
+  "phishingAwareness.progress": "Scenariul {current} din {total}",
+  "phishingAwareness.progressLabel": "Progresul evaluării",
+  "phishingAwareness.intro.badge": "Evaluare de conștientizare",
+  "phishingAwareness.intro.lastScore": "Scor anterior: {score}%",
+  "phishingAwareness.intro.title": "Poți recunoaște capcana?",
+  "phishingAwareness.intro.body":
+    "Mesajele de phishing folosesc des urgența, frica sau un premiu ca să te facă să acționezi înainte să verifici. Această evaluare scurtă arată patru capcane comune și răspunsul mai sigur.",
+  "phishingAwareness.intro.howTitle": "Cum funcționează",
+  "phishingAwareness.intro.how1":
+    "Citește mesajul fictiv și verifică expeditorul.",
+  "phishingAwareness.intro.how2":
+    "Alege răspunsul pe care l-ai folosi în realitate.",
+  "phishingAwareness.intro.how3":
+    "Vezi imediat semnalele de alarmă și sfatul practic.",
+  "phishingAwareness.intro.fiction":
+    "Toate mesajele, expeditorii și organizațiile sunt fictive. Nu trimite date personale reale și nu accesa adresele menționate.",
+  "phishingAwareness.intro.separation":
+    "Această evaluare este separată de scorul de securitate al rețelei și nu îl modifică. Nu oferă XP în Academia pentru copii.",
+  "phishingAwareness.intro.statScenarios": "scenarii fictive",
+  "phishingAwareness.intro.statScale": "scor de conștientizare",
+  "phishingAwareness.start": "Începe evaluarea",
+  "phishingAwareness.senderLabel": "De la",
+  "phishingAwareness.subjectLabel": "Subiect",
+  "phishingAwareness.fictionNote":
+    "Mesaj fictiv. Nu răspunde și nu trimite date personale.",
+  "phishingAwareness.answerHint": "Alege răspunsul cel mai sigur.",
+  "phishingAwareness.channel.sms": "SMS",
+  "phishingAwareness.channel.chat": "Chat",
+  "phishingAwareness.channel.email": "E-mail",
+  "phishingAwareness.category.banking": "Înșelăciune bancară",
+  "phishingAwareness.category.delivery": "Înșelăciune cu livrare",
+  "phishingAwareness.category.prize": "Înșelăciune cu premiu",
+  "phishingAwareness.category.impersonation": "Impersonare",
+  "phishingAwareness.feedback.correctTitle": "Bună observație.",
+  "phishingAwareness.feedback.incorrectTitle":
+    "Așa funcționează o capcană de phishing.",
+  "phishingAwareness.feedback.yourChoice": "Ai ales: {answer}",
+  "phishingAwareness.feedback.correctChoice":
+    "Răspunsul cel mai sigur: {answer}",
+  "phishingAwareness.feedback.indicatorsTitle": "Semne de alarmă",
+  "phishingAwareness.feedback.recommendationTitle":
+    "Ce să faci în schimb",
+  "phishingAwareness.next": "Scenariul următor",
+  "phishingAwareness.seeResults": "Vezi scorul de conștientizare",
+  "phishingAwareness.results.scoreLabel": "Conștientizare phishing",
+  "phishingAwareness.results.kicker": "Evaluare finalizată",
+  "phishingAwareness.results.title":
+    "Scorul tău de conștientizare phishing",
+  "phishingAwareness.results.subtitle":
+    "Ai ales răspunsul cel mai sigur în {correct} din {total} scenarii fictive.",
+  "phishingAwareness.results.formula":
+    "{correct} corecte ÷ {total} scenarii × 100 = {score}%",
+  "phishingAwareness.results.band.start":
+    "Acesta este un punct de plecare. Citește semnele de alarmă de mai jos și reia evaluarea când ești pregătit.",
+  "phishingAwareness.results.band.developing":
+    "Ai recunoscut unele capcane. Reia indicatorii și evaluarea pentru mai multă siguranță.",
+  "phishingAwareness.results.band.good":
+    "Un rezultat solid. Privește din nou scenariile ratate și exersează recunoașterea semnelor de alarmă.",
+  "phishingAwareness.results.band.strong":
+    "Conștientizare puternică. Verifică în continuare mesajele neașteptate prin canale oficiale cunoscute.",
+  "phishingAwareness.results.band.perfect":
+    "Ai identificat toate capcanele. Rămâi precaut: niciun scor nu garantează protecția împotriva phishingului.",
+  "phishingAwareness.results.separation":
+    "Scorul de conștientizare phishing măsoară doar această evaluare. Nu modifică niciodată scorul de securitate al rețelei sau XP-ul din Academia pentru copii.",
+  "phishingAwareness.results.notGuarantee":
+    "Un scor de 100% nu garantează protecția. Mesajele de phishing se schimbă constant, așa că verifică în continuare cererile neașteptate.",
+  "phishingAwareness.results.reviewTitle": "Revizuirea scenariilor",
+  "phishingAwareness.results.correct": "Răspuns sigur ales",
+  "phishingAwareness.results.incorrect": "Răspuns nesigur ales",
+  "phishingAwareness.restart": "Reia evaluarea",
 };

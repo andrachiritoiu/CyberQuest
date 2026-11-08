@@ -10,6 +10,7 @@ export const en = {
   "nav.networkMap": "Network Map",
   "nav.devices": "Devices",
   "nav.findings": "Security Findings",
+  "nav.topology": "Network Topology",
   "nav.history": "Scan History",
   "nav.education": "Security Education",
   "nav.settings": "Settings",
@@ -299,6 +300,58 @@ export const en = {
   "trace.detail.most_dangerous_ip": "Priority IP",
   "trace.detail.first_fix_code": "First fix code",
 
+  "topology.title": "Network topology",
+  "topology.subtitle":
+    "Logical view of {network}, from the scan on {time}.",
+  "topology.subtitleEmpty":
+    "Logical view of the devices reported by this scan.",
+  "topology.selectScan": "Scan",
+  "topology.devices": "{count} devices",
+  "topology.canvasLabel": "Network topology diagram with {count} devices",
+  "topology.gateway": "Router / gateway",
+  "topology.networkNode": "Scanned network",
+  "topology.networkNote":
+    "Neutral node: the backend did not identify a single router.",
+  "topology.viewDetails": "View details",
+  "topology.viewDetailsAria": "View details for {device}",
+  "topology.selectDevice": "Highlight {device} in the topology",
+  "topology.disclaimer.title": "Logical network membership",
+  "topology.disclaimer.body":
+    "Connections indicate network membership, not observed traffic.",
+  "topology.gatewayNote":
+    "A gateway is shown only when the backend reports exactly one device of type router. Otherwise devices are grouped under a neutral scanned-network node.",
+  "topology.legend.title": "Legend",
+  "topology.legend.subtitle":
+    "How to read the topology, the risk indicators and the connection lines.",
+  "topology.legend.gatewayNode": "Router / gateway node",
+  "topology.legend.deviceNode": "Discovered device",
+  "topology.legend.networkNode": "Scanned network node",
+  "topology.legend.connection": "Logical connection",
+  "topology.legend.connectionBody":
+    "Network membership only. No traffic, flows or attacks are implied.",
+  "topology.legend.deviceRiskTitle": "Backend device risk",
+  "topology.legend.severityTitle": "Highest backend finding severity",
+  "topology.legend.unassessedTitle": "Unknown / not assessed",
+  "topology.legend.noRisk":
+    "This scan reported no backend device risk and no findings for these devices.",
+  "topology.legend.riskNote":
+    "Risk badges reuse backend device risk when present, otherwise the highest backend finding severity for that device. CyberQuest never calculates a device risk score.",
+  "topology.noDevices.title": "No devices reported",
+  "topology.noDevices.body":
+    "This completed scan did not report any devices, so there is no topology to draw.",
+  "topology.risk.unassessed": "Not assessed",
+  "topology.deviceList.title": "Devices in this scan",
+  "topology.deviceList.subtitle":
+    "Accessible list of every device shown in the diagram. Select a device to highlight its node.",
+  "topology.deviceList.caption":
+    "Devices in the network topology for scan {id}",
+  "topology.deviceList.device": "Device",
+  "topology.deviceList.ip": "IP address",
+  "topology.deviceList.type": "Type",
+  "topology.deviceList.risk": "Risk indicator",
+  "topology.deviceList.actions": "Actions",
+  "topology.deviceList.gateway": "Gateway",
+
   "report.download": "Download report",
   "report.downloading": "Generating PDF…",
   "report.ready": "Report downloaded.",
@@ -490,6 +543,7 @@ export const en = {
   "nav.notifications": "Notifications",
   "nav.academy": "Kids Academy",
   "nav.senior": "Senior Mode",
+  "nav.phishingAwareness": "Phishing Awareness",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -1273,4 +1327,80 @@ export const en = {
     "Ask a trusted person for help if you are unsure.",
   "antiScam.practiceAgain": "Practice again",
   "antiScam.backHome": "Back to Senior Home",
+
+  "phishingAwareness.title": "Phishing Trap",
+  "phishingAwareness.subtitleFamily":
+    "Read four fictional messages, choose the safest response, and get your own phishing awareness score.",
+  "phishingAwareness.subtitleEnterprise":
+    "A short phishing-awareness assessment using fictional messages. It is independent of network security scoring.",
+  "phishingAwareness.backToAcademy": "Back to Kids Academy",
+  "phishingAwareness.backToDashboard": "Back to dashboard",
+  "phishingAwareness.progress": "Scenario {current} of {total}",
+  "phishingAwareness.progressLabel": "Assessment progress",
+  "phishingAwareness.intro.badge": "Awareness assessment",
+  "phishingAwareness.intro.lastScore": "Previous score: {score}%",
+  "phishingAwareness.intro.title": "Can you spot the trap?",
+  "phishingAwareness.intro.body":
+    "Phishing messages often use urgency, fear or a reward to make you act before you check. This short assessment shows four common traps and the safer response.",
+  "phishingAwareness.intro.howTitle": "How it works",
+  "phishingAwareness.intro.how1":
+    "Read the fictional message and check the sender.",
+  "phishingAwareness.intro.how2":
+    "Choose the response you would actually use.",
+  "phishingAwareness.intro.how3":
+    "See the warning signs and practical advice immediately.",
+  "phishingAwareness.intro.fiction":
+    "Every message, sender and organization is fictional. Do not send real personal information or visit any address mentioned here.",
+  "phishingAwareness.intro.separation":
+    "This assessment is separate from your Network Security Score and does not change it. It does not award Kids Academy XP.",
+  "phishingAwareness.intro.statScenarios": "fictional scenarios",
+  "phishingAwareness.intro.statScale": "awareness score",
+  "phishingAwareness.start": "Start assessment",
+  "phishingAwareness.senderLabel": "From",
+  "phishingAwareness.subjectLabel": "Subject",
+  "phishingAwareness.fictionNote":
+    "Fictional message. Do not reply or share personal information.",
+  "phishingAwareness.answerHint": "Choose the safest response.",
+  "phishingAwareness.channel.sms": "SMS",
+  "phishingAwareness.channel.chat": "Chat",
+  "phishingAwareness.channel.email": "Email",
+  "phishingAwareness.category.banking": "Banking scam",
+  "phishingAwareness.category.delivery": "Delivery scam",
+  "phishingAwareness.category.prize": "Prize scam",
+  "phishingAwareness.category.impersonation": "Impersonation scam",
+  "phishingAwareness.feedback.correctTitle": "Good catch.",
+  "phishingAwareness.feedback.incorrectTitle":
+    "That is how a phishing trap works.",
+  "phishingAwareness.feedback.yourChoice": "You chose: {answer}",
+  "phishingAwareness.feedback.correctChoice":
+    "Safest response: {answer}",
+  "phishingAwareness.feedback.indicatorsTitle": "Warning signs",
+  "phishingAwareness.feedback.recommendationTitle": "What to do instead",
+  "phishingAwareness.next": "Next scenario",
+  "phishingAwareness.seeResults": "See my awareness score",
+  "phishingAwareness.results.scoreLabel": "Phishing awareness",
+  "phishingAwareness.results.kicker": "Assessment complete",
+  "phishingAwareness.results.title": "Your Phishing Awareness Score",
+  "phishingAwareness.results.subtitle":
+    "You chose the safest response in {correct} of {total} fictional scenarios.",
+  "phishingAwareness.results.formula":
+    "{correct} correct ÷ {total} scenarios × 100 = {score}%",
+  "phishingAwareness.results.band.start":
+    "This is a starting point. Review the warning signs below and try again when you are ready.",
+  "phishingAwareness.results.band.developing":
+    "You recognised some traps. Review the indicators and repeat the assessment to build confidence.",
+  "phishingAwareness.results.band.good":
+    "A solid result. Look again at the scenarios you missed and practise spotting the warning signs.",
+  "phishingAwareness.results.band.strong":
+    "Strong awareness. Keep verifying unexpected messages through official channels you already trust.",
+  "phishingAwareness.results.band.perfect":
+    "You identified every trap. Stay cautious: no score guarantees protection from phishing.",
+  "phishingAwareness.results.separation":
+    "The Phishing Awareness Score measures only this assessment. It never changes your Network Security Score or Kids Academy XP.",
+  "phishingAwareness.results.notGuarantee":
+    "A 100% score does not guarantee protection. Phishing messages change constantly, so keep verifying unexpected requests.",
+  "phishingAwareness.results.reviewTitle": "Scenario review",
+  "phishingAwareness.results.correct": "Safe response chosen",
+  "phishingAwareness.results.incorrect": "Unsafe response chosen",
+  "phishingAwareness.restart": "Restart assessment",
 } as const;
