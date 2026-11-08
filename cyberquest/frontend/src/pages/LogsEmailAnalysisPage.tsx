@@ -1,10 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
-import {
-  FileSearch,
-  MailWarning,
-  ServerOff,
-  ShieldAlert,
-} from "lucide-react";
+import { ExternalLink, FileSearch, MailWarning, Search } from "lucide-react";
 import { Navigate } from "react-router-dom";
 import { EmailAnalysisPanel } from "../components/analysis/EmailAnalysisPanel";
 import { PageHeader } from "../components/common/PageHeader";
@@ -35,7 +30,10 @@ export function LogsEmailAnalysisPage() {
     return <Navigate to="/dashboard" replace />;
   }
 
-  const tabs: AnalysisTab[] = ["logs", "email"];
+  const openSearchUrl =
+    import.meta.env.VITE_OPENSEARCH_URL?.trim() ||
+    "http://localhost:5601/app/discover";
+  const tabs: AnalysisTab[] = ["email", "logs"];
 
   function selectTab(next: AnalysisTab, focus = false) {
     setTab(next);
@@ -70,16 +68,14 @@ export function LogsEmailAnalysisPage() {
     <div className="space-y-5">
       <PageHeader
         eyebrow={t("header.enterpriseSpace")}
-        title={t("logsEmail.title")}
+        title={t("logsEmail.logsPageTitle")}
         description={t("logsEmail.subtitle")}
         icon={FileSearch}
         actions={
           <>
-            <Badge variant="success">
-              {t("logsEmail.badges.emailAvailable")}
-            </Badge>
+            <Badge variant="success">{t("logsEmail.badges.openSearch")}</Badge>
             <Badge variant="outline">
-              {t("logsEmail.badges.logsUnavailable")}
+              {t("logsEmail.badges.emailAvailable")}
             </Badge>
           </>
         }
@@ -93,7 +89,7 @@ export function LogsEmailAnalysisPage() {
         >
           {tabs.map((value) => {
             const selected = tab === value;
-            const Icon = value === "logs" ? ServerOff : MailWarning;
+            const Icon = value === "logs" ? Search : MailWarning;
             return (
               <button
                 key={value}
@@ -130,8 +126,8 @@ export function LogsEmailAnalysisPage() {
       >
         <Card className="p-5 sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-amber-300 ring-1 ring-inset ring-amber-400/20">
-              <ServerOff className="h-5 w-5" aria-hidden="true" />
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-aqua-400/10 text-aqua-300 ring-1 ring-inset ring-aqua-400/20">
+              <Search className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
               <h2 className="text-base font-semibold tracking-tight text-white">
@@ -142,36 +138,11 @@ export function LogsEmailAnalysisPage() {
               </p>
             </div>
           </div>
-
-          <div className="mt-4 rounded-2xl border border-dashed border-line/80 bg-night-800/30 p-4">
-            <ul className="space-y-2.5">
-              {[
-                t("logsEmail.logs.point1"),
-                t("logsEmail.logs.point2"),
-                t("logsEmail.logs.point3"),
-              ].map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-2 text-sm leading-relaxed text-ink-300"
-                >
-                  <ShieldAlert
-                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
-                    aria-hidden="true"
-                  />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Button
-            type="button"
-            variant="outline"
-            className="mt-4"
-            onClick={() => selectTab("email", true)}
-          >
-            <MailWarning aria-hidden="true" />
-            {t("logsEmail.logs.openEmail")}
+          <Button asChild className="mt-5">
+            <a href={openSearchUrl} target="_blank" rel="noreferrer">
+              <ExternalLink aria-hidden="true" />
+              {t("logsEmail.logs.openSearch")}
+            </a>
           </Button>
         </Card>
       </div>

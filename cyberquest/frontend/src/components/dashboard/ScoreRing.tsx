@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
 
@@ -23,6 +24,7 @@ interface ScoreRingProps {
 export function ScoreRing({ score, status, size = "lg" }: ScoreRingProps) {
   const { t } = useTranslation();
   const { mode } = usePreferences();
+  const gradientId = useId();
   const hasScore = typeof score === "number" && Number.isFinite(score);
   const normalized = hasScore ? Math.min(100, Math.max(0, score)) : null;
   const radius = 54;
@@ -34,9 +36,41 @@ export function ScoreRing({ score, status, size = "lg" }: ScoreRingProps) {
   const dimension = size === "lg" ? "h-44 w-44" : "h-28 w-28";
   const strokePalette =
     mode === "family" ? FAMILY_STROKES : ENTERPRISE_STROKES;
+  const scoreTone =
+    normalized !== null
+      ? normalized >= 80
+        ? "secure"
+        : normalized >= 50
+          ? "attention"
+          : "critical"
+      : null;
+  const requestedTone = status?.toLowerCase();
+  const tone =
+    requestedTone && requestedTone in strokePalette
+      ? requestedTone
+      : scoreTone;
   const strokeColor =
-    (status ? strokePalette[status.toLowerCase()] : undefined) ??
-    "var(--color-ink-500)";
+    (tone ? strokePalette[tone] : undefined) ?? "var(--color-ink-500)";
+  const gradientStart =
+    tone === "critical"
+      ? mode === "family"
+        ? "#fb7185"
+        : "#fda4af"
+      : tone === "attention"
+        ? mode === "family"
+          ? "#f59e0b"
+          : "#fde68a"
+        : mode === "family"
+          ? "#10b981"
+          : "#6ee7b7";
+  const gradientEnd =
+    tone === "critical"
+      ? strokeColor
+      : tone === "attention"
+        ? strokeColor
+        : mode === "family"
+          ? "#34d399"
+          : "#22d3ee";
 
   const ariaLabel =
     normalized === null
@@ -50,6 +84,12 @@ export function ScoreRing({ score, status, size = "lg" }: ScoreRingProps) {
       className={`score-ring relative ${dimension} shrink-0`}
     >
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+        <defs>
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor={gradientStart} />
+            <stop offset="100%" stopColor={gradientEnd} />
+          </linearGradient>
+        </defs>
         <circle
           cx="60"
           cy="60"
@@ -74,10 +114,9 @@ export function ScoreRing({ score, status, size = "lg" }: ScoreRingProps) {
           fill="none"
           strokeWidth="9"
           strokeLinecap="round"
-          stroke="currentColor"
+          stroke={`url(#${gradientId})`}
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
-          style={{ color: strokeColor }}
           className="score-arc transition-[stroke-dashoffset] duration-700"
         />
       </svg>

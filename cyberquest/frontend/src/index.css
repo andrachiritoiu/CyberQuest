@@ -1112,6 +1112,8 @@ select {
 /* Security score halo (visual only; markup semantics unchanged). */
 .score-ring {
   isolation: isolate;
+  overflow: hidden;
+  border-radius: 9999px;
 }
 
 .score-ring::before {

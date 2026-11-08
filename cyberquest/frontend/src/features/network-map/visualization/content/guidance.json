@@ -212,10 +212,10 @@
       "title": "Parola pe pagina de setări",
       "explanation": "Scanarea a găsit o pagină care pare să fie pentru conectare sau setări. Este posibil ca parolele introduse acolo să fie trimise fără protecție.",
       "steps": [
-        "Arată pagina unui adult care se ocupă de dispozitiv înainte să introduci o parolă.",
-        "Cere-i să verifice dacă pagina este pentru conectare sau setări.",
-        "Activați și folosiți HTTPS, varianta de conectare la pagină care ascunde datele trimise, dacă este disponibilă.",
-        "Permiteți accesul la setări doar persoanelor și dispozitivelor de încredere."
+        "Nu introduce parola încă. Uită-te mai întâi la adresa paginii din bara de sus.",
+        "Verifică dacă adresa începe cu „https://” și apare un lacăt. Dacă începe cu „http://”, închide pagina fără să introduci parola.",
+        "În setările dispozitivului, caută „HTTPS”, „Conexiune securizată” sau „Secure connection” și activează opțiunea dacă există.",
+        "Deschide din nou pagina folosind „https://”, apoi rulează o scanare nouă pentru a verifica schimbarea."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
@@ -226,10 +226,10 @@
       "title": "Passwords on the settings page",
       "explanation": "The scan found a page that appears to be for signing in or changing settings. Passwords entered there may be sent without protection.",
       "steps": [
-        "Show the page to an adult who manages the device before entering a password.",
-        "Ask them to check whether it is a sign-in or settings page.",
-        "Enable and use HTTPS, the way to connect to a page that hides data being sent, when available.",
-        "Allow access to settings only for trusted people and devices."
+        "Do not enter your password yet. First, look at the page address in the top bar.",
+        "Check that the address starts with “https://” and shows a padlock. If it starts with “http://”, close the page without entering your password.",
+        "In the device settings, look for “HTTPS”, “Secure connection”, or a similar option and turn it on if available.",
+        "Open the page again using “https://”, then run a new scan to check the change."
       ],
       "references": [
         "OWASP IoT Top 10 (2018): I7 Insecure Data Transfer and Storage — https://owasp.org/www-project-internet-of-things/"
