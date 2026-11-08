@@ -1060,15 +1060,10 @@ CyberQuest instance or stale running scans; use it only deliberately after a
 backup. Only the datasource changes: pairing key, Nmap outputs, and logs remain
 temporary in both modes; the existing pairing key and its ACL are untouched.
 
-Current frontend integration blocker after `origin/main`: the standard frontend
-build reports missing `DemoDataProvider.ts` and a finding ID type mismatch in
-`NetworkMapPage.test.tsx`. The probable component owner is `otiliaai` (Network
-Map). These frontend fixes are outside this Windows change. Root cause of the
-missing file: the former unanchored `data/` rule in `cyberquest/.gitignore` also
-ignored `frontend/src/features/network-map/visualization/data/` (and
-`smart-home-topology/src/data/`), so the file was never committed. The rule is now
-anchored (`/data/`, `/app/data/`, `/agent/data/`); the file still has to be added by
-its author. For backend/offline
-verification use `run.cmd -BuildOnly -SkipFrontend`; it does not establish a
-successful full UI build. See the Windows guide for the limitations of using
-existing static resources.
+The former frontend build blocker (missing Network Map `DemoDataProvider.ts`,
+caused by the unanchored `data/` rule in `cyberquest/.gitignore`) is resolved: the
+file arrived with `origin/main`, and the rule is now anchored (`/data/`, `/app/data/`,
+`/agent/data/`). `run.cmd -BuildOnly` builds the full UI again. `-SkipFrontend` above
+only shortens the build, because the verification does not use the UI. The
+standalone `smart-home-topology/` module still lacks `src/data/DemoDataProvider.ts`
+(probable owner `otiliaai`); it is not part of the application build.

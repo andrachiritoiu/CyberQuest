@@ -39,20 +39,26 @@ laborator și gate-urile shell; C / Bianca pentru API, SQLite, adaptor Windows �
 pairing-ul backend. Aceste atribuiri sunt probabile, bazate pe componentă și Git,
 nu un transfer de responsabilitate.
 
-Blocaj frontend observat după integrarea `origin/main`: `npm run build` raportează
-`DemoDataProvider.ts` lipsă și un ID de finding incompatibil în
-`NetworkMapPage.test.tsx` (linia 29: `string` în loc de `number`). Proprietarul
-probabil este `otiliaai` pentru Network Map (istoric `79c221a`, `6f3716b`), distinct
-de polish-ul UI al Andrei. Nu se modifică frontend-ul în acest pachet.
+Blocaj frontend observat după prima integrare `origin/main`: `npm run build` raporta
+`DemoDataProvider.ts` lipsă și un `evidenceLine` incompatibil în
+`NetworkMapPage.test.tsx` (`string` în loc de `number`). Componenta Network Map are
+probabil ca proprietar pe `otiliaai` (istoric `79c221a`, `6f3716b`).
 **Cauza fișierului lipsă** nu ține de Windows: vechea regulă neancorată `data/` din
 `cyberquest/.gitignore` ignora și `frontend/src/features/network-map/visualization/data/`
-și `smart-home-topology/src/data/`, deci fișierul nu a fost comis niciodată. Regula
-este acum ancorată (`/data/`, `/app/data/`, `/agent/data/`). `git check-ignore -v`
+și `smart-home-topology/src/data/`, deci fișierul nu a fost comis.
+
+**Rezolvare:** `origin/main` (PR #59–#62) a adus fișierul și corecția testului, plus
+excepții `!` în `.gitignore`. La merge-ul `be2e9e7`, conflictul din `.gitignore` a fost
+rezolvat în favoarea regulilor ancorate, care fac excepțiile inutile. `git check-ignore -v`
 confirmă că `data/cyberquest.db`, `data/pairing.key`, `app/data/` și `agent/data/` rămân
-ignorate, iar cele două directoare `data` din sursă nu mai sunt ignorate. Mai rămâne
-ca Otilia să adauge `DemoDataProvider.ts` în ambele directoare și să corecteze tipul ID-ului
-din test. `-SkipFrontend` permite build-ul backend pentru
-verificări offline; nu dovedește funcționarea unui build complet al UI.
+ignorate, iar directoarele `data` din sursă nu mai sunt ignorate. După merge,
+`run.cmd -BuildOnly` (cu frontend) și `npm run build` trec. Mai lipsește doar
+`smart-home-topology/src/data/DemoDataProvider.ts` din modulul separat al lui Otilia,
+care nu face parte din aplicație. Pe Node 22, `reportService.test.ts` pica pe
+`blob instanceof Blob`: sub jsdom, `Response.blob()` întoarce Blob-ul din Node, nu
+globalul jsdom. `frontend/src/services/reportService.ts` (D / Andra, `86869be`) folosește
+acum o verificare structurală (`size`, `type`). Testul este neschimbat, iar refuzurile
+pentru răspuns gol sau non-PDF rămân. Pe Node 22, `npm test` trece 120/120.
 
 ACL-ul `data/pairing.key` este doar documentat; diagnosticul avertizează, fără
 schimbări de permisiuni sau regenerare automată. Nu sunt relaxate `ScopeGuard`,

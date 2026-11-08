@@ -89,19 +89,17 @@ interfața și importa XML offline.
 | `-Port 8081` | Schimbă portul aplicației; adresa rămâne `127.0.0.1` |
 | `-WithAgent` | Pornește și API-ul local al agentului pe `127.0.0.1:8765` |
 
-**Blocaj frontend cunoscut după integrarea `origin/main`:** `npm run build` eșuează
-deoarece lipsește `frontend/src/features/network-map/visualization/data/DemoDataProvider.ts`
-și există un ID de finding cu tip incompatibil în `NetworkMapPage.test.tsx`.
-Proprietar probabil: `otiliaai`, componenta Network Map. Aceste remedieri UI sunt
-în afara adaptării Windows aprobate.
+**Fostul blocaj frontend este rezolvat.** După integrarea `origin/main` (PR #59–#62),
+`frontend/src/features/network-map/visualization/data/DemoDataProvider.ts` este comis,
+iar tipul `evidenceLine` din `NetworkMapPage.test.tsx` este corectat. `run.cmd -BuildOnly`
+construiește din nou frontend-ul complet. Cauza a fost vechea regulă neancorată `data/`
+din `cyberquest/.gitignore`, care ignora **orice** director numit `data`. Acum regula este
+ancorată (`/data/`, `/app/data/`, `/agent/data/`), deci directoarele `data` din cod
+nu mai au nevoie de excepții. Modulul separat `smart-home-topology/` nu are încă
+`src/data/DemoDataProvider.ts` (proprietar probabil `otiliaai`). Modulul nu face parte
+din aplicație și nici din `run.cmd`/`check.sh`.
 
-Cauza fișierului lipsă: vechea regulă `data/` din `cyberquest/.gitignore` (gândită
-pentru istoricul SQLite) ignora **orice** director numit `data`, deci și
-`frontend/src/features/network-map/visualization/data/` și
-`smart-home-topology/src/data/`. Regula este acum ancorată (`/data/`, `/app/data/`,
-`/agent/data/`), iar `git check-ignore -v` confirmă că sursele din aceste directoare
-nu mai sunt ignorate. Fișierul există probabil doar pe laptopul autoarei și trebuie
-adăugat de ea. Până atunci:
+Pentru verificări rapide, doar backend și offline, poți omite frontend-ul:
 
 ```powershell
 .\scripts\windows\run.cmd -BuildOnly -SkipFrontend
@@ -109,9 +107,8 @@ adăugat de ea. Până atunci:
 .\scripts\windows\run.cmd -SkipBuild
 ```
 
-Aceasta permite verificarea backend/importurilor offline. Nu confirmă un build
-complet al interfeței: dacă lipsesc resursele `static/` construite anterior,
-interfața nu este disponibilă; dacă există, pot fi dintr-o versiune anterioară.
+`-SkipFrontend` păstrează resursele `static/` existente: dacă lipsesc, interfața nu
+este disponibilă; dacă există, pot fi dintr-o versiune anterioară.
 
 Wrapper-ul caută `nmap.exe` și în directoarele uzuale din Program Files; o lipsă
 este avertisment pentru utilizarea offline. Nu instalează Nmap și nu schimbă tipul
@@ -197,8 +194,8 @@ de `/28` (**`OUT_OF_SCOPE`**), fără confirmare (`CONFIRM_REQUIRED`) și SSID g
 le oprește pe celelalte, iar codul de ieșire este 1 dacă există vreun FAIL.
 Scriptul **nu execută Nmap live** și poate verifica importurile chiar dacă laptopul
 nu este conectat la hotspot.
-`-SkipFrontend` din exemplu evită blocajul UI cunoscut; după remedierea lui, poți
-construi și interfața prin `run.cmd -BuildOnly` fără această opțiune.
+`-SkipFrontend` din exemplu doar scurtează build-ul, pentru că verificarea nu folosește
+interfața. `run.cmd -BuildOnly` fără această opțiune construiește și interfața.
 
 `-UseCurrentDb` este o excepție deliberată care scrie importurile în baza curentă.
 Necesită confirmarea interactivă exactă **`USE CURRENT DB`**; lipsa răspunsului
