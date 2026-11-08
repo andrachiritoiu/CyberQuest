@@ -18,7 +18,6 @@ import type { TranslationKey } from "../i18n";
 import type { AppMode } from "../types";
 
 export interface NavItem {
-  group?: "management";
   path: string;
   labelKey: TranslationKey;
   icon: LucideIcon;
@@ -121,7 +120,6 @@ const CONNECT_AGENT: NavItem = {
   labelKey: "nav.connectAgent",
   icon: Plug,
   comingSoon: false,
-  group: "management",
 };
 
 const ENTERPRISE_NAV: NavItem[] = [
