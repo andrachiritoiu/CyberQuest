@@ -18,6 +18,10 @@ class DiffServiceTest {
         return new PortView(port, "tcp", "open", service, null, null, null, null);
     }
 
+    private static PortView port(int number, String state, String service) {
+        return new PortView(number, "tcp", state, service, null, null, null, null);
+    }
+
     private static FindingView f(String ip, Integer port, String code, String severity, int points) {
         return new FindingView(ip, port, port == null ? null : "tcp", code, severity, points, null, null, null);
     }
@@ -65,7 +69,13 @@ class DiffServiceTest {
 
         assertEquals(List.of("192.168.1.30:3389"), d.portsOpened().stream().map(p -> p.ip() + ":" + p.port()).toList());
         assertEquals(List.of("192.168.1.1:23"), d.portsClosed().stream().map(p -> p.ip() + ":" + p.port()).toList());
+        assertEquals(List.of("192.168.1.1:23"),
+                d.portsNoLongerOpen().stream().map(p -> p.ip() + ":" + p.port()).toList());
+        assertTrue(d.portsConfirmedClosed().isEmpty());
+        assertTrue(d.portsInconclusive().isEmpty());
 
+        assertEquals(List.of("SSH_OPEN", "SMB_EXPOSED"),
+                d.findingsPersistent().stream().map(ScanDiff.FindingRef::code).toList());
         assertEquals(List.of("TELNET_OPEN"), d.findingsResolved().stream().map(ScanDiff.FindingRef::code).toList());
         assertEquals(List.of("RDP_EXPOSED", "PRINTER_RAW_EXPOSED"),
                 d.findingsNew().stream().map(ScanDiff.FindingRef::code).toList());
@@ -100,6 +110,40 @@ class DiffServiceTest {
         ScanDiff d = DiffService.diff(scan(1, null, List.of(), List.of()), scan(2, 90, List.of(), List.of()));
         assertNull(d.scoreDelta());
         assertNull(d.scoreTrend());
+    }
+
+    @Test
+    void portStatesAreClassifiedFromEvidence() {
+        DeviceView before = new DeviceView("192.168.1.1", null, null, null, null, List.of(
+                port(23, "open", "telnet"), port(80, "open", "http"),
+                port(443, "open", "https"), port(8080, "open", "http"),
+                port(25, "closed", "smtp")));
+        DeviceView after = new DeviceView("192.168.1.1", null, null, null, null, List.of(
+                port(23, "closed", "telnet"), port(80, "filtered", "http"),
+                port(443, "open|filtered", "https"),
+                port(25, "open", "smtp"), port(26, "open", "unknown")));
+
+        ScanDiff d = DiffService.diff(scan(1, 100, List.of(before), List.of()),
+                scan(2, 100, List.of(after), List.of()));
+
+        assertEquals(List.of(23), ports(d.portsConfirmedClosed()));
+        assertEquals(List.of(8080), ports(d.portsNoLongerOpen()));
+        assertEquals(List.of(80, 443), ports(d.portsInconclusive()));
+        assertEquals(List.of(25, 26), ports(d.portsOpened()));
+        assertEquals("closed", d.portsOpened().get(0).stateBefore());
+        assertNull(d.portsOpened().get(1).stateBefore());
+        assertEquals(4, d.portsClosed().size());
+    }
+
+    @Test
+    void scoreRegressionIsReported() {
+        ScanDiff d = DiffService.diff(scan(1, 80, List.of(), List.of()), scan(2, 50, List.of(), List.of()));
+        assertEquals(-30, d.scoreDelta());
+        assertEquals("down", d.scoreTrend());
+    }
+
+    private static List<Integer> ports(List<ScanDiff.PortRef> refs) {
+        return refs.stream().map(ScanDiff.PortRef::port).toList();
     }
 
     @Test
