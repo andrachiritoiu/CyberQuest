@@ -9,6 +9,7 @@ import {
   Settings,
   Plug,
   ShieldAlert,
+  Network,
   type LucideIcon,
 } from "lucide-react";
 import type { TranslationKey } from "../i18n";
@@ -47,6 +48,13 @@ const FINDINGS: NavItem = {
   path: "/findings",
   labelKey: "nav.findings",
   icon: ShieldAlert,
+  comingSoon: false,
+};
+
+const TOPOLOGY: NavItem = {
+  path: "/topology",
+  labelKey: "nav.topology",
+  icon: Network,
   comingSoon: false,
 };
 
@@ -97,6 +105,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  TOPOLOGY,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,
@@ -120,6 +129,7 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  TOPOLOGY,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,
