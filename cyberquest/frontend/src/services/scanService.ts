@@ -364,10 +364,29 @@ function mapApiPorts(ports: ApiPort[] | null | undefined): DevicePort[] {
     }));
 }
 
+/**
+ * Display label only (never used by rules or scores): the scan's hostname;
+ * otherwise "vendor · IP", because phone hotspots usually publish no names
+ * and Nmap runs with -n; otherwise the IP. The IP stays in the label so two
+ * devices of the same vendor remain distinguishable.
+ */
+export function deviceDisplayName(
+  hostname: string | null | undefined,
+  vendor: string | null | undefined,
+  ip: string,
+): string {
+  const name = hostname?.trim();
+  if (name) {
+    return name;
+  }
+  const maker = vendor?.trim();
+  return maker ? `${maker} · ${ip}` : ip;
+}
+
 function mapApiDevice(device: ApiDevice): Device {
   return {
     id: device.ip,
-    name: device.hostname || device.ip,
+    name: deviceDisplayName(device.hostname, device.vendor, device.ip),
     hostname: device.hostname ?? null,
     category: mapApiCategory(device.type),
     vendor: device.vendor ?? null,
