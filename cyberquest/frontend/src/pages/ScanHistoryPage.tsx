@@ -6,6 +6,7 @@ import { ErrorState } from "../components/common/ErrorState";
 import { LoadingState } from "../components/common/LoadingState";
 import { PageHeader } from "../components/common/PageHeader";
 import { StatusBadge, type BadgeTone } from "../components/common/StatusBadge";
+import { DeleteHistoryButton } from "../components/history/DeleteHistoryButton";
 import { ScanComparison } from "../components/history/ScanComparison";
 import { ScoreEvolutionChart } from "../components/history/ScoreEvolutionChart";
 import { Badge } from "../components/ui/badge";
@@ -168,6 +169,7 @@ export function ScanHistoryPage() {
             <Badge variant="outline">
               {t("history.completedCount", { count: completedCount })}
             </Badge>
+            <DeleteHistoryButton onDeleted={retry} />
           </>
         }
       />

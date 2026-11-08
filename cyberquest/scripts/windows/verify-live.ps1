@@ -177,13 +177,16 @@ try {
     $java = Find-Java
 
     # Guardrail-ul offline nu depinde de instanta pornita mai jos: ruleaza mereu.
-    $context = @('--subnet', '172.20.10.0/28', '--ssid', 'RSH-devspark')
+    # Echipa ca in aplicatie: CYBERQUEST_TEAM_NAME suprascrie cyberquest.team-name (implicit devspark).
+    $team = if ($env:CYBERQUEST_TEAM_NAME) { $env:CYBERQUEST_TEAM_NAME } else { 'devspark' }
+    $expectedSsid = "RSH-$team"
+    $context = @('--subnet', '172.20.10.0/28', '--ssid', $expectedSsid, '--team', $team)
     Test-GuardCase 'tinta valida 172.20.10.4' 'ALLOWED OK' 0 (@('172.20.10.4') + $context + @('--confirm'))
     Test-GuardCase 'IP public 8.8.8.8' 'DENIED PUBLIC_IP' 2 (@('8.8.8.8') + $context + @('--confirm'))
     Test-GuardCase 'retea privata din afara 192.168.50.10' 'DENIED OUT_OF_SCOPE' 2 (@('192.168.50.10') + $context + @('--confirm'))
     Test-GuardCase '/24 fata de subreteaua /28' 'DENIED OUT_OF_SCOPE' 2 (@('172.20.10.0/24') + $context + @('--confirm'))
     Test-GuardCase 'fara confirmare' 'DENIED CONFIRM_REQUIRED' 2 (@('172.20.10.4') + $context)
-    Test-GuardCase 'SSID gresit RSH-12' 'DENIED NOT_TEAM_HOTSPOT' 2 @('172.20.10.4', '--subnet', '172.20.10.0/28', '--ssid', 'RSH-12', '--confirm')
+    Test-GuardCase 'SSID gresit RSH-12' 'DENIED NOT_TEAM_HOTSPOT' 2 @('172.20.10.4', '--subnet', '172.20.10.0/28', '--ssid', 'RSH-12', '--team', $team, '--confirm')
 
     # Probe the chosen port; never attach to or stop an existing listener.
     $probe = New-Object System.Net.Sockets.TcpListener([Net.IPAddress]::Loopback, $Port)
@@ -256,7 +259,7 @@ try {
     $hasFields = $null -ne $network.PSObject.Properties['subnet'] -and $null -ne $network.PSObject.Properties['is_team_hotspot']
     Add-Check 'GET /api/network/info (adaptor real)' $hasFields ("subnet=$($network.subnet), ssid=$($network.ssid), " +
         "is_team_hotspot=$($network.is_team_hotspot), expected_ssid=$($network.expected_ssid)")
-    Test-Equal 'network/info: expected_ssid' 'RSH-devspark' $network.expected_ssid
+    Test-Equal 'network/info: expected_ssid' $expectedSsid $network.expected_ssid
     if (-not $network.is_team_hotspot) {
         Write-Warning 'Reteaua activa nu este hotspot-ul echipei; scanarea live ar fi refuzata. Verificarea continua cu importuri offline.'
     }

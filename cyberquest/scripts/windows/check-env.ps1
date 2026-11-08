@@ -18,7 +18,8 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$TeamName = 'devspark'
+    # Ca aplicatia: CYBERQUEST_TEAM_NAME suprascrie cyberquest.team-name (implicit devspark).
+    [string]$TeamName = $(if ($env:CYBERQUEST_TEAM_NAME) { $env:CYBERQUEST_TEAM_NAME } else { 'devspark' })
 )
 
 $ErrorActionPreference = 'Continue'

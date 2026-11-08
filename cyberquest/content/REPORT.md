@@ -102,9 +102,9 @@ The professional general_recommendations in section 5 can be displayed unchanged
 they do not assert that each control is currently absent.
 Do not automatically execute actions or mark findings resolved from task completion.
 
-Known source-content drift found during inspection: MQTT_EXPOSED Enterprise
-evidence text mentions only the mqtt service label, while the current Java rule
-also accepts mosquitto. No engine or explanation content was changed by E8.
+Resolved drift: MQTT_EXPOSED Enterprise evidence text mentions only the mqtt
+service label, and the Java rule now matches only `mqtt`, as the brief requires
+(the former `mosquitto` alias was removed). No explanation content was changed by E8.
 Until the source note is reviewed, do not reproduce its predicate text as an
 authoritative rule specification. The observed service and actual stored finding
 remain the evidence; the risk note and limitations can still provide context.

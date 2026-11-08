@@ -181,8 +181,8 @@ export const ro: Record<TranslationKey, string> = {
   "device.category.printer": "Imprimantă",
   "device.category.other": "Dispozitiv",
 
-  "priority.kickerFamily": "Dispozitivul care necesită atenție",
-  "priority.kickerEnterprise": "Activ prioritar",
+  "priority.kickerFamily": "Cel mai periculos dispozitiv",
+  "priority.kickerEnterprise": "Cel mai periculos activ",
   "priority.familyBody":
     "Acest dispozitiv are o problemă de securitate raportată care ar trebui verificată.",
   "priority.highestSeverity": "Severitate maximă",
@@ -197,8 +197,8 @@ export const ro: Record<TranslationKey, string> = {
   "priority.unavailable.body":
     "Scanarea nu oferă suficiente informații pentru a identifica un singur dispozitiv cu risc maxim.",
 
-  "action.kickerFamily": "Primul tău pas",
-  "action.kickerEnterprise": "Remediere prioritară",
+  "action.kickerFamily": "Ce faci primul",
+  "action.kickerEnterprise": "Ce remediezi primul",
   "action.recommended": "Acțiune recomandată",
   "action.unavailable.title": "Nu există o acțiune recomandată",
   "action.unavailable.body":
@@ -719,6 +719,13 @@ export const ro: Record<TranslationKey, string> = {
     "Revizuiește scanările anterioare, urmărește scorul și compară constatările de securitate.",
   "history.totalCount": "{count} scanări",
   "history.completedCount": "{count} finalizate",
+  "history.delete.button": "Șterge-mi istoricul",
+  "history.delete.title": "Ștergi tot istoricul?",
+  "history.delete.body":
+    "Toate scanările, dispozitivele, problemele și alertele salvate se șterg de pe acest laptop. Nu se poate anula.",
+  "history.delete.confirm": "Șterge",
+  "history.delete.cancel": "Renunță",
+  "history.delete.error": "Istoricul nu a putut fi șters. Încearcă din nou.",
   "history.allScans": "Toate scanările",
   "history.allScansSubtitle":
     "Scanări returnate de backend, cele mai recente primele.",

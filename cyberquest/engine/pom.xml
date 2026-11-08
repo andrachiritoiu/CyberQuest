@@ -32,6 +32,15 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
+                <!-- FR-15: `java -jar engine/target/engine-0.1.0-SNAPSHOT.jar <xml-dir> <out-dir>`
+                     (the engine has no runtime dependencies, so the plain JAR is runnable). -->
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>com.cyberquest.engine.CyberQuestCli</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
                 <executions>
                     <execution>
                         <id>default-jar</id>
