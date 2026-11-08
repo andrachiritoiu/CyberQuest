@@ -556,6 +556,12 @@ Persistence across restart (safe; does not delete anything): stop the backend
 From `app/src/main/java/ro/cyberquest/app/scan/ProcessNmapRunner.java`:
 
 ```text
+Discovery (optional, ARP only, no ports):
+     nmap -sn -PR -n --max-retries 4 --initial-rtt-timeout 500ms --max-rtt-timeout 2000ms \
+          --max-rate 90 -oX <tmp>/discovery.xml <target>
+     enabled: cyberquest.live.discovery-enabled (default true; false = previous behaviour)
+     timeout: cyberquest.live.discovery-timeout-seconds (default 60 s)
+
 TCP: nmap -sS -n -sV --version-light --top-ports 1000 --script http-title \
            --max-rate 100 --max-retries 2 -oX <tmp>/tcp.xml <target>
      timeout: cyberquest.nmap.tcp-timeout-seconds (default 360 s)
@@ -564,10 +570,45 @@ TCP: nmap -sS -n -sV --version-light --top-ports 1000 --script http-title \
 UDP: nmap -sU -n -sV --version-light -p U:53,123,161,1900,5353 \
            --max-rate 100 --max-retries 1 -oX <tmp>/udp.xml <target>
      timeout: cyberquest.nmap.udp-timeout-seconds (default 180 s)
+
+Supplementary (only when needed): the same TCP or UDP command plus -Pn, run only on the
+     discovered addresses that this pass did not report (each one re-checked by ScopeGuard).
 ```
 
-Both XML files are merged, parsed and validated before the scan is stored. The binary
-is `cyberquest.nmap.binary` (default `nmap`).
+The XML reports are merged (union of hosts by IP, hosts sorted numerically by IPv4), parsed and
+validated before the scan is stored. The binary is `cyberquest.nmap.binary` (default `nmap`).
+
+**Why discovery:** on the phone hotspot a device whose Wi-Fi is in power saving (phone with the screen
+off, laptop idle or asleep) often answers ARP too late, so the TCP and UDP passes treat it as down and it
+is missing from the result. In nine measured `/28` scans, a second laptop was missing 3 times and a second
+phone 7 times, while the code kept every host Nmap reported. The discovery pass waits longer for ARP
+answers; a host it finds but a pass missed is scanned again with `-Pn`, and the discovery report keeps the
+host (with its ARP MAC) even if that extra pass fails. If discovery fails or times out, the scan continues
+exactly as before; the warning appears in the app log and in `GET /api/scans/{id}/trace`
+(`steps[0].detail.discovery`: `status`, `hosts_found`, `hosts_added`, `warnings`; counts only, no
+addresses). Logs never contain addresses or MACs for this stage.
+
+**Time (NFR-07: a /24 live scan under 5 minutes).** Discovery sends at most 5 ARP requests per address
+at 90 packets/s: about 14 s for a `/24` in the worst case (254 × 5 / 90) plus up to 2 s of final waiting,
+and about 1 s for a `/28`. The TCP and UDP passes are unchanged, so their time depends on the number of
+live hosts and their services (a measured `/28` with 3 hosts took about 4 minutes before
+`--version-light`). A supplementary pass runs only for hosts the passes missed; budget roughly 30–60 s
+per such host (1000 TCP probes at 100 packets/s with retries). These are estimates, not measurements of a
+`/24`: measure one on the hotspot before relying on the 5-minute limit.
+
+**Before a live scan, wake the devices.** A device that is fully asleep answers nothing, not even the
+patient discovery pass, and can still be missing. Right before the scan, keep the screens of the target
+phones on, then check from the scanning laptop (PowerShell, adjust the subnet):
+
+```powershell
+1..14 | ForEach-Object { Test-Connection "172.20.10.$_" -Count 2 -Quiet | Out-Null }
+Get-NetNeighbor -IPAddress 172.20.10.* | Where-Object State -in 'Reachable','Stale' |
+    Format-Table IPAddress, State
+```
+
+Start the scan only when every expected device is listed. For a before/after demo, keep the same devices
+awake in both scans; otherwise the comparison shows a "gone" device whose findings are unverified, not
+resolved.
 
 `--version-light` on the TCP pass was added on the Windows laptop: in a measured `/28` hotspot scan
 (4 min 06 s in total) the TCP pass on the phone and on a Linux host took about 3 minutes, most likely

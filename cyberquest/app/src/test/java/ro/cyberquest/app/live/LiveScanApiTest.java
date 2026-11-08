@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import ro.cyberquest.app.history.ScanRepository;
 import ro.cyberquest.app.scan.NmapScanException;
+import ro.cyberquest.app.scan.NmapScanResult;
 
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
@@ -106,6 +107,22 @@ class LiveScanApiTest {
                 .andExpect(jsonPath("$.steps[0].step").value("start"))
                 .andExpect(jsonPath("$.steps[0].detail.source").value("live"))
                 .andExpect(jsonPath("$.steps[0].detail.target").value("192.168.1.0/24"));
+    }
+
+    @Test
+    void discoveryWarningReachesTheTraceApiWithoutFailingTheScan() throws Exception {
+        nmap.willReportDiscovery(new NmapScanResult.Discovery("failed", 0, 0,
+                java.util.List.of("Host discovery did not complete (timed out after 60 s); the scan continued without it.")));
+        long id = startOk();
+        JsonNode scan = poll(id);
+        assertEquals("done", scan.get("status").asText());
+
+        mvc.perform(get("/api/scans/" + id + "/trace"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.steps[0].detail.discovery.status").value("failed"))
+                .andExpect(jsonPath("$.steps[0].detail.discovery.hosts_found").value(0))
+                .andExpect(jsonPath("$.steps[0].detail.discovery.warnings[0]")
+                        .value(org.hamcrest.Matchers.startsWith("Host discovery did not complete")));
     }
 
     @Test

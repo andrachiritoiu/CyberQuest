@@ -149,6 +149,10 @@ public class NmapXmlMerger {
         int unknown = 0;
         for (Document document : documents) {
             for (Element host : children(document.getDocumentElement(), "host")) {
+                if (explicitlyNotUp(host)) {
+                    // A host reported as down (e.g. by a discovery pass) is not a device: never import it.
+                    continue;
+                }
                 String key = hostKey(host);
                 if (key == null) {
                     key = "unknown:" + unknown++;
@@ -158,11 +162,17 @@ public class NmapXmlMerger {
                     Element imported = (Element) output.importNode(host, true);
                     removeExtraportsFromHost(imported);
                     hosts.put(key, imported);
-                    root.appendChild(imported);
                 } else {
                     mergeHost(existing, host, output);
                 }
             }
+        }
+        // Deterministic order independent of Nmap's completion order: IPv4 numerically, then the rest
+        // in first-seen order. The parser does not depend on host order.
+        List<Map.Entry<String, Element>> ordered = new ArrayList<>(hosts.entrySet());
+        ordered.sort(Comparator.comparingLong((Map.Entry<String, Element> e) -> ipv4Rank(e.getKey())));
+        for (Map.Entry<String, Element> entry : ordered) {
+            root.appendChild(entry.getValue());
         }
 
         int up = 0;
@@ -189,6 +199,55 @@ public class NmapXmlMerger {
         runstats.appendChild(counts);
         root.appendChild(runstats);
         return output;
+    }
+
+    private static boolean explicitlyNotUp(Element host) {
+        Element status = firstChild(host, "status");
+        return status != null && status.hasAttribute("state") && !"up".equals(status.getAttribute("state"));
+    }
+
+    /** IPv4 keys sort numerically; any other key sorts after them (stable sort keeps first-seen order). */
+    private static long ipv4Rank(String key) {
+        if (key != null && key.startsWith("ipv4:")) {
+            String[] parts = key.substring(5).split("\\.");
+            if (parts.length == 4) {
+                try {
+                    long value = 0;
+                    for (String part : parts) {
+                        int octet = Integer.parseInt(part);
+                        if (octet < 0 || octet > 255) {
+                            return Long.MAX_VALUE;
+                        }
+                        value = value * 256 + octet;
+                    }
+                    return value;
+                } catch (NumberFormatException ignored) {
+                    return Long.MAX_VALUE;
+                }
+            }
+        }
+        return Long.MAX_VALUE;
+    }
+
+    /**
+     * IPv4 addresses of hosts reported as up in one Nmap XML file (for example the ARP discovery pass),
+     * sorted numerically. Same hardened parsing and size limit as {@link #merge}.
+     */
+    public List<String> upHostAddresses(Path xml) {
+        Document document = parse(xml);
+        List<String> addresses = new ArrayList<>();
+        for (Element host : children(document.getDocumentElement(), "host")) {
+            Element status = firstChild(host, "status");
+            if (status == null || !"up".equals(status.getAttribute("state"))) {
+                continue;
+            }
+            String key = hostKey(host);
+            if (key != null && key.startsWith("ipv4:") && ipv4Rank(key) != Long.MAX_VALUE) {
+                addresses.add(key.substring(5));
+            }
+        }
+        addresses.sort(Comparator.comparingLong(address -> ipv4Rank("ipv4:" + address)));
+        return List.copyOf(new LinkedHashSet<>(addresses));
     }
 
     private static void mergeHost(Element existing, Element source, Document output) {
