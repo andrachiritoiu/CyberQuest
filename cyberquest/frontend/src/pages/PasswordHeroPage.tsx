@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AskAiHint } from "../ai/AiTutorProvider";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -188,9 +189,14 @@ export function PasswordHeroPage() {
         description={t("password.subtitle")}
         icon={KeyRound}
         actions={
-          alreadyCompleted ? (
+          <>
+          {(phase === "playing" || phase === "feedback") && (
+            <AskAiHint challenge={{ kind: "password", id: challenge.id, title: challenge.topic[language] }} />
+          )}
+          {alreadyCompleted ? (
             <Badge variant="success">{t("academy.missionDone")}</Badge>
-          ) : null
+          ) : null}
+          </>
         }
       />
 

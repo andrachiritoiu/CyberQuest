@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AskAiHint } from "../ai/AiTutorProvider";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -263,9 +264,14 @@ export function PhishingDetectivePage() {
         description={t("phishing.subtitle")}
         icon={Search}
         actions={
-          alreadyCompleted ? (
+          <>
+          {(phase === "playing" || phase === "feedback") && (
+            <AskAiHint challenge={{ kind: "phishing", id: scenario.id, title: scenario.subject?.[language] ?? scenario.sender }} />
+          )}
+          {alreadyCompleted ? (
             <Badge variant="success">{t("academy.missionDone")}</Badge>
-          ) : null
+          ) : null}
+          </>
         }
       />
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AskAiHint } from "../ai/AiTutorProvider";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -237,13 +238,18 @@ export function PhishingAwarenessPage() {
         )}
         icon={MailWarning}
         actions={
-          phase === "intro" && lastResult ? (
+          <>
+          {(phase === "playing" || phase === "feedback") && (
+            <AskAiHint challenge={{ kind: "awareness", id: scenario.id, title: scenario.subject?.[language] ?? scenario.sender }} />
+          )}
+          {phase === "intro" && lastResult ? (
             <Badge variant="outline">
               {t("phishingAwareness.intro.lastScore", {
                 score: lastResult.score,
               })}
             </Badge>
-          ) : null
+          ) : null}
+          </>
         }
       />
 

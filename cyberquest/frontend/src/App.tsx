@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { NetworkMapRoute } from "./features/network-map/NetworkMapRoute";
+import { AiTutorProvider } from "./ai/AiTutorProvider";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
@@ -90,6 +91,7 @@ export default function App() {
 
 function Workspace() {
   return (
+    <AiTutorProvider>
     <NotificationsProvider>
       <AccountModeSync />
       <Routes>
@@ -158,5 +160,6 @@ function Workspace() {
         </Route>
       </Routes>
     </NotificationsProvider>
+    </AiTutorProvider>
   );
 }

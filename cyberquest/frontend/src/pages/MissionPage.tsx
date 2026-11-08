@@ -15,6 +15,7 @@ import { DeviceIcon } from "../components/common/DeviceIcon";
 import { AchievementIcon } from "../components/family/AchievementIcon";
 import { CyberBot } from "../components/family/CyberBot";
 import { PageHeader } from "../components/common/PageHeader";
+import { AskAiHint } from "../ai/AiTutorProvider";
 import {
   severityTone,
   StatusBadge,
@@ -246,6 +247,8 @@ export function MissionPage() {
         icon={Gamepad2}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <AskAiHint challenge={{ kind: "mission", id: mission.finding.code, title: mission.title,
+              scope: (scan.scan_id + "|" + mission.key).replace(/[^A-Za-z0-9_.:|/=-]/g, "_").slice(0, 180) }} />
             <Badge variant="violet">{t("mission.learningOnly")}</Badge>
             {completedNow ? (
               <StatusBadge
