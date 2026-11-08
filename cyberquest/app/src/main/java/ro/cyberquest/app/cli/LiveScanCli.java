@@ -56,6 +56,7 @@ public final class LiveScanCli {
     static final String ALLOWLIST = "cyberquest.scan.allowlist";
     static final String NMAP_BINARY = "cyberquest.nmap.binary";
     static final String NMAP_OUTPUT_DIR = "cyberquest.nmap.output-dir";
+    static final String NMAP_TCP_VERSION_LIGHT = "cyberquest.nmap.tcp-version-light";
 
     /** Construieste componentele reale dupa configurare (separat, ca testele sa foloseasca dubluri). */
     interface Components {
@@ -178,7 +179,7 @@ public final class LiveScanCli {
     /** Argument, apoi proprietate de sistem, apoi variabila de mediu (CYBERQUEST_TEAM_NAME etc.). */
     static Map<String, String> settings(Map<String, String> overrides) {
         Map<String, String> s = new HashMap<>();
-        for (String key : new String[] {TEAM_NAME, ALLOWLIST, NMAP_BINARY, NMAP_OUTPUT_DIR}) {
+        for (String key : new String[] {TEAM_NAME, ALLOWLIST, NMAP_BINARY, NMAP_OUTPUT_DIR, NMAP_TCP_VERSION_LIGHT}) {
             String value = overrides.get(key);
             if (value == null) {
                 value = System.getProperty(key);
@@ -214,7 +215,8 @@ public final class LiveScanCli {
         public NmapRunner runner(Map<String, String> settings) {
             return new ProcessNmapRunner(new ProcessBuilderRunner(), new NmapXmlMerger(),
                     settings.getOrDefault(NMAP_BINARY, "nmap"), 360, 180,
-                    settings.getOrDefault(NMAP_OUTPUT_DIR, "data/live-scans"));
+                    settings.getOrDefault(NMAP_OUTPUT_DIR, "data/live-scans"),
+                    !"false".equalsIgnoreCase(settings.getOrDefault(NMAP_TCP_VERSION_LIGHT, "true")));
         }
     }
 }

@@ -556,9 +556,10 @@ Persistence across restart (safe; does not delete anything): stop the backend
 From `app/src/main/java/ro/cyberquest/app/scan/ProcessNmapRunner.java`:
 
 ```text
-TCP: nmap -sS -n -sV --top-ports 1000 --script http-title \
+TCP: nmap -sS -n -sV --version-light --top-ports 1000 --script http-title \
            --max-rate 100 --max-retries 2 -oX <tmp>/tcp.xml <target>
      timeout: cyberquest.nmap.tcp-timeout-seconds (default 360 s)
+     --version-light: cyberquest.nmap.tcp-version-light (default true; false = full intensity)
 
 UDP: nmap -sU -n -sV --version-light -p U:53,123,161,1900,5353 \
            --max-rate 100 --max-retries 1 -oX <tmp>/udp.xml <target>
@@ -567,6 +568,12 @@ UDP: nmap -sU -n -sV --version-light -p U:53,123,161,1900,5353 \
 
 Both XML files are merged, parsed and validated before the scan is stored. The binary
 is `cyberquest.nmap.binary` (default `nmap`).
+
+`--version-light` on the TCP pass was added on the Windows laptop: in a measured `/28` hotspot scan
+(4 min 06 s in total) the TCP pass on the phone and on a Linux host took about 3 minutes, most likely
+in version probes against ports that never answer (for example the iPhone's `tcpwrapped` ports). Common banners (OpenSSH, vsftpd, Apache httpd) are still
+identified; if a version is missing for `OUTDATED_SERVICE`, rescan with
+`--cyberquest.nmap.tcp-version-light=false`.
 
 ### 7.7 Expected error codes
 
