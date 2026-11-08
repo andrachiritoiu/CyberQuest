@@ -5,11 +5,11 @@ import {
   History,
   LayoutDashboard,
   MonitorSmartphone,
+  Network,
   Radar,
   Settings,
   Plug,
   ShieldAlert,
-  Network,
   type LucideIcon,
 } from "lucide-react";
 import type { TranslationKey } from "../i18n";
@@ -41,6 +41,13 @@ const DEVICES: NavItem = {
   path: "/devices",
   labelKey: "nav.devices",
   icon: MonitorSmartphone,
+  comingSoon: false,
+};
+
+const NETWORK_MAP: NavItem = {
+  path: "/network-map",
+  labelKey: "nav.networkMap",
+  icon: Network,
   comingSoon: false,
 };
 
@@ -106,6 +113,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   SCAN,
   DEVICES,
   TOPOLOGY,
+  NETWORK_MAP,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,
@@ -117,6 +125,7 @@ const FAMILY_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  NETWORK_MAP,
   HISTORY,
   ACADEMY,
   SENIOR,
@@ -130,6 +139,7 @@ export const NAV_ITEMS: NavItem[] = [
   SCAN,
   DEVICES,
   TOPOLOGY,
+  NETWORK_MAP,
   FINDINGS,
   HISTORY,
   NOTIFICATIONS,

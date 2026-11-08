@@ -11,6 +11,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.section": "Spațiu de lucru",
   "nav.dashboard": "Panou de control",
   "nav.scan": "Scanare rețea",
+  "nav.networkMap": "Harta rețelei",
   "nav.devices": "Dispozitive",
   "nav.findings": "Constatări de securitate",
   "nav.topology": "Topologia rețelei",

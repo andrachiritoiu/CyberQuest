@@ -1,0 +1,18 @@
+/* Only the new route's wrapper. No host layout, header, sidebar or global reset. */
+.network-map-page { min-width:0; }
+.network-map-page .network-map-load-error { margin-bottom:20px; }
+.network-map-page .cq-topology { min-height:0; border:1px solid #26394f; border-radius:14px; overflow:hidden; }
+.network-map-page .cq-topology .sht-header { display:none; }
+.network-map-page .cq-topology .sht-shell { padding:0 20px; }
+.network-map-page .cq-topology .sht-investigation-grid { grid-template-columns:minmax(0,1fr) 330px; }
+.network-map-page .cq-topology .sht-title-row { padding-top:23px; }
+@media(max-width:1279px) {
+ .network-map-page .cq-topology .sht-investigation-grid { grid-template-columns:1fr; }
+ .network-map-page .cq-topology .sht-overview-panels { grid-template-columns:1fr 1fr; }
+ .network-map-page .cq-topology .sht-education-card { grid-column:1/-1; }
+}
+@media(max-width:600px) {
+ .network-map-page .cq-topology .sht-shell { padding:0 12px; }
+ .network-map-page .cq-topology .sht-overview-panels { grid-template-columns:1fr; }
+ .network-map-page .cq-topology .sht-metrics { grid-template-columns:1fr 1fr; }
+}
