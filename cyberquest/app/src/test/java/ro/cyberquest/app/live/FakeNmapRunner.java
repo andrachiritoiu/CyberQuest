@@ -33,6 +33,7 @@ public class FakeNmapRunner implements NmapRunner {
 
     private final java.util.concurrent.atomic.AtomicInteger calls = new java.util.concurrent.atomic.AtomicInteger();
     private volatile String lastTarget;
+    private volatile NmapScanResult.Discovery discovery = NmapScanResult.Discovery.disabled();
 
     public void reset() {
         resource = "xml/lab-small.xml";
@@ -40,6 +41,12 @@ public class FakeNmapRunner implements NmapRunner {
         gate = null;
         calls.set(0);
         lastTarget = null;
+        discovery = NmapScanResult.Discovery.disabled();
+    }
+
+    /** Rezumatul etapei de descoperire ARP raportat de scanarea urmatoare (ex. un avertisment). */
+    public void willReportDiscovery(NmapScanResult.Discovery d) {
+        discovery = d;
     }
 
     /** De cate ori a fost apelat scan(...) de la ultimul reset (A8: refuzurile nu ajung niciodata aici). */
@@ -88,7 +95,7 @@ public class FakeNmapRunner implements NmapRunner {
             Path dir = Files.createDirectories(Path.of("target", "live-scans"));
             Path out = Files.createTempFile(dir, "live-", ".xml");
             Files.write(out, new ClassPathResource(resource).getContentAsByteArray());
-            return new NmapScanResult(decision.normalizedTarget(), out);
+            return new NmapScanResult(decision.normalizedTarget(), out, discovery);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

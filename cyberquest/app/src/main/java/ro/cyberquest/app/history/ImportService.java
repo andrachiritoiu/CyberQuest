@@ -78,10 +78,22 @@ public class ImportService {
      * Scanare live (C8): randul exista deja cu status "running". La final devine "done" sau "failed".
      */
     public void completeLive(long scanId, String fileName, byte[] xml, Instant start, String target) {
+        completeLive(scanId, fileName, xml, start, target, null);
+    }
+
+    /**
+     * @param discovery rezumatul etapei de descoperire ARP (contoare si avertismente, fara adrese), pus in pasul
+     *                  "start" al trace-ului (GET /api/scans/{id}/trace); null = fara descoperire
+     */
+    public void completeLive(long scanId, String fileName, byte[] xml, Instant start, String target,
+                             Map<String, Object> discovery) {
         Map<String, Object> startDetail = new LinkedHashMap<>();
         startDetail.put("source", ScanRecord.SOURCE_LIVE);
         startDetail.put("target", target);
         startDetail.put("file", fileName);
+        if (discovery != null) {
+            startDetail.put("discovery", discovery);
+        }
         Analysis analysis;
         try {
             analysis = engine.analyzeTimed(fileName, xml);
