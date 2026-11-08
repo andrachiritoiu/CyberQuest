@@ -59,13 +59,6 @@ const FINDINGS: NavItem = {
   comingSoon: false,
 };
 
-const TOPOLOGY: NavItem = {
-  path: "/topology",
-  labelKey: "nav.topology",
-  icon: Network,
-  comingSoon: false,
-};
-
 const PHISHING_AWARENESS: NavItem = {
   path: "/phishing-awareness",
   labelKey: "nav.phishingAwareness",
@@ -126,7 +119,6 @@ const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   LOGS_EMAIL,
@@ -151,7 +143,6 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   LOGS_EMAIL,

@@ -38,7 +38,6 @@ import { SeniorHomePage } from "./pages/SeniorHomePage";
 import { SeniorLearnPage } from "./pages/SeniorLearnPage";
 import { SeniorNetworkPage } from "./pages/SeniorNetworkPage";
 import { SeniorPhishingCheckerPage } from "./pages/SeniorPhishingCheckerPage";
-import { TopologyPage } from "./pages/TopologyPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
@@ -105,7 +104,6 @@ function Workspace() {
           <Route path="/devices" element={<DevicesPage />} />
           <Route path="/network-map" element={<NetworkMapRoute />} />
           <Route path="/devices/:deviceId" element={<DeviceDetailsPage />} />
-          <Route path="/topology" element={<TopologyPage />} />
           <Route path="/findings" element={<FindingsPage />} />
           <Route path="/findings/:findingId" element={<FindingDetailPage />} />
           <Route
