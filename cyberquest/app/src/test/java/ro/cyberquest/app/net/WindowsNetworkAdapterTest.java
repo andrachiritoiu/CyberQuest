@@ -139,6 +139,135 @@ class WindowsNetworkAdapterTest {
         assertFalse(WindowsNetworkAdapter.isVirtual("Ethernet 2"));
     }
 
+    // ------------------------------------------------------------------ Windows (laptop principal), 2026-11
+
+    /**
+     * Iesire reala {@code netsh wlan show interfaces} (Windows 11, en-US, 2026-11), anonimizata: SSID-ul real
+     * a fost inlocuit cu RSH-devspark, MAC-urile si GUID-ul cu valori inventate. Pastreaza formatul exact:
+     * CRLF, spatii la final pe "Signal" si "Profile", liniile QoS cu alta aliniere.
+     */
+    private static final String NETSH_WINDOWS_2026 = String.join("\r\n",
+            "",
+            "There is 1 interface on the system: ",
+            "",
+            "    Name                   : Wi-Fi",
+            "    Description            : Realtek 8922AE WiFi 7 PCI-E NIC",
+            "    GUID                   : 00000000-0000-4000-8000-000000000000",
+            "    Physical address       : aa:bb:cc:00:00:01",
+            "    Interface type         : Primary",
+            "    State                  : connected",
+            "    SSID                   : RSH-devspark",
+            "    AP BSSID               : aa:bb:cc:00:00:02",
+            "    Band                   : 5 GHz",
+            "    Channel                : 64",
+            "    Network type           : Infrastructure",
+            "    Radio type             : 802.11ax",
+            "    Authentication         : WPA2-Personal",
+            "    Cipher                 : CCMP",
+            "    Connection mode        : Auto Connect",
+            "    Receive rate (Mbps)    : 573.5",
+            "    Transmit rate (Mbps)   : 573.5",
+            "    Signal                 : 100% ",
+            "    Profile                : RSH-devspark ",
+            "    QoS MSCS Configured         : 0",
+            "    QoS Map Configured          : 0",
+            "    QoS Map Allowed by Policy   : 0",
+            "",
+            "");
+
+    /** Rutele reale de pe acelasi laptop: Wi-Fi activ (index 9), placi "Wi-Fi 2/5" fara ruta (APIPA). */
+    private static final String ROUTES_WINDOWS_2026 = "{\"routes\":{\"InterfaceIndex\":9,\"InterfaceAlias\":\"Wi-Fi\","
+            + "\"NextHop\":\"172.20.10.1\",\"RouteMetric\":0,\"InterfaceMetric\":35},"
+            + "\"addrs\":[{\"InterfaceIndex\":7,\"IPAddress\":\"169.254.10.1\",\"PrefixLength\":16},"
+            + "{\"InterfaceIndex\":4,\"IPAddress\":\"169.254.10.2\",\"PrefixLength\":16},"
+            + "{\"InterfaceIndex\":9,\"IPAddress\":\"172.20.10.4\",\"PrefixLength\":28},"
+            + "{\"InterfaceIndex\":1,\"IPAddress\":\"127.0.0.1\",\"PrefixLength\":8}]}";
+
+    private static String netshWith(String ssidLine) {
+        return NETSH_WINDOWS_2026.replace("    SSID                   : RSH-devspark", ssidLine);
+    }
+
+    @Test
+    void realWindowsOutputWithCrlfAndTrailingSpaces() {
+        NetworkInfo info = new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026, NETSH_WINDOWS_2026)).detect();
+        assertEquals("Wi-Fi", info.interfaceName());
+        assertEquals("172.20.10.4", info.localIp());
+        assertEquals("172.20.10.0/28", info.subnet());
+        assertEquals("172.20.10.1", info.gateway());
+        assertEquals("RSH-devspark", info.ssid(), "SSID, nu AP BSSID si nici Profile (care are spatiu la final)");
+        assertTrue(info.isTeamHotspot(TEAM));
+    }
+
+    @Test
+    void ssidIsKeptExactlyIncludingSpaces() {
+        assertEquals("UnivBuc Free", new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026,
+                netshWith("    SSID                   : UnivBuc Free"))).detect().ssid());
+
+        // Regula hotspot-ului este "exact, fara trim": spatiile din SSID nu se pierd la parsare.
+        NetworkInfo leading = new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026,
+                netshWith("    SSID                   :  RSH-devspark"))).detect();
+        assertEquals(" RSH-devspark", leading.ssid());
+        assertFalse(leading.isTeamHotspot(TEAM));
+
+        NetworkInfo trailing = new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026,
+                netshWith("    SSID                   : RSH-devspark "))).detect();
+        assertEquals("RSH-devspark ", trailing.ssid());
+        assertFalse(trailing.isTeamHotspot(TEAM));
+
+        assertNull(new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026,
+                netshWith("    SSID                   : "))).detect().ssid(), "SSID gol = neconectat");
+    }
+
+    @Test
+    void disconnectedWifiWithCrlfHasNoSsid() {
+        String disconnected = NETSH_WINDOWS_2026
+                .replace("State                  : connected", "State                  : disconnected")
+                .replaceAll("    (SSID|AP BSSID|Profile)[^\r\n]*\r\n", "");
+        NetworkInfo info = new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026, disconnected)).detect();
+        assertNull(info.ssid());
+        assertFalse(info.isTeamHotspot(TEAM));
+    }
+
+    /**
+     * Ruta activa pe Ethernet (sau VPN / tethering USB), iar Wi-Fi conectat la RSH-devspark: SSID-ul nu se
+     * imprumuta de la Wi-Fi, altfel guardrail-ul ar accepta subreteaua Ethernet ca fiind hotspot-ul.
+     */
+    @Test
+    void ssidIsNotBorrowedFromAnotherInterface() {
+        String ethernet = "{\"routes\":[{\"InterfaceIndex\":12,\"InterfaceAlias\":\"Ethernet\",\"NextHop\":\"192.168.0.1\","
+                + "\"RouteMetric\":0,\"InterfaceMetric\":25},{\"InterfaceIndex\":9,\"InterfaceAlias\":\"Wi-Fi\","
+                + "\"NextHop\":\"172.20.10.1\",\"RouteMetric\":0,\"InterfaceMetric\":35}],"
+                + "\"addrs\":[{\"InterfaceIndex\":12,\"IPAddress\":\"192.168.0.23\",\"PrefixLength\":24},"
+                + "{\"InterfaceIndex\":9,\"IPAddress\":\"172.20.10.4\",\"PrefixLength\":28}]}";
+        NetworkInfo info = new WindowsNetworkAdapter(runner(ethernet, NETSH_WINDOWS_2026)).detect();
+        assertEquals("Ethernet", info.interfaceName());
+        assertEquals("192.168.0.0/24", info.subnet());
+        assertNull(info.ssid());
+        assertFalse(info.isTeamHotspot(TEAM));
+    }
+
+    @Test
+    void twoWifiInterfacesUseTheOneWithTheActiveRoute() {
+        String twoBlocks = NETSH_WINDOWS_2026.replace("SSID                   : RSH-devspark", "SSID                   : Alta retea")
+                + String.join("\r\n",
+                "    Name                   : Wi-Fi 2",
+                "    Description            : USB WiFi",
+                "    State                  : connected",
+                "    SSID                   : RSH-devspark",
+                "    AP BSSID               : aa:bb:cc:00:00:03",
+                "");
+        String wifi2 = "{\"routes\":{\"InterfaceIndex\":20,\"InterfaceAlias\":\"Wi-Fi 2\",\"NextHop\":\"192.168.43.1\","
+                + "\"RouteMetric\":0,\"InterfaceMetric\":20},"
+                + "\"addrs\":{\"InterfaceIndex\":20,\"IPAddress\":\"192.168.43.50\",\"PrefixLength\":24}}";
+        NetworkInfo onWifi2 = new WindowsNetworkAdapter(runner(wifi2, twoBlocks)).detect();
+        assertEquals("RSH-devspark", onWifi2.ssid());
+        assertEquals("192.168.43.0/24", onWifi2.subnet());
+
+        NetworkInfo onWifi = new WindowsNetworkAdapter(runner(ROUTES_WINDOWS_2026, twoBlocks)).detect();
+        assertEquals("Alta retea", onWifi.ssid(), "\"Wi-Fi 2\" nu se confunda cu \"Wi-Fi\"");
+        assertFalse(onWifi.isTeamHotspot(TEAM));
+    }
+
     @Test
     void commandsAreArgumentLists() {
         assertEquals(List.of("netsh", "wlan", "show", "interfaces"), WindowsNetworkAdapter.WLAN_COMMAND);
