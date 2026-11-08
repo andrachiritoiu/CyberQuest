@@ -11,8 +11,9 @@ const types: Record<string, DeviceType> = { router:'router', laptop:'laptop', de
 const deviceType = (v: unknown): DeviceType => typeof v === 'string' && Object.hasOwn(types,v.toLowerCase()) ? types[v.toLowerCase()] : 'unknown';
 function finding(value: unknown, fallback: string): TopologyFinding {
   const r = object(value);
+  const legacyEvidence = typeof r.evidenceLine === 'string' ? r.evidenceLine : undefined;
   return { id: text(r.id) ?? fallback, code: code(r.code), severity: text(r.severity), port: numberPort(r.port), protocol: text(r.protocol) ?? null,
-    evidenceId: text(r.evidence_id) ?? text(r.evidenceId), evidence: text(r.evidence) ?? text(r.evidenceLine) };
+    evidenceId: text(r.evidence_id) ?? text(r.evidenceId), evidence: text(r.evidence) ?? legacyEvidence };
 }
 function status(v: unknown): TopologyScan['status'] { return v === 'OK' || v === 'done' || v === 'completed' ? 'completed' : v === 'ERROR' || v === 'error' || v === 'failed' ? 'failed' : v === 'RUNNING' || v === 'running' ? 'running' : 'unknown'; }
 function score(v: unknown) { return typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100 ? v : null; }
