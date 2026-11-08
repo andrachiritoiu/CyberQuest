@@ -14,6 +14,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.networkMap": "Harta rețelei",
   "nav.devices": "Dispozitive",
   "nav.findings": "Constatări de securitate",
+  "nav.topology": "Topologia rețelei",
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
@@ -306,6 +307,60 @@ export const ro: Record<TranslationKey, string> = {
   "trace.detail.stored": "Raport salvat",
   "trace.detail.most_dangerous_ip": "IP prioritar",
   "trace.detail.first_fix_code": "Codul primei remedieri",
+
+  "topology.title": "Topologia rețelei",
+  "topology.subtitle":
+    "Vedere logică a rețelei {network}, din scanarea din {time}.",
+  "topology.subtitleEmpty":
+    "Vedere logică a dispozitivelor raportate de această scanare.",
+  "topology.selectScan": "Scanare",
+  "topology.devices": "{count} dispozitive",
+  "topology.canvasLabel":
+    "Diagrama topologiei rețelei cu {count} dispozitive",
+  "topology.gateway": "Router / poartă",
+  "topology.networkNode": "Rețea scanată",
+  "topology.networkNote":
+    "Nod neutru: backendul nu a identificat un singur router.",
+  "topology.viewDetails": "Vezi detalii",
+  "topology.viewDetailsAria": "Vezi detaliile pentru {device}",
+  "topology.selectDevice": "Evidențiază {device} în topologie",
+  "topology.disclaimer.title": "Apartenență logică la rețea",
+  "topology.disclaimer.body":
+    "Legăturile indică apartenența la rețea, nu traficul observat.",
+  "topology.gatewayNote":
+    "Poarta este afișată doar când backendul raportează exact un dispozitiv de tip router. Altfel, dispozitivele sunt grupate sub un nod neutru de rețea scanată.",
+  "topology.legend.title": "Legendă",
+  "topology.legend.subtitle":
+    "Cum se citesc topologia, indicatorii de risc și liniile de conexiune.",
+  "topology.legend.gatewayNode": "Nod router / poartă",
+  "topology.legend.deviceNode": "Dispozitiv descoperit",
+  "topology.legend.networkNode": "Nod de rețea scanată",
+  "topology.legend.connection": "Legătură logică",
+  "topology.legend.connectionBody":
+    "Doar apartenență la rețea. Nu implică trafic, fluxuri sau atacuri.",
+  "topology.legend.deviceRiskTitle": "Risc de dispozitiv de la backend",
+  "topology.legend.severityTitle":
+    "Cea mai mare severitate de constatare",
+  "topology.legend.unassessedTitle": "Necunoscut / neevaluat",
+  "topology.legend.noRisk":
+    "Această scanare nu a raportat risc de dispozitiv și nicio constatare pentru aceste dispozitive.",
+  "topology.legend.riskNote":
+    "Etichetele de risc folosesc riscul de dispozitiv de la backend când există, altfel cea mai mare severitate de constatare pentru dispozitiv. CyberQuest nu calculează un scor de risc.",
+  "topology.noDevices.title": "Niciun dispozitiv raportat",
+  "topology.noDevices.body":
+    "Această scanare finalizată nu a raportat dispozitive, deci nu există topologie de desenat.",
+  "topology.risk.unassessed": "Neevaluat",
+  "topology.deviceList.title": "Dispozitive în această scanare",
+  "topology.deviceList.subtitle":
+    "Listă accesibilă cu toate dispozitivele din diagramă. Selectează un dispozitiv pentru a-i evidenția nodul.",
+  "topology.deviceList.caption":
+    "Dispozitive în topologia rețelei pentru scanarea {id}",
+  "topology.deviceList.device": "Dispozitiv",
+  "topology.deviceList.ip": "Adresă IP",
+  "topology.deviceList.type": "Tip",
+  "topology.deviceList.risk": "Indicator de risc",
+  "topology.deviceList.actions": "Acțiuni",
+  "topology.deviceList.gateway": "Poartă",
 
   "report.download": "Descarcă raportul",
   "report.downloading": "Se generează PDF-ul…",

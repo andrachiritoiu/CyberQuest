@@ -58,6 +58,13 @@ const FINDINGS: NavItem = {
   comingSoon: false,
 };
 
+const TOPOLOGY: NavItem = {
+  path: "/topology",
+  labelKey: "nav.topology",
+  icon: Network,
+  comingSoon: false,
+};
+
 const HISTORY: NavItem = {
   path: "/history",
   labelKey: "nav.history",
@@ -105,6 +112,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   HISTORY,
@@ -130,6 +138,7 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
+  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   HISTORY,

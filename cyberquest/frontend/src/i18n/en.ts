@@ -10,6 +10,7 @@ export const en = {
   "nav.networkMap": "Network Map",
   "nav.devices": "Devices",
   "nav.findings": "Security Findings",
+  "nav.topology": "Network Topology",
   "nav.history": "Scan History",
   "nav.education": "Security Education",
   "nav.settings": "Settings",
@@ -298,6 +299,58 @@ export const en = {
   "trace.detail.stored": "Report stored",
   "trace.detail.most_dangerous_ip": "Priority IP",
   "trace.detail.first_fix_code": "First fix code",
+
+  "topology.title": "Network topology",
+  "topology.subtitle":
+    "Logical view of {network}, from the scan on {time}.",
+  "topology.subtitleEmpty":
+    "Logical view of the devices reported by this scan.",
+  "topology.selectScan": "Scan",
+  "topology.devices": "{count} devices",
+  "topology.canvasLabel": "Network topology diagram with {count} devices",
+  "topology.gateway": "Router / gateway",
+  "topology.networkNode": "Scanned network",
+  "topology.networkNote":
+    "Neutral node: the backend did not identify a single router.",
+  "topology.viewDetails": "View details",
+  "topology.viewDetailsAria": "View details for {device}",
+  "topology.selectDevice": "Highlight {device} in the topology",
+  "topology.disclaimer.title": "Logical network membership",
+  "topology.disclaimer.body":
+    "Connections indicate network membership, not observed traffic.",
+  "topology.gatewayNote":
+    "A gateway is shown only when the backend reports exactly one device of type router. Otherwise devices are grouped under a neutral scanned-network node.",
+  "topology.legend.title": "Legend",
+  "topology.legend.subtitle":
+    "How to read the topology, the risk indicators and the connection lines.",
+  "topology.legend.gatewayNode": "Router / gateway node",
+  "topology.legend.deviceNode": "Discovered device",
+  "topology.legend.networkNode": "Scanned network node",
+  "topology.legend.connection": "Logical connection",
+  "topology.legend.connectionBody":
+    "Network membership only. No traffic, flows or attacks are implied.",
+  "topology.legend.deviceRiskTitle": "Backend device risk",
+  "topology.legend.severityTitle": "Highest backend finding severity",
+  "topology.legend.unassessedTitle": "Unknown / not assessed",
+  "topology.legend.noRisk":
+    "This scan reported no backend device risk and no findings for these devices.",
+  "topology.legend.riskNote":
+    "Risk badges reuse backend device risk when present, otherwise the highest backend finding severity for that device. CyberQuest never calculates a device risk score.",
+  "topology.noDevices.title": "No devices reported",
+  "topology.noDevices.body":
+    "This completed scan did not report any devices, so there is no topology to draw.",
+  "topology.risk.unassessed": "Not assessed",
+  "topology.deviceList.title": "Devices in this scan",
+  "topology.deviceList.subtitle":
+    "Accessible list of every device shown in the diagram. Select a device to highlight its node.",
+  "topology.deviceList.caption":
+    "Devices in the network topology for scan {id}",
+  "topology.deviceList.device": "Device",
+  "topology.deviceList.ip": "IP address",
+  "topology.deviceList.type": "Type",
+  "topology.deviceList.risk": "Risk indicator",
+  "topology.deviceList.actions": "Actions",
+  "topology.deviceList.gateway": "Gateway",
 
   "report.download": "Download report",
   "report.downloading": "Generating PDF…",
