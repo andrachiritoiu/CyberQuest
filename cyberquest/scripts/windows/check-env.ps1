@@ -84,13 +84,15 @@ if ($java) {
 }
 
 # ---------------------------------------------------------------- Node 22
-$node = Find-Exe 'node' @("$env:ProgramFiles\nodejs\node.exe")
+# Intai PATH (fnm / nvm-windows pun acolo versiunea selectata), apoi Program Files.
+$node = Find-Exe 'node' @()
+if (-not $node) { $node = Find-Exe 'node' @("$env:ProgramFiles\nodejs\node.exe") }
 if ($node) {
     $nv = (Invoke-Text $node @('--version')).Trim()
     if ($nv -match '^v22\.') {
         Add-Result 'Node' 'OK' "$nv ($node)" 'frontend' ''
     } else {
-        Add-Result 'Node' 'ATENTIE' "$nv ($node); proiectul cere Node 22 (pe Node 25+ pica SeniorLearnPage.test.tsx: localStorage nativ)" 'frontend' 'winget install CoreyButler.NVMforWindows ; apoi: nvm install 22 ; nvm use 22'
+        Add-Result 'Node' 'ATENTIE' "$nv ($node); proiectul cere Node 22 (pe Node 25+ pica SeniorLearnPage.test.tsx: localStorage nativ)" 'frontend' 'fnm install 22 ; fnm default 22 si fnm env in $PROFILE (sau nvm-windows: nvm install 22 ; nvm use 22), apoi redeschide terminalul'
     }
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
         Add-Result 'Node in PATH' 'ATENTIE' 'node nu este in PATH-ul acestui terminal' 'frontend' 'Redeschide terminalul sau adauga C:\Program Files\nodejs in PATH'
