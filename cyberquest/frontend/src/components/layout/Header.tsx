@@ -6,7 +6,6 @@ import { getPageTitleKey } from "../../config/navigation";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
 import { LanguageSwitcher } from "../common/LanguageSwitcher";
-import { ModeSwitcher } from "../common/ModeSwitcher";
 import { ThemeSwitcher } from "../common/ThemeSwitcher";
 import { NotificationBell } from "../notifications/NotificationBell";
 import { Button } from "../ui/button";
@@ -70,7 +69,6 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
             catch (error) { setLogoutError(error instanceof Error ? error.message : t("header.signOutError")); }
             finally { setSigningOut(false); }
           }}><LogOut className="size-4" /><span className="hidden sm:inline">{signingOut ? '…' : t("header.signOut")}</span></Button>
-          <ModeSwitcher />
           <NotificationBell />
           <ThemeSwitcher />
           <LanguageSwitcher />

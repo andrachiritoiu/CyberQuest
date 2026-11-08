@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { NetworkMapRoute } from "./features/network-map/NetworkMapRoute";
-import { AuthProvider } from "./auth/AuthContext";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
 import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
@@ -40,6 +41,18 @@ import { TopologyPage } from "./pages/TopologyPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
 
+function AccountModeSync() {
+  const { user } = useAuth();
+  const { setMode } = usePreferences();
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+    setMode(user.account_type === "enterprise" ? "enterprise" : "family");
+  }, [user, setMode]);
+  return null;
+}
+
 function LegacyEducationRedirect() {
   const { mode } = usePreferences();
   return (
@@ -78,6 +91,7 @@ export default function App() {
 function Workspace() {
   return (
     <NotificationsProvider>
+      <AccountModeSync />
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/education" element={<LegacyEducationRedirect />} />
