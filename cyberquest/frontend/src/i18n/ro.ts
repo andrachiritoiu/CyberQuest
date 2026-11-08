@@ -1394,19 +1394,6 @@ export const ro: Record<TranslationKey, string> = {
     "Mesajul este verificat doar în acest browser. Nu este trimis, salvat sau înregistrat.",
   "phishingCheck.check": "Verifică mesajul",
   "phishingCheck.clear": "Șterge mesajul",
-  "phishingCheck.examplesTitle": "Exemple pe care le poți încerca",
-  "phishingCheck.examplesNote":
-    "Aceste mesaje sunt inventate pentru exersare. Nu folosi un mesaj real.",
-  "phishingCheck.example.badge": "Exemplu",
-  "phishingCheck.example.bank.label": "Mesaj de la bancă",
-  "phishingCheck.example.bank.text":
-    "URGENT: Contul tău bancar va fi blocat astăzi. Verifică-ți contul acum la bank-verify.example și confirmă parola și codul primit prin SMS. Acționează acum.",
-  "phishingCheck.example.parcel.label": "Mesaj despre colet",
-  "phishingCheck.example.parcel.text":
-    "Coletul tău nu a putut fi livrat. Plătește o taxă de livrare de 3 lei în următoarele 2 ore la delivery-pay.example pentru a-l primi.",
-  "phishingCheck.example.prize.label": "Mesaj despre un premiu",
-  "phishingCheck.example.prize.text":
-    "Felicitări! Ai câștigat un card cadou de 500 lei. Revendică premiul acum la prize.example/claim, plătește o taxă de 10 lei și trimite numărul cardului pentru a-l primi.",
   "phishingCheck.error.empty":
     "Introdu sau lipește un mesaj pentru verificare.",
   "phishingCheck.truncated":
@@ -1511,24 +1498,19 @@ export const ro: Record<TranslationKey, string> = {
   "antiScam.practiceAgain": "Exersează din nou",
   "antiScam.backHome": "Înapoi la Modul senior",
 
-  "logsEmail.title": "Analiza jurnalelor și e-mailurilor",
+  "logsEmail.title": "Jurnale de sistem",
+  "logsEmail.logsPageTitle": "Jurnale de sistem",
   "logsEmail.subtitle":
-    "Inspectează un fișier .eml suspect cu analizorul local. Analiza jurnalelor de sistem nu este disponibilă în API-ul actual.",
+    "Caută jurnale în OpenSearch sau verifică local un fișier .eml suspect.",
+  "logsEmail.badges.openSearch": "OpenSearch disponibil",
   "logsEmail.badges.emailAvailable": "Analiză EML disponibilă",
-  "logsEmail.badges.logsUnavailable": "Analiza jurnalelor indisponibilă",
   "logsEmail.tabs.logs": "Jurnale de sistem",
   "logsEmail.tabs.email": "Analiză e-mail",
   "logsEmail.tabs.aria": "Secțiuni de analiză",
-  "logsEmail.logs.title": "Analiza jurnalelor de sistem nu este disponibilă",
+  "logsEmail.logs.title": "Verifică jurnalele de sistem în OpenSearch",
   "logsEmail.logs.body":
-    "Contractul actual al backendului nu documentează niciun endpoint de analiză pentru jurnale Windows sau Linux. CyberQuest nu va încărca, analiza sau inventa rezultate de jurnale.",
-  "logsEmail.logs.point1":
-    "Pentru analiza fișierelor este documentat doar POST /api/eml/analyze.",
-  "logsEmail.logs.point2":
-    "Niciun fișier de jurnal nu este citit, încărcat sau interpretat în această pagină.",
-  "logsEmail.logs.point3":
-    "Această secțiune rămâne indisponibilă până când un endpoint este documentat în docs/api.md.",
-  "logsEmail.logs.openEmail": "Deschide analiza e-mail",
+    "Folosește panoul OpenSearch pentru a căuta, filtra și prezenta jurnalele colectate.",
+  "logsEmail.logs.openSearch": "Deschide OpenSearch",
   "logsEmail.email.panelTitle": "Analiza unui e-mail suspect",
   "logsEmail.email.panelSubtitle":
     "Încarcă un fișier .eml salvat. Backendul returnează indicii și limitări, nu un verdict.",
