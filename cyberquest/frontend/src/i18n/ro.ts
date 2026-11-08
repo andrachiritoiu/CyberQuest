@@ -576,8 +576,22 @@ export const ro: Record<TranslationKey, string> = {
     "Prezentare schematică. Rețeaua locală este listată separat pentru că adresele IP private nu conțin coordonate geografice.",
   "networkMap.schematicBadge": "Prezentare schematică",
   "networkMap.mapKicker": "Harta lumii",
-  "networkMap.mapTitle": "Nu sunt deduse date geografice",
+  "networkMap.mapTitle": "Context global, fără afirmații de locație",
   "networkMap.noGeolocation": "Fără geolocalizare",
+  "networkMap.decorativeBadge": "Arce decorative",
+  "networkMap.decorativeNodes": "Noduri luminoase — decorative",
+  "networkMap.decorativeArcs":
+    "Arce — decorative, nu trafic observat",
+  "networkMap.decorativeNote":
+    "Nodurile și arcele luminoase sunt doar un element vizual. Nu reprezintă gazde monitorizate, trafic, atacuri sau locații.",
+  "networkMap.mapHudGrid": "Grilă schematică",
+  "networkMap.mapHudNoGeo": "Fără geolocalizare",
+  "networkMap.mapHudPrivate": "IP privat · nelocalizat",
+  "networkMap.mapHudScope": "Context global",
+  "networkMap.mapLocalUnlocated": "Rețeaua locală nu este plasată pe hartă",
+  "networkMap.mapBadgeLocalOnly": "Date doar local",
+  "networkMap.mapBadgeNoCdn": "Fără resurse externe",
+  "networkMap.locationUnavailable": "Locație indisponibilă",
   "networkMap.mapAria":
     "Hartă mondială schematică cu continente abstracte. Rețeaua locală nu este plasată pe hartă.",
   "networkMap.mapNote":

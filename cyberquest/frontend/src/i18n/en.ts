@@ -563,8 +563,22 @@ export const en = {
     "Schematic overview. The local network is listed separately because private IP addresses carry no geographic coordinates.",
   "networkMap.schematicBadge": "Schematic overview",
   "networkMap.mapKicker": "World map",
-  "networkMap.mapTitle": "No geographic data is inferred",
+  "networkMap.mapTitle": "Global context, no location claims",
   "networkMap.noGeolocation": "No geolocation",
+  "networkMap.decorativeBadge": "Decorative arcs",
+  "networkMap.decorativeNodes": "Glowing nodes — decorative",
+  "networkMap.decorativeArcs":
+    "Arcs — decorative, not observed traffic",
+  "networkMap.decorativeNote":
+    "Glowing nodes and arcs are a visual device only. They do not represent monitored hosts, traffic, attacks or locations.",
+  "networkMap.mapHudGrid": "Schematic grid",
+  "networkMap.mapHudNoGeo": "No geolocation",
+  "networkMap.mapHudPrivate": "Private IP · unlocated",
+  "networkMap.mapHudScope": "Global context",
+  "networkMap.mapLocalUnlocated": "Local network not placed on map",
+  "networkMap.mapBadgeLocalOnly": "Local-only data",
+  "networkMap.mapBadgeNoCdn": "No external assets",
+  "networkMap.locationUnavailable": "Location unavailable",
   "networkMap.mapAria":
     "Schematic world map with abstract continents. The local network is not placed on the map.",
   "networkMap.mapNote":

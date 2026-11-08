@@ -33,7 +33,7 @@ function fixture(): ScanResult {
 function mount(url = "/network-map") { return render(<MemoryRouter initialEntries={[url]}><NetworkMapPage /></MemoryRouter>); }
 beforeEach(() => { harness.state = { scan: null, isLoading: false, error: null, noScans: true, retry: vi.fn() }; harness.preferences = { language: "en", mode: "family" }; harness.hook.mockClear(); });
 describe("Additive network page integration", () => {
-  it("uses the existing latest-scan convention when no scan_id is selected", () => { mount(); expect(harness.hook).toHaveBeenCalledWith(null); expect(screen.getByText("No network scan available")).toBeInTheDocument(); });
+  it("uses the existing latest-scan convention when no scan_id is selected", () => { mount(); expect(harness.hook).toHaveBeenCalledWith(null); expect(screen.getAllByText("No network scan available").length).toBeGreaterThan(0); });
   it("preserves the existing scan_id query convention", () => { mount("/network-map?scan_id=chosen-id"); expect(harness.hook).toHaveBeenCalledWith("chosen-id"); });
   it("opens the existing local topology from the world overview", () => {
     harness.state.scan = fixture(); mount();
@@ -58,8 +58,8 @@ describe("Additive network page integration", () => {
   it("retains compatibility with explicitly supplied legacy demo metadata", () => { const legacyDemo = { ...fixture(), isMock: true }; harness.state.scan = legacyDemo; mount(); fireEvent.click(screen.getByRole("button", { name: /Open local network/ })); expect(screen.getByText(/DEMO MODE/)).toBeInTheDocument(); });
   it("inherits the host Romanian language and Enterprise presentation default", () => { harness.state.scan = fixture(); harness.preferences = { language: "ro", mode: "enterprise" }; const { container } = mount(); fireEvent.click(screen.getByRole("button", { name: /Deschide rețeaua locală/ })); expect(container.querySelector(".cq-topology")).toHaveAttribute("lang", "ro"); fireEvent.click(screen.getByRole("tab", { name: "Remediere" })); expect(container.querySelector(".sht-remediation")).toHaveAttribute("data-audience", "advanced"); expect(container.querySelector(".cq-topology")).toHaveAttribute("data-audience", "beginner"); });
   it("uses the host loader while the selected scan is loading", () => { harness.state.isLoading = true; mount(); expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true"); expect(screen.queryByRole("button", { name: /^Actual/ })).not.toBeInTheDocument(); });
-  it("shows scan errors and allows retry without inventing successful scan data", () => { harness.state.error = new Error("Synthetic load failure"); mount(); expect(screen.getByRole("alert")).toBeInTheDocument(); fireEvent.click(screen.getByRole("button", { name: /try again|retry/i })); expect(harness.state.retry).toHaveBeenCalledOnce(); expect(screen.getByText("No network scan available")).toBeInTheDocument(); });
-  it("loads through the lazy route boundary", async () => { render(<MemoryRouter><NetworkMapRoute /></MemoryRouter>); expect(await screen.findByText("No network scan available")).toBeInTheDocument(); });
+  it("shows scan errors and allows retry without inventing successful scan data", () => { harness.state.error = new Error("Synthetic load failure"); mount(); expect(screen.getByRole("alert")).toBeInTheDocument(); fireEvent.click(screen.getByRole("button", { name: /try again|retry/i })); expect(harness.state.retry).toHaveBeenCalledOnce(); expect(screen.getAllByText("No network scan available").length).toBeGreaterThan(0); });
+  it("loads through the lazy route boundary", async () => { render(<MemoryRouter><NetworkMapRoute /></MemoryRouter>); expect((await screen.findAllByText("No network scan available")).length).toBeGreaterThan(0); });
 });
 describe("Existing menu preservation", () => {
   it.each(["family", "enterprise"] as const)("adds exactly one translated entry in %s", mode => {
