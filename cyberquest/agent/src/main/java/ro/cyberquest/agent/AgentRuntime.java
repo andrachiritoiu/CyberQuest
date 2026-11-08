@@ -1,5 +1,7 @@
 package ro.cyberquest.agent;
 
+import ro.cyberquest.engine.guard.ScopeGuard;
+
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
@@ -18,7 +20,8 @@ public final class AgentRuntime {
         int tcp = intEnv("CYBERQUEST_TCP_TIMEOUT_SECONDS", 360);
         int udp = intEnv("CYBERQUEST_UDP_TIMEOUT_SECONDS", 180);
         NmapService nmap = new NmapService(runner, executable, timeout, tcp, udp);
-        String team = env("CYBERQUEST_TEAM_NAME", "devspark");
+        // Aceeasi valoare implicita ca aplicatia (cyberquest.team-name): o singura sursa, in ScopeGuard.
+        String team = env("CYBERQUEST_TEAM_NAME", ScopeGuard.DEFAULT_TEAM_NAME);
         List<String> allowlist = Arrays.stream(env("CYBERQUEST_SCAN_ALLOWLIST", "").split(","))
                 .map(String::trim)
                 .filter(value -> !value.isEmpty())

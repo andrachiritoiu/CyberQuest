@@ -22,8 +22,14 @@ const INITIAL_STATE: SelectedScanState = {
   noScans: false,
 };
 
-const POLL_INTERVAL_MS = 4000;
-const MAX_POLL_ATTEMPTS = 75;
+export const POLL_INTERVAL_MS = 4000;
+/**
+ * Must outlast the backend's worst case for a live scan: Nmap TCP timeout
+ * (360 s) + UDP timeout (180 s), see ProcessNmapRunner, plus a margin for
+ * parsing and saving. With the former 75 attempts (~5 min), a slow scan
+ * stayed "running" in the UI after the backend had finished.
+ */
+export const MAX_POLL_ATTEMPTS = Math.ceil((360 + 180 + 60) / (POLL_INTERVAL_MS / 1000));
 
 /**
  * Loads a specific scan by scan_id, or resolves the latest scan through the

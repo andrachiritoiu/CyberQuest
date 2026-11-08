@@ -26,6 +26,8 @@ export const SCAN_LIST_ENDPOINT = "/api/scans";
 export const IMPORT_SCAN_ENDPOINT = "/api/scans/import";
 export const LIVE_SCAN_ENDPOINT = "/api/scans/live";
 export const NETWORK_INFO_ENDPOINT = "/api/network/info";
+/** NFR-02: DELETE /api/history?confirm=true sterge tot istoricul local (docs/api.md). */
+export const HISTORY_ENDPOINT = "/api/history";
 
 const IMPORT_FILE_FIELD = "file";
 
@@ -731,4 +733,16 @@ export function fetchScanHistory(
     }
   });
   return promise;
+}
+
+/**
+ * NFR-02 "delete my history": removes every stored scan (with its devices,
+ * findings, trace and notifications) after the user confirmed in the UI.
+ * The API client adds the X-CyberQuest-Confirm header for the DELETE.
+ */
+export async function deleteHistory(): Promise<void> {
+  await apiRequest<void>(`${HISTORY_ENDPOINT}?confirm=true`, {
+    method: "DELETE",
+  });
+  scanHistoryCache = null;
 }

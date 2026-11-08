@@ -34,6 +34,42 @@ mvnw.cmd -q test
 The wrapper downloads Maven 3.9.9 on first use, so the first run needs network
 access. Later runs can use the local Maven cache (important for the offline demo).
 
+## Command line (FR-15)
+
+One command turns a folder of Nmap XML files into the two official CSV files.
+It needs no network, no UI and no running server:
+
+```bash
+./mvnw -q -DskipTests package          # Windows: mvnw.cmd -q -DskipTests package
+java -jar engine/target/engine-0.1.0-SNAPSHOT.jar <xml-folder> <output-folder>
+# same result from the application JAR:
+java -jar app/target/cyberquest.jar analyze <xml-folder> <output-folder>
+```
+
+It writes `<output-folder>/findings.csv` (`file,ip,port,finding_code,severity`) and
+`<output-folder>/scores.csv` (`file,network_score`), UTF-8 without BOM, LF line endings.
+An unreadable file gets `ERROR` in `scores.csv` and the other files are still processed.
+Exit code 0 means both CSV files were written, including per-file `ERROR` rows.
+
+Live scan from the command line, through the same `ScopeGuard` as the UI
+(official Nmap options, real network detection, no database writes):
+
+```bash
+java -jar app/target/cyberquest.jar live <target> --confirm --out <output-folder>
+# optional: --cyberquest.nmap.binary=<path> --cyberquest.team-name=<name> --cyberquest.scan.allowlist=<cidr,...>
+```
+
+Without `--confirm` the scan is refused (`CONFIRM_REQUIRED`). Public IPs, host names,
+ranges larger than /24, targets outside the connected subnet or the allowlist, and an SSID
+other than `RSH-<team-name>` are refused before Nmap starts. Exit codes: 0 scanned and
+exported, 2 refused by the guardrail, 1 Nmap or export failure, 64 usage error.
+The merged XML stays in `data/live-scans/`; the CSV files go to `<output-folder>`.
+
+Offline guardrail check (no network access): `java -jar app/target/cyberquest.jar guard-check
+<target> --subnet <cidr> --ssid <ssid> [--team <name>] [--allow <cidr>]... [--confirm]`.
+On Windows, `chcp 65001` (or `java "-Dstdout.encoding=UTF-8" -jar ...`) shows the Romanian
+console messages with correct diacritics; the CSV files are always UTF-8.
+
 ## Run the application
 
 ```bash
