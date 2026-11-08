@@ -16,6 +16,20 @@ export function reportFilename(
 }
 
 /**
+ * Structural Blob check. `instanceof Blob` depends on the realm: under jsdom on
+ * Node 22, `Response.blob()` returns Node's Blob, not the jsdom global, so a
+ * valid PDF would be rejected. In the browser both checks behave the same.
+ */
+function isBlobLike(value: unknown): value is Blob {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    typeof (value as Blob).size === "number" &&
+    typeof (value as Blob).type === "string"
+  );
+}
+
+/**
  * Downloads the backend PDF (`GET /api/reports/{id}?lang=ro|en`).
  * Non-2xx responses are rejected by the centralized client; this function
  * additionally refuses empty or clearly non-PDF payloads.
@@ -32,7 +46,7 @@ export async function downloadScanReport(
     },
   );
 
-  if (!(blob instanceof Blob) || !blob.size) {
+  if (!isBlobLike(blob) || !blob.size) {
     throw new ApiError("The report response was empty.", {
       path: `/api/reports/${scanId}`,
     });
