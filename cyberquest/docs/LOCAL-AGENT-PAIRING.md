@@ -208,3 +208,51 @@ Verification used the available JDK 25 with Java release 21 compilation and a
 temporary checksum-verified Node 24 runtime. Actual execution on JDK 21/Linux
 was not performed in this Windows workspace. No real Nmap scan is required
 or triggered by these pairing tests.
+
+## Browser-requested LAN scan (agent control channel)
+
+The paired agent also executes scans requested from the UI. On
+Management -> Connect Agent, once the status is Connected, the page shows the
+network the agent detected (interface, local IP, subnet, gateway, SSID). Enter
+the target (prefilled with the detected subnet), tick the authorization box and
+press "Scan this network". The backend queues exactly one job; the agent picks
+it up on its next heartbeat, runs ScopeGuard and Nmap locally, uploads the two
+XML reports, and reports the resulting scan id. The page links to
+`/scan/{id}`, where the standard dashboard shows devices, findings and score.
+
+| Method/path | Caller | Purpose |
+| --- | --- | --- |
+| POST `/api/local-agent/scan` | browser | Queue `{target?, confirm:true}`; target defaults to the agent's detected subnet |
+| POST `/api/local-agent/heartbeat` | agent | Send `{network?, result?}`; the response carries the RUNNING scan job |
+| POST `/api/local-agent/scans/import` | agent | Multipart `tcp` + `udp` XML with `X-Agent-Credential`; the backend merges and imports |
+| GET `/api/local-agent/status` | browser | Pairing state + detected network + scan state |
+
+Guardrails: the agent calls the same engine ScopeGuard used by the backend.
+Public/reserved targets, targets outside the active subnet/allowlist, a
+non-exact `RSH-<team>` SSID, and missing confirmation are rejected before Nmap
+starts. The normalized target is the only target passed to Nmap, as one argv
+element. Scans are sequential, rate-limited (10 per agent session) and
+time-bounded. No scan starts on agent launch.
+
+Linux-only: network detection uses `iproute2` (`ip -j`) and optional
+NetworkManager (`nmcli`). The Windows build supports pairing but not agent-side
+network detection in this version; use the backend live scan on the same host.
+
+Manual verification on Ubuntu:
+
+```bash
+# 1. Backend + UI
+cd cyberquest
+java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar --spring.profiles.active=dev
+cd frontend && npm run dev     # http://127.0.0.1:5174
+
+# 2. Agent (extracted ZIP)
+cd /path/to/cyberquest-agent
+java -jar cyberquest-agent.jar pair       # later: java -jar cyberquest-agent.jar resume
+
+# 3. UI: Management -> Connect Agent -> Download Agent -> pair -> Confirm
+#    Then review the detected network, tick authorization, Scan this network.
+```
+
+A real Nmap scan is performed only after the user confirms it on the authorized
+team hotspot. Automated tests use mocks and fixtures and do not send packets.
