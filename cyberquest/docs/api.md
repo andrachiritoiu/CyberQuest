@@ -89,9 +89,22 @@ Un /24 poate dura câteva minute (nmap TCP top 1000 + UDP pe 5 porturi, ~100 pac
 - Refuzurile guardrail sunt imediate (400/403, vezi tabelul de erori) și nu creează nicio scanare.
 - `409 SCAN_IN_PROGRESS`: o scanare live rulează deja (una singură odată).
 - La final: `done` (cu findings, trace, notificări) sau `failed` cu `error`:
-  `NMAP_FAILED` (nmap lipsă, eșuat sau timeout), `PARSE_ERROR` (XML invalid de la nmap),
+  `NMAP_NOT_FOUND` (executabilul nmap nu poate fi pornit fiindcă lipsește sau calea este greșită),
+  `NMAP_PERMISSION` (acces raw refuzat: administrator/root, Npcap lipsă sau restricționat,
+  inclusiv fallback-ul Nmap la `connect()` care este refuzat),
+  `NMAP_FAILED` (alte erori de proces, timeout, stocare sau validare XML în runner),
+  `PARSE_ERROR` (XML invalid în fluxul de import),
   un cod guardrail (ex. `NOT_TEAM_HOTSPOT` dacă laptopul a schimbat rețeaua între timp), `INTERRUPTED`
   (aplicația s-a oprit în timpul scanării), `INTERNAL_ERROR`.
+
+Aceste erori de execuție sunt asincrone: cererea acceptată a răspuns deja `202`.
+Se citesc din `GET /api/scans/{id}` cu `status: "failed"` și `error`, nu ca noi coduri
+HTTP de refuz imediat. `NMAP_NOT_FOUND` cere instalarea Nmap sau configurarea
+`cyberquest.nmap.binary` cu calea completă. Pe Windows, `NMAP_PERMISSION` cere Npcap
+și pornirea aplicației dintr-un terminal de administrator. Opțiunile `-sS`/`-sU`
+rămân neschimbate; aplicația nu acceptă automat un alt tip de scanare.
+Clasificarea este acoperită de teste cu ieșiri de proces simulate și de un test
+API care verifică păstrarea ambelor coduri în câmpul `error`.
 
 Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fără nume de gazdă) →
 nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID exact `RSH-<nume echipă>`
@@ -140,7 +153,8 @@ Cele mai noi primele:
 - `evidence_line`: linia din XML-ul original care susține finding-ul (vezi trace).
 
 Răspunsul are și câmpul `error` după `status`: `null` dacă scanarea a reușit,
-altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
+altfel un cod (`PARSE_ERROR`, `NMAP_FAILED`, `NMAP_NOT_FOUND`, `NMAP_PERMISSION`,
+un cod guardrail, `INTERNAL_ERROR` sau `INTERRUPTED` – aplicația s-a oprit în timpul scanării).
 Cât timp `status` este `running`, `devices` și `findings` sunt liste goale și `network_score` este `null`.
 
 ### `GET /api/scans/{id}/compare/{other}`

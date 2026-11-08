@@ -4,6 +4,11 @@ Owner: Person A (Ubuntu infrastructure, hotspot, Docker laboratory, Nmap, live s
 Audience: any teammate who must prepare the demo laptop, run an authorized live scan,
 reproduce the Before/After demonstration, or fall back to offline XML import.
 
+Windows operators: start with [RUN-WINDOWS.md](RUN-WINDOWS.md) and section 16.
+The Ubuntu shell commands, Linux capabilities, and self-target examples below
+apply to Ubuntu. On Windows, live SYN/UDP scanning needs Npcap, an administrator
+terminal, and another authorized device on the phone's hotspot.
+
 This runbook was checked against the repository on branch `ale`
 (`1940543ee013bec54a42dde3f85fe905fb7d311f`) and against the real API. Commands that
 need Docker, Wi-Fi, live Nmap, or package installation are marked **manual test**; they
@@ -22,8 +27,9 @@ were not executed while verifying this document.
   Never use `0.0.0.0`.
 - Do not add real passwords, keys, or credentials to any lab service.
 - Do not delete or modify unrelated Docker containers, volumes, or images.
-- Do not run the Spring Boot application as root. Nmap permissions are granted to the
-  `nmap` binary, not to the JVM.
+- On Ubuntu, do not run the Spring Boot application as root. Nmap permissions are
+  granted to the `nmap` binary, not to the JVM. For Windows administrator startup
+  and consistent access to `data/pairing.key`, follow section 16.
 - Do not bypass `ScopeGuard`: the live-scan API only scans the active hotspot subnet.
   Docker targets (`172.28.0.0/24`) are imported as XML captures, not scanned live.
 
@@ -98,7 +104,7 @@ getcap "$(command -v nmap)"
 ```
 
 If the capabilities cannot be granted, live TCP SYN scanning will fail with
-`NMAP_FAILED`; use the offline fallback (section 13).
+`NMAP_PERMISSION`; use the offline fallback (section 13).
 
 ### 2.2 Docker
 
@@ -581,8 +587,9 @@ is `cyberquest.nmap.binary` (default `nmap`).
 | 500 | `INTERNAL_ERROR` | Unexpected server error |
 
 A guard refusal creates **no** scan row and starts **no** Nmap process. A scan that
-starts and later fails is stored as `failed` with one of `NMAP_FAILED`,
-`PARSE_ERROR`, a guard code (e.g. `NOT_TEAM_HOTSPOT` if the network changed mid-scan),
+starts and later fails is stored as `failed` with one of `NMAP_NOT_FOUND`,
+`NMAP_PERMISSION`, `NMAP_FAILED`, `PARSE_ERROR`, a guard code
+(e.g. `NOT_TEAM_HOTSPOT` if the network changed mid-scan),
 `INTERRUPTED` (application stopped), or `INTERNAL_ERROR`.
 
 ---
@@ -831,7 +838,9 @@ regression.
 | `NOT_TEAM_HOTSPOT` | Active SSID is not exactly `RSH-devspark` | Connect to the exact hotspot; check for trailing spaces |
 | `CONFIRM_REQUIRED` | Body `confirm` is false or missing | Send `{"target":"…","confirm":true}` |
 | `CONFIRM_HEADER_REQUIRED` | Missing anti-CSRF header | Add `-H 'X-CyberQuest-Confirm: 1'` to every POST/PUT/DELETE |
-| `NMAP_FAILED` | Nmap missing, exit error, or timeout | Check `GET /api/scans/{id}` `error`, `which nmap`, capabilities, and app log; retry after fixing |
+| `NMAP_NOT_FOUND` | Nmap executable missing or configured path incorrect | Install Nmap or set `cyberquest.nmap.binary` to its full path; on Windows see section 16 |
+| `NMAP_PERMISSION` | No raw access, Npcap problem, or rejected fallback to `connect()` | Ubuntu: check capabilities (section 2.1). Windows: Npcap and administrator terminal (section 16) |
+| `NMAP_FAILED` | Other process error, timeout, storage error, or invalid merged XML | Check `GET /api/scans/{id}` `error` and the app log; retry after fixing |
 | `PARSE_ERROR` | Nmap produced invalid XML, or imported file is invalid | Validate with the Python snippet in section 7.5; re-capture or use a committed capture |
 | Scan stuck in `running` | Nmap still working (worst case ~360 s TCP + 180 s UDP) | Wait; `pgrep -af nmap`; a restart marks interrupted scans `failed`/`INTERRUPTED`; do not start a parallel scan |
 | Docker container unavailable | Lab not started, image pull failed, name conflict | `( cd lab && docker compose ps )`, `docker compose logs`; run `lab-up.sh`; use the documented one-time migration for old ad-hoc containers |
@@ -998,3 +1007,68 @@ owners fix them; do not allowlist or suppress them.
 
 Generated validation output goes to a `mktemp` directory that is deleted on exit.
 Official fixtures are only copied, never modified.
+
+---
+
+## 16. Windows laptop
+
+The complete PowerShell guide is [RUN-WINDOWS.md](RUN-WINDOWS.md). Run these from
+`cyberquest/`:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\check-env.ps1
+.\scripts\windows\run.cmd
+```
+
+The **phone creates the hotspot**, named exactly `RSH-devspark`; the Windows
+laptop joins as a Wi-Fi client. The Windows laptop **cannot be the target of its
+own live SYN/UDP scan**. Choose another authorized device on that hotspot and
+use its actual IP inside the detected subnet. Windows live scanning requires
+**Nmap, Npcap, and an administrator terminal**; the Ubuntu no-root/setcap advice
+does not replace these requirements.
+
+Always start the application in the **same privilege mode**, with or without
+administrator, to preserve access to `data/pairing.key`. For a live demo, keep
+administrator mode from the first startup. The existing owner ACL can make a key
+created elevated inaccessible to a normal startup. `check-env.ps1` only warns;
+this Windows adaptation does not change ACL logic or regenerate the key.
+
+Use the installed **Git Bash and real `python.exe` explicitly**, not `bash` or
+`python3` aliases from PATH. `scripts/windows/check.cmd` selects these tools,
+provides a temporary `python3` adapter for the shell scripts, runs both
+`check.sh` and A11, and returns failure if either fails. The existing Gitleaks
+gate stays enabled, including the known findings described in section 15.
+
+For a repeatable check that leaves the demo history alone:
+
+```powershell
+.\scripts\windows\run.cmd -BuildOnly -SkipFrontend
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\verify-live.ps1
+```
+
+The verification starts a separate instance at `127.0.0.1:18080` with temporary
+SQLite, pairing key, output directories, and logs. It reads the real
+`/api/network/info`, imports `lab/before.xml` and `lab/after.xml`, checks score
+**0 to 55**, **5 resolved**, **0 new**, **0 unverified**, and runs six offline
+guard cases (valid target, `8.8.8.8`, private network outside the subnet, `/24`
+against `/28`, missing confirmation, wrong SSID), printed as a PASS/FAIL table.
+A `/24` target against an active `/28` must give **`OUT_OF_SCOPE`**.
+The script does not execute live Nmap. Default mode never touches
+`data/cyberquest.db`. Optional `-UseCurrentDb` requires typing exactly
+`USE CURRENT DB`, writes the imports to current history, and refuses another
+CyberQuest instance or stale running scans; use it only deliberately after a
+backup. Only the datasource changes: pairing key, Nmap outputs, and logs remain
+temporary in both modes; the existing pairing key and its ACL are untouched.
+
+Current frontend integration blocker after `origin/main`: the standard frontend
+build reports missing `DemoDataProvider.ts` and a finding ID type mismatch in
+`NetworkMapPage.test.tsx`. The probable component owner is `otiliaai` (Network
+Map). These frontend fixes are outside this Windows change. Root cause of the
+missing file: the former unanchored `data/` rule in `cyberquest/.gitignore` also
+ignored `frontend/src/features/network-map/visualization/data/` (and
+`smart-home-topology/src/data/`), so the file was never committed. The rule is now
+anchored (`/data/`, `/app/data/`, `/agent/data/`); the file still has to be added by
+its author. For backend/offline
+verification use `run.cmd -BuildOnly -SkipFrontend`; it does not establish a
+successful full UI build. See the Windows guide for the limitations of using
+existing static resources.
