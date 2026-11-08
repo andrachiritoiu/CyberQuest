@@ -4,6 +4,7 @@ import {
   Gamepad2,
   History,
   LayoutDashboard,
+  MailWarning,
   MonitorSmartphone,
   Network,
   Radar,
@@ -65,6 +66,13 @@ const TOPOLOGY: NavItem = {
   comingSoon: false,
 };
 
+const PHISHING_AWARENESS: NavItem = {
+  path: "/phishing-awareness",
+  labelKey: "nav.phishingAwareness",
+  icon: MailWarning,
+  comingSoon: false,
+};
+
 const HISTORY: NavItem = {
   path: "/history",
   labelKey: "nav.history",
@@ -115,6 +123,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
+  PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
   SETTINGS,
@@ -129,6 +138,7 @@ const FAMILY_NAV: NavItem[] = [
   HISTORY,
   ACADEMY,
   SENIOR,
+  PHISHING_AWARENESS,
   SETTINGS,
   CONNECT_AGENT,
 ];
@@ -141,6 +151,7 @@ export const NAV_ITEMS: NavItem[] = [
   TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
+  PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
   ACADEMY,
