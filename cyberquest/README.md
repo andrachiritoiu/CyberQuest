@@ -143,6 +143,12 @@ profile and only accept localhost origins.
 ## Frontend
 
 The frontend lives in `frontend/` (React + Vite + TypeScript + Tailwind).
+Install dependencies in the same environment that runs Vite. Windows and WSL
+need different native Rolldown/Tailwind packages and cannot share an installed
+`node_modules` directory. When switching environments in a shared checkout,
+stop Vite and run `npm ci --include=optional` in the destination environment.
+Keep the committed `package-lock.json`; it includes the Linux and Windows bindings.
+
 Build it and place the output in the Spring static resources:
 
 ```bash
