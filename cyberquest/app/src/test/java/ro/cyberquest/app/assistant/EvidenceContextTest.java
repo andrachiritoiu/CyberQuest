@@ -68,12 +68,15 @@ class EvidenceContextTest {
     @Test
     void previousEvidenceKeepsAllChangeArraysAndUnverifiedFindingsSeparate() throws Exception {
         var goneFinding = new ScanDiff.FindingRef("192.168.1.20", 23, "tcp", "TELNET_OPEN", "high", 20);
+        // Contractul ScanDiff de pe main (FR-10): porturile au stare inainte/dupa, iar portsClosed este uniunea
+        // listelor portsConfirmedClosed / portsNoLongerOpen / portsInconclusive.
+        var closedFtp = new ScanDiff.PortRef("192.168.1.1", 21, "tcp", "ftp", "open", "closed");
         var previous = new ScanDiff(6, 7, 80, 100, 20, "up",
                 List.of(new ScanDiff.DeviceRef("192.168.1.10", null, null, null, "unknown")),
                 List.of(new ScanDiff.DeviceRef("192.168.1.20", null, null, null, "unknown")), List.of(),
-                List.of(new ScanDiff.PortRef("192.168.1.10", 80, "tcp", "http")),
-                List.of(new ScanDiff.PortRef("192.168.1.1", 21, "tcp", "ftp")),
-                List.of(), List.of(), List.of(goneFinding));
+                List.of(new ScanDiff.PortRef("192.168.1.10", 80, "tcp", "http", null, "open")),
+                List.of(closedFtp), List.of(closedFtp), List.of(), List.of(),
+                List.of(), List.of(), List.of(), List.of(goneFinding));
         var context = EvidenceContext.of(AssistantTestData.scan(7), previous);
         JsonNode history = data(context).path("previous_scan");
         assertEquals(1, history.path("devices_new").size());
