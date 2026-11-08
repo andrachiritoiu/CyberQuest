@@ -40,7 +40,6 @@ export function TopologyCanvas({devices,gatewayIp,selectedId,onSelect,onOpenStor
    <div className="sht-map-stamp"><span className="sht-live-dot"/>{language==='ro'?'VIZUALIZARE ILUSTRATIVĂ':'ILLUSTRATIVE VIEW'}</div>
   </div>
   <div className="sht-legend">{(['high','medium','low','info','none','unknown'] as const).map(level=><span key={level} className={`sht-risk-${level}`}><i/>{t(level,language)}</span>)}</div>
-  <p className="sht-map-note">{t('illustration',language)} {t('notGateway',language)}</p><p className="sht-keyboard-note">{t('hints',language)}</p>
   <label className="sht-device-select">{t('selection',language)}<select value={filtered.some(d=>d.id===selectedId)?selectedId:''} onChange={e=>{if(e.target.value)onSelect(e.target.value);}}><option value="" disabled>{t('selection',language)}</option>{filtered.map(d=><option key={d.id} value={d.id}>{d.name||d.ip||d.id} · {d.ip??'—'}</option>)}</select></label>
  </section>;
 }

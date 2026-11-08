@@ -3,35 +3,10 @@ import { useRef, useState } from "react";
 import { AnalysisResults } from "../components/senior/AnalysisResults";
 import { MessageInput } from "../components/senior/MessageInput";
 import { SeniorShell } from "../components/senior/SeniorShell";
-import { Badge } from "../components/ui/badge";
-import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
 import { useTranslation } from "../hooks/useTranslation";
-import type { TranslationKey } from "../i18n";
 import { analyzeMessage } from "../lib/phishing/analyzeMessage";
 import type { PhishingAnalysis } from "../lib/phishing/types";
-
-const EXAMPLES: {
-  id: string;
-  labelKey: TranslationKey;
-  textKey: TranslationKey;
-}[] = [
-  {
-    id: "bank",
-    labelKey: "phishingCheck.example.bank.label",
-    textKey: "phishingCheck.example.bank.text",
-  },
-  {
-    id: "parcel",
-    labelKey: "phishingCheck.example.parcel.label",
-    textKey: "phishingCheck.example.parcel.text",
-  },
-  {
-    id: "prize",
-    labelKey: "phishingCheck.example.prize.label",
-    textKey: "phishingCheck.example.prize.text",
-  },
-];
 
 export function SeniorPhishingCheckerPage() {
   const { t } = useTranslation();
@@ -56,13 +31,6 @@ export function SeniorPhishingCheckerPage() {
 
   function handleClear() {
     setMessage("");
-    setAnalysis(null);
-    setError(null);
-    requestAnimationFrame(() => inputRef.current?.focus());
-  }
-
-  function useExample(textKey: TranslationKey) {
-    setMessage(t(textKey));
     setAnalysis(null);
     setError(null);
     requestAnimationFrame(() => inputRef.current?.focus());
@@ -93,32 +61,6 @@ export function SeniorPhishingCheckerPage() {
               {t("phishingCheck.privacy")}
             </p>
           </div>
-        </div>
-      </Card>
-
-      <Card className="p-6 sm:p-7">
-        <h2 className="text-xl font-semibold text-white">
-          {t("phishingCheck.examplesTitle")}
-        </h2>
-        <p className="mt-1 text-base leading-relaxed text-ink-400">
-          {t("phishingCheck.examplesNote")}
-        </p>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {EXAMPLES.map((example) => (
-            <Button
-              key={example.id}
-              type="button"
-              variant="outline"
-              size="lg"
-              onClick={() => useExample(example.textKey)}
-              className="h-auto min-h-14 justify-start whitespace-normal py-3 text-left text-base"
-            >
-              <Badge variant="violet" className="shrink-0 text-[10px]">
-                {t("phishingCheck.example.badge")}
-              </Badge>
-              <span>{t(example.labelKey)}</span>
-            </Button>
-          ))}
         </div>
       </Card>
 

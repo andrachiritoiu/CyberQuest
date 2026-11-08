@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { Copy, Download, Plug, RefreshCw } from "lucide-react";
-import { AssistantChat } from "../components/assistant/AssistantChat";
 import { PageHeader } from "../components/common/PageHeader";
 import { Button } from "../components/ui/button";
 import { Card } from "../components/ui/card";
@@ -133,6 +132,5 @@ export function ConnectAgentPage() {
         <p>{w.instructions}</p>
       </div>
     </Card>
-    <AssistantChat />
   </div>;
 }

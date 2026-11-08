@@ -1347,19 +1347,6 @@ export const en = {
     "The message is checked only in this browser. It is not sent, saved or logged.",
   "phishingCheck.check": "Check message",
   "phishingCheck.clear": "Clear message",
-  "phishingCheck.examplesTitle": "Examples you can try",
-  "phishingCheck.examplesNote":
-    "These messages are made up for practice. Do not use a real message.",
-  "phishingCheck.example.badge": "Example",
-  "phishingCheck.example.bank.label": "Bank message",
-  "phishingCheck.example.bank.text":
-    "URGENT: Your bank account will be blocked today. Verify your account now at bank-verify.example and confirm your password and the SMS code. Act now.",
-  "phishingCheck.example.parcel.label": "Parcel message",
-  "phishingCheck.example.parcel.text":
-    "Your parcel could not be delivered. Pay a 3 lei delivery fee within 2 hours at delivery-pay.example to receive it.",
-  "phishingCheck.example.prize.label": "Prize message",
-  "phishingCheck.example.prize.text":
-    "Congratulations! You have won a 500 lei gift card. Claim your prize now at prize.example/claim, pay a 10 lei fee and send your card number to receive it.",
   "phishingCheck.error.empty": "Enter or paste a message to check.",
   "phishingCheck.truncated":
     "This message is very long. Only the first 5,000 characters were checked.",
@@ -1459,24 +1446,19 @@ export const en = {
   "antiScam.practiceAgain": "Practice again",
   "antiScam.backHome": "Back to Senior Home",
 
-  "logsEmail.title": "Logs & Email Analysis",
+  "logsEmail.title": "System Logs",
+  "logsEmail.logsPageTitle": "System Logs",
   "logsEmail.subtitle":
-    "Inspect a suspicious .eml file with the local backend analyzer. System log analysis is not available in the current API.",
+    "Search system logs in OpenSearch or inspect a suspicious saved .eml file locally.",
+  "logsEmail.badges.openSearch": "OpenSearch available",
   "logsEmail.badges.emailAvailable": "EML analysis available",
-  "logsEmail.badges.logsUnavailable": "Log analysis unavailable",
   "logsEmail.tabs.logs": "System Logs",
   "logsEmail.tabs.email": "Email Analysis",
   "logsEmail.tabs.aria": "Analysis sections",
-  "logsEmail.logs.title": "System log analysis is not available",
+  "logsEmail.logs.title": "Review system logs in OpenSearch",
   "logsEmail.logs.body":
-    "The current backend contract documents no Windows or Linux log-analysis endpoint. CyberQuest will not upload, parse, or invent log results.",
-  "logsEmail.logs.point1":
-    "Only POST /api/eml/analyze is documented for file analysis.",
-  "logsEmail.logs.point2":
-    "No log file is read, uploaded, or interpreted on this page.",
-  "logsEmail.logs.point3":
-    "This section will remain unavailable until an endpoint is documented in docs/api.md.",
-  "logsEmail.logs.openEmail": "Open email analysis",
+    "Use the OpenSearch dashboard to search, filter and present the collected logs.",
+  "logsEmail.logs.openSearch": "Open OpenSearch",
   "logsEmail.email.panelTitle": "Suspicious email analysis",
   "logsEmail.email.panelSubtitle":
     "Upload a saved .eml file. The backend returns indicators and limitations, not a verdict.",
