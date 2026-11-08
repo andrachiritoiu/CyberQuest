@@ -46,7 +46,7 @@ export function RegisterPage() {
             <span className="account-type-icon" aria-hidden="true"><Building2 size={20} /></span>
             <span className="account-type-copy">
               <strong>Enterprise Account</strong>
-              <small>Technical dashboard, findings, topology and analysis.</small>
+              <small>Technical dashboard, findings, network map and analysis.</small>
             </span>
             <span className="account-type-check" aria-hidden="true">{accountType === "enterprise" ? <Check size={15} /> : null}</span>
           </label>

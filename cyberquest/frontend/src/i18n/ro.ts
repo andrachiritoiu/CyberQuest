@@ -69,9 +69,6 @@ export const ro: Record<TranslationKey, string> = {
   "common.skipToContent": "Sari la conținutul principal",
   "common.notProvided": "Nefurnizat",
   "common.unknown": "Necunoscut",
-  "common.demoBannerTitle": "Date demo",
-  "common.demoBannerBody":
-    "Acest panou afișează o scanare simulată a unei rețele de domiciliu exemplu. CyberQuest nu a scanat o rețea reală.",
   "common.backToDashboard": "Înapoi la panoul de control",
   "common.retry": "Reîncearcă",
   "common.loading": "Se încarcă…",
@@ -80,9 +77,6 @@ export const ro: Record<TranslationKey, string> = {
   "common.emptyTitle": "Încă nu există date de scanare",
   "common.emptyBody":
     "După finalizarea unei scanări, dispozitivele și constatările vor apărea aici.",
-
-  "sidebar.demoTitle": "Spațiu demo",
-  "sidebar.demoBody": "Doar date simulate — nicio rețea reală nu a fost scanată.",
 
   "comingSoon.badge": "În dezvoltare",
   "comingSoon.title": "În curând",
@@ -475,9 +469,6 @@ export const ro: Record<TranslationKey, string> = {
     "Importă un raport de scanare sau pornește o verificare autorizată a rețelei.",
   "scan.page.subtitleEnterprise":
     "Importă rezultate XML sau pornește o evaluare autorizată de backend.",
-  "scan.mockNoticeTitle": "Mod demo",
-  "scan.mockNoticeBody":
-    "Importurile și scanările live sunt simulate în acest browser. Nu se efectuează operațiuni de rețea și XML-ul încărcat nu este executat.",
 
   "scan.import.title": "Importă rezultatele scanării",
   "scan.import.subtitleFamily":
@@ -582,6 +573,50 @@ export const ro: Record<TranslationKey, string> = {
   "nav.phishingAwareness": "Conștientizare phishing",
   "nav.logsEmail": "Jurnale și e-mail",
   "nav.emailFindings": "Constatări e-mail",
+  "networkMap.worldTitle": "Prezentare mondială a rețelei",
+  "networkMap.worldSubtitle":
+    "Prezentare schematică. Rețeaua locală este listată separat pentru că adresele IP private nu conțin coordonate geografice.",
+  "networkMap.schematicBadge": "Prezentare schematică",
+  "networkMap.mapKicker": "Harta lumii",
+  "networkMap.mapTitle": "Context global, fără afirmații de locație",
+  "networkMap.noGeolocation": "Fără geolocalizare",
+  "networkMap.decorativeBadge": "Arce decorative",
+  "networkMap.decorativeNodes": "Noduri luminoase — decorative",
+  "networkMap.decorativeArcs":
+    "Arce — decorative, nu trafic observat",
+  "networkMap.decorativeNote":
+    "Nodurile și arcele luminoase sunt doar un element vizual. Nu reprezintă gazde monitorizate, trafic, atacuri sau locații.",
+  "networkMap.mapHudGrid": "Grilă schematică",
+  "networkMap.mapHudNoGeo": "Fără geolocalizare",
+  "networkMap.mapHudPrivate": "IP privat · nelocalizat",
+  "networkMap.mapHudScope": "Context global",
+  "networkMap.mapLocalUnlocated": "Rețeaua locală nu este plasată pe hartă",
+  "networkMap.mapBadgeLocalOnly": "Date doar local",
+  "networkMap.mapBadgeNoCdn": "Fără resurse externe",
+  "networkMap.locationUnavailable": "Locație indisponibilă",
+  "networkMap.mapAria":
+    "Hartă mondială schematică cu continente abstracte. Rețeaua locală nu este plasată pe hartă.",
+  "networkMap.mapNote":
+    "Doar o schemă decorativă. Nu se face nicio interogare de geolocalizare către terți.",
+  "networkMap.unlocatedTitle": "Rețele nelocalizate",
+  "networkMap.unlocatedCount": "nelocalizate",
+  "networkMap.unlocatedBody":
+    "Adresele IPv4 private nu conțin date de locație. Rețeaua selectată este afișată aici, fără a-i atribui o locație falsă.",
+  "networkMap.myNetwork": "Rețeaua mea",
+  "networkMap.noScanTitle": "Nicio scanare de rețea disponibilă",
+  "networkMap.noScanBody":
+    "Nu există date de scanare. Nu este inventată nicio locație.",
+  "networkMap.deviceCount": "{count} dispozitive",
+  "networkMap.openLocal": "Deschide rețeaua locală",
+  "networkMap.openScanner": "Deschide scanarea",
+  "networkMap.legendTitle": "Legendă",
+  "networkMap.legendSchematic":
+    "Hartă schematică — decorativă, nu o afirmație de locație",
+  "networkMap.legendLocal": "Rețeaua mea — locație indisponibilă",
+  "networkMap.legendLogical": "Apartenență logică la rețea",
+  "networkMap.disclaimer":
+    "Legăturile reprezintă apartenența logică la rețea, nu trafic observat.",
+  "networkMap.backToWorld": "Înapoi la harta lumii",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",

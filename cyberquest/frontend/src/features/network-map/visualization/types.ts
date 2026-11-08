@@ -28,5 +28,6 @@ export interface FindingContext { scanId: string | null; source: 'scan' | 'demo'
 export interface SmartHomeTopologyProps {
   scan?: TopologyScan | null; initialLanguage?: Language; initialAudience?: Audience;
   initialDeviceId?: string; onOpenFixLab?: (context: FindingContext) => void;
+  deviceDetailsHref?: (deviceId: string) => string;
 }
 export type Localized = Record<Language, string>;

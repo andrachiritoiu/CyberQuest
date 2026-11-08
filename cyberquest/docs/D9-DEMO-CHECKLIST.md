@@ -50,43 +50,44 @@ devices and topology.
 
 ## Suggested demo sequence (about 8 minutes)
 
-1. **Login** — local account, password/session protections.
+1. **Register/Login** — choose Family or Enterprise account type; show local password/session protections.
 2. **Enterprise dashboard** — score, status, priority asset, findings, scan trace.
 3. **Findings** — severity/device/code filters, sorting, evidence detail and XML excerpt.
-4. **Network Topology** — gateway/neutral node, risk legend, device navigation.
-5. **Logs & Email** — honest unavailable log panel, then upload
+4. **Network Map** — schematic world overview → unlocated **My Network** → existing local topology → full device details; then Back to world map.
+5. **Email Findings** — honest unavailable log tab, then upload
    `docs/demo-data/d9-phishing-sample.eml`; show inert defanged links,
    limitations and the local threshold. `d9-clean-sample.eml` demonstrates the
    no-clue caution state.
-6. **Phishing Awareness** — complete four scenarios and show the 100% score;
-   emphasize it is separate from the network score and Kids XP.
-7. **Family mode** — switch mode/language/theme; show the Family dashboard,
-   Kids Academy, Senior Mode.
-8. **Notifications / History** — D5 Notification Center and comparison/PDF report.
+6. **Phishing Awareness** — open it from Kids Academy in Family mode, complete four scenarios
+   and show the 100% score; emphasize it is separate from the network score and Kids XP.
+7. **Family experience** — the account type selects the workspace (no mode toggle);
+   switch language/theme; show the Family dashboard, Kids Academy, Senior Mode.
+8. **Profile / Notifications / History** — bottom-left account menu, sidebar unread badge,
+   D5 Notification Center, scan comparison and PDF report.
 
 ## Prepared inputs and screenshots
 
 - `docs/demo-data/d9-phishing-sample.eml` — fictional phishing message with
   reserved `.example`/`.invalid` domains and a risky-looking attachment name.
 - `docs/demo-data/d9-clean-sample.eml` — fictional low-indicator message.
-- `docs/screenshots/d9/` — login, Enterprise dashboard/findings/topology/email,
+- `docs/screenshots/d9/` — login, Enterprise dashboard/findings/world map/email,
   Family dashboard (RO), Kids Academy (RO), Phishing Awareness results, mobile,
   and Ubuntu Chromium evidence.
 
 ## Verification evidence
 
-- Chrome: 26 routes audited (Enterprise + Family + Academy + Senior + mobile).
+- Chrome: full route sweep (Enterprise + Family + Academy + Senior + mobile).
   Zero console errors, zero failed local requests, zero external requests, no
   horizontal overflow at 390 px.
 - Firefox (Playwright, Windows): authenticated Enterprise/Family routes, real
   EML upload, mobile checks, external network blocked — zero console errors and
   zero external requests.
 - Ubuntu 24.04 WSL + Chromium (Playwright): authenticated dashboard/findings/
-  topology/logs/phishing, real EML upload, Family/Academy/Senior, mobile checks
+  network map/logs/phishing, real EML upload, Family/Academy/Senior, mobile checks
   — zero console errors, zero failed requests, zero external requests.
-- Lighthouse (desktop) on dashboard, findings, topology, phishing awareness and
+- Lighthouse (desktop) on dashboard, findings, Network Map, phishing awareness and
   Kids Academy: Accessibility 100, Best Practices 100, SEO 100.
-- Frontend: `npm run typecheck`, `npx vitest run` (135/135), `npm run build`.
+- Frontend: `npm run typecheck`, `npx vitest run` (126/126), `npm run build`.
 
 ## Known limitations
 

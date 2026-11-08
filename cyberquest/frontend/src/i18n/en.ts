@@ -64,9 +64,6 @@ export const en = {
   "common.skipToContent": "Skip to main content",
   "common.notProvided": "Not provided",
   "common.unknown": "Unknown",
-  "common.demoBannerTitle": "Demo scan data",
-  "common.demoBannerBody":
-    "This dashboard shows a simulated scan of a sample home network. CyberQuest has not scanned a real network.",
   "common.backToDashboard": "Back to dashboard",
   "common.retry": "Try again",
   "common.loading": "Loading…",
@@ -75,9 +72,6 @@ export const en = {
   "common.emptyTitle": "No scan data yet",
   "common.emptyBody":
     "Once a scan completes, the devices and findings will appear here.",
-
-  "sidebar.demoTitle": "Demo workspace",
-  "sidebar.demoBody": "Mock data only — no real network was scanned.",
 
   "comingSoon.badge": "In development",
   "comingSoon.title": "Coming soon",
@@ -463,9 +457,6 @@ export const en = {
     "Import a scan report or start an authorized network check.",
   "scan.page.subtitleEnterprise":
     "Import XML scan results or start a backend-authorized assessment.",
-  "scan.mockNoticeTitle": "Demo mode",
-  "scan.mockNoticeBody":
-    "Imports and live scans are simulated in this browser. No network operations are performed and uploaded XML is not executed.",
 
   "scan.import.title": "Import scan results",
   "scan.import.subtitleFamily":
@@ -569,6 +560,50 @@ export const en = {
   "nav.phishingAwareness": "Phishing Awareness",
   "nav.logsEmail": "Logs & Email",
   "nav.emailFindings": "Email Findings",
+  "networkMap.worldTitle": "World network overview",
+  "networkMap.worldSubtitle":
+    "Schematic overview. The local network is listed separately because private IP addresses carry no geographic coordinates.",
+  "networkMap.schematicBadge": "Schematic overview",
+  "networkMap.mapKicker": "World map",
+  "networkMap.mapTitle": "Global context, no location claims",
+  "networkMap.noGeolocation": "No geolocation",
+  "networkMap.decorativeBadge": "Decorative arcs",
+  "networkMap.decorativeNodes": "Glowing nodes — decorative",
+  "networkMap.decorativeArcs":
+    "Arcs — decorative, not observed traffic",
+  "networkMap.decorativeNote":
+    "Glowing nodes and arcs are a visual device only. They do not represent monitored hosts, traffic, attacks or locations.",
+  "networkMap.mapHudGrid": "Schematic grid",
+  "networkMap.mapHudNoGeo": "No geolocation",
+  "networkMap.mapHudPrivate": "Private IP · unlocated",
+  "networkMap.mapHudScope": "Global context",
+  "networkMap.mapLocalUnlocated": "Local network not placed on map",
+  "networkMap.mapBadgeLocalOnly": "Local-only data",
+  "networkMap.mapBadgeNoCdn": "No external assets",
+  "networkMap.locationUnavailable": "Location unavailable",
+  "networkMap.mapAria":
+    "Schematic world map with abstract continents. The local network is not placed on the map.",
+  "networkMap.mapNote":
+    "Decorative schematic only. No third-party geolocation lookup is performed.",
+  "networkMap.unlocatedTitle": "Unlocated networks",
+  "networkMap.unlocatedCount": "unlocated",
+  "networkMap.unlocatedBody":
+    "Private IPv4 addresses do not contain location data. The selected network is shown here instead of being assigned a false location.",
+  "networkMap.myNetwork": "My network",
+  "networkMap.noScanTitle": "No network scan available",
+  "networkMap.noScanBody":
+    "No scan data. No network location is invented.",
+  "networkMap.deviceCount": "{count} devices",
+  "networkMap.openLocal": "Open local network",
+  "networkMap.openScanner": "Open scanner",
+  "networkMap.legendTitle": "Legend",
+  "networkMap.legendSchematic":
+    "Schematic map — decorative, not a location claim",
+  "networkMap.legendLocal": "My network — location unavailable",
+  "networkMap.legendLogical": "Logical network membership",
+  "networkMap.disclaimer":
+    "Connections represent logical network membership, not observed traffic.",
+  "networkMap.backToWorld": "Back to world map",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
