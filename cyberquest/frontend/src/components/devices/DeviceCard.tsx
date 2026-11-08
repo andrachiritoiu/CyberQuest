@@ -62,7 +62,7 @@ export function DeviceCard({ device, scanId }: DeviceCardProps) {
             {device.name}
           </h3>
           <p className="truncate font-mono text-xs text-ink-500">
-            {device.hostname || t("common.notProvided")}
+            {device.hostname || t("devices.hostnameUnknown")}
           </p>
         </div>
       </div>

@@ -1,12 +1,17 @@
 package ro.cyberquest.agent;
 
+import com.cyberquest.engine.Device;
+import com.cyberquest.engine.NmapXmlParser;
 import ro.cyberquest.engine.guard.GuardDecision;
 import ro.cyberquest.engine.guard.NetworkContext;
 import ro.cyberquest.engine.guard.ScopeGuard;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -30,16 +35,18 @@ public final class AgentScanService {
 
     private final NmapService nmap;
     private final AgentUploader uploader;
+    private final AgentHostnames hostnames;
     private final String teamName;
     private final List<String> allowlist;
     private final Path directory;
     private final Semaphore permit = new Semaphore(1);
     private final AtomicInteger attempted = new AtomicInteger();
 
-    public AgentScanService(NmapService nmap, AgentUploader uploader, String teamName,
-                            List<String> allowlist, Path directory) {
+    public AgentScanService(NmapService nmap, AgentUploader uploader, AgentHostnames hostnames,
+                            String teamName, List<String> allowlist, Path directory) {
         this.nmap = nmap;
         this.uploader = uploader;
+        this.hostnames = hostnames;
         this.teamName = teamName;
         this.allowlist = allowlist == null ? List.of() : List.copyOf(allowlist);
         this.directory = directory;
@@ -74,25 +81,32 @@ public final class AgentScanService {
             if (!status.installed()) return Outcome.failed(id, status.message());
 
             Files.createDirectories(directory);
+            SensitiveFiles.directory(directory);
             String scan = UUID.randomUUID().toString();
             tcp = directory.resolve("scan-" + scan + "-tcp.xml");
             udp = directory.resolve("scan-" + scan + "-udp.xml");
 
             var tcpResult = nmap.scanTcp(tcp, decision.normalizedTarget());
+            SensitiveFiles.file(tcp);
             if (tcpResult.timedOut()) return Outcome.failed(id, "TCP scan timed out.");
             if (!Integer.valueOf(0).equals(tcpResult.exitCode())) {
-                return Outcome.failed(id, "TCP scan failed: " + trim(tcpResult.diagnostics()));
+                // Never forward raw diagnostics: they may contain hostnames or addresses.
+                return Outcome.failed(id, "TCP scan failed (exit " + tcpResult.exitCode()
+                        + "). Check that Nmap can run with the required privileges.");
             }
             var udpResult = nmap.scanUdp(udp, decision.normalizedTarget());
+            SensitiveFiles.file(udp);
             if (udpResult.timedOut()) return Outcome.failed(id, "UDP scan timed out.");
             if (!Integer.valueOf(0).equals(udpResult.exitCode())) {
-                return Outcome.failed(id, "UDP scan failed: " + trim(udpResult.diagnostics()));
+                return Outcome.failed(id, "UDP scan failed (exit " + udpResult.exitCode()
+                        + "). Check that Nmap can run with the required privileges.");
             }
             if (!Files.isRegularFile(tcp) || !Files.isRegularFile(udp)) {
                 return Outcome.failed(id, "Nmap did not produce both XML reports.");
             }
 
-            long scanId = uploader.upload(backend, credential, tcp, udp);
+            Map<String, String> hints = hostnameHints(tcp, udp, network);
+            long scanId = uploader.upload(backend, credential, tcp, udp, hints);
             return new Outcome(id, "DONE", scanId, null);
         } catch (Exception e) {
             return Outcome.failed(id, e.getMessage() == null ? "Scan failed." : e.getMessage());
@@ -103,10 +117,20 @@ public final class AgentScanService {
         }
     }
 
-    private static String trim(String diagnostics) {
-        if (diagnostics == null) return "no diagnostics";
-        String value = diagnostics.trim().replaceAll("\\s+", " ");
-        return value.length() <= 300 ? value : value.substring(0, 300);
+    /** Resolve hints only for IPs that actually appear in the finished reports. */
+    private Map<String, String> hostnameHints(Path tcp, Path udp, AgentNetwork.Info network) {
+        Set<String> ips = new LinkedHashSet<>();
+        for (Path report : List.of(tcp, udp)) {
+            try {
+                for (Device device : new NmapXmlParser().parse(report)) {
+                    ips.add(device.ip());
+                }
+            } catch (Exception ignored) {
+                // If a report cannot be parsed here, the backend will still validate
+                // it; no hostname hints are sent for that report.
+            }
+        }
+        return hostnames.resolve(List.copyOf(ips), network == null ? null : network.localIp());
     }
 
     private static void deleteQuietly(Path path) {

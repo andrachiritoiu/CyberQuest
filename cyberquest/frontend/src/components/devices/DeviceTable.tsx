@@ -141,7 +141,7 @@ export function DeviceTable({ devices, scanId }: DeviceTableProps) {
                         <p className="font-medium text-white">{device.name}</p>
                       </div>
                       <p className="truncate font-mono text-[11px] text-ink-500">
-                        {device.hostname || t("common.notProvided")}
+                        {device.hostname || t("devices.hostnameUnknown")}
                       </p>
                     </div>
                   </div>

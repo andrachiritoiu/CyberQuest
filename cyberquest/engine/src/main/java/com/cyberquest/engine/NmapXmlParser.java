@@ -179,7 +179,7 @@ public final class NmapXmlParser {
         for (var names : children(host, "hostnames")) {
             for (var name : children(names, "hostname")) {
                 if (hostname == null) {
-                    hostname = attribute(name, "name");
+                    hostname = safeHostname(attribute(name, "name"));
                 }
             }
         }
@@ -217,6 +217,14 @@ public final class NmapXmlParser {
         }
         String ip = ipv4 != null ? ipv4 : ipv6;
         return ip == null ? null : new Device(ip, hostname, vendor, mac, null, ports, List.of());
+    }
+
+    /** Blank or overlong names are treated as missing; text is never interpreted as markup. */
+    private static String safeHostname(String raw) {
+        if (raw == null) return null;
+        String value = raw.trim();
+        if (value.isEmpty() || value.length() > 253) return null;
+        return value;
     }
 
     private static String maskMac(String mac) {

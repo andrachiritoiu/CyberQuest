@@ -93,6 +93,7 @@ CREATE TABLE IF NOT EXISTS auth_users (
     username TEXT NOT NULL UNIQUE,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
+    account_type TEXT NOT NULL DEFAULT 'family',
     created_at TEXT NOT NULL
 );
 

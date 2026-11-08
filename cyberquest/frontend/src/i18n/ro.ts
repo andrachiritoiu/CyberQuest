@@ -18,6 +18,28 @@ export const ro: Record<TranslationKey, string> = {
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
+  "account.title": "Setările contului",
+  "account.subtitle": "Profilul local și preferințele de afișare.",
+  "account.menu": "Meniul contului",
+  "account.myAccount": "Contul meu",
+  "account.editProfile": "Editează profilul",
+  "account.darkMode": "Tema întunecată",
+  "account.logout": "Deconectare",
+  "account.logoutError": "Deconectarea a eșuat. Încearcă din nou.",
+  "account.username": "Nume de utilizator",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Numele de utilizator, emailul și tipul contului sunt gestionate de serviciul local de conturi. Editarea profilului nu este disponibilă fără un endpoint de profil în backend.",
+  "account.preferencesTitle": "Preferințe",
+  "account.preferencesBody":
+    "Tema și limba sunt salvate în acest browser.",
+  "account.theme": "Temă",
+  "account.language": "Limbă",
+  "account.accountTypeNote":
+    "Tipul contului schimbă doar experiența din interfață. Nu acordă roluri sau permisiuni suplimentare în backend.",
+  "account.securityTitle": "Securitatea contului",
+  "account.securityBody":
+    "Parolele sunt salvate ca hash PBKDF2 cu salt. Cookie-ul de sesiune este HttpOnly, iar deconectarea invalidează sesiunea.",
   "nav.soon": "În curând",
   "nav.aria": "Navigare principală",
 
@@ -46,6 +68,7 @@ export const ro: Record<TranslationKey, string> = {
   "common.close": "Închide",
   "common.skipToContent": "Sari la conținutul principal",
   "common.notProvided": "Nefurnizat",
+  "common.unknown": "Necunoscut",
   "common.demoBannerTitle": "Date demo",
   "common.demoBannerBody":
     "Acest panou afișează o scanare simulată a unei rețele de domiciliu exemplu. CyberQuest nu a scanat o rețea reală.",
@@ -412,6 +435,7 @@ export const ro: Record<TranslationKey, string> = {
     "Acest dispozitiv nu face parte din scanarea selectată.",
   "devices.informationTitle": "Informații despre dispozitiv",
   "devices.hostname": "Nume gazdă",
+  "devices.hostnameUnknown": "Necunoscut",
   "devices.ip": "Adresă IP",
   "devices.mac": "Adresă MAC (mascată)",
   "devices.type": "Tip dispozitiv",
@@ -557,6 +581,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.senior": "Mod senior",
   "nav.phishingAwareness": "Conștientizare phishing",
   "nav.logsEmail": "Jurnale și e-mail",
+  "nav.emailFindings": "Constatări e-mail",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",
@@ -770,6 +795,45 @@ export const ro: Record<TranslationKey, string> = {
     "Nicio constatare nu a dispărut.",
   "history.compare.noLongerNote":
     "O constatare care nu mai este detectată nu este dovada că vulnerabilitatea a fost remediată.",
+
+  "history.compare.deviceChanges": "Modificări de dispozitive",
+  "history.compare.deviceCounts":
+    "Dispozitive înainte: {before} · după: {after}",
+  "history.compare.devicesNew": "Dispozitive noi",
+  "history.compare.devicesGone": "Dispozitive care nu mai sunt detectate",
+  "history.compare.devicesNewEmpty": "Niciun dispozitiv nou.",
+  "history.compare.devicesGoneEmpty": "Niciun dispozitiv nu a dispărut.",
+  "history.compare.devicesChanged": "Posibile schimbări de identitate",
+  "history.compare.devicesChangedHint":
+    "Aceeași adresă IP poate fi atribuită altui dispozitiv; nu sunt numărate ca noi sau dispărute.",
+  "history.compare.devicesChangedEmpty": "Nicio schimbare de identitate.",
+  "history.compare.portChanges": "Modificări de porturi",
+  "history.compare.portsOpened": "Porturi nou deschise",
+  "history.compare.portsConfirmedClosed": "Porturi închise confirmat",
+  "history.compare.portsNoLongerOpen":
+    "Porturi care nu mai sunt raportate deschise",
+  "history.compare.portsInconclusive": "Stări de port neconcludente",
+  "history.compare.portsOpenedEmpty": "Niciun port nou deschis.",
+  "history.compare.portsConfirmedEmpty": "Niciun port închis confirmat.",
+  "history.compare.portsNoLongerEmpty":
+    "Niciun port anterior deschis nu a dispărut.",
+  "history.compare.portsInconclusiveEmpty":
+    "Nicio stare de port neconcludentă.",
+  "history.compare.portsNote":
+    "Doar porturile închise explicit sunt confirmate. Un port lipsă din scanarea ulterioară nu dovedește că este închis; stările filtered sau open|filtered sunt neconcludente.",
+  "history.compare.portLabel": "Portul {port}",
+  "history.compare.portWas": "era {state}",
+  "history.compare.portWasNotPresent": "nu exista în scanarea anterioară",
+  "history.compare.portStateUnknown": "stare neraportată",
+  "history.compare.detailsLoading":
+    "Se încarcă modificările de dispozitive și porturi…",
+  "history.compare.detailsUnavailable":
+    "Modificările detaliate de dispozitive și porturi nu sunt disponibile pentru această comparație; scorurile și constatările sunt afișate în continuare.",
+  "history.compare.unverifiedTitle": "Constatări neconfirmate",
+  "history.compare.unverifiedHint":
+    "Aceste constatări aparțineau unor dispozitive care au dispărut din scanarea ulterioară. Nu sunt dovada remedierii.",
+  "history.compare.identityBefore": "Înainte",
+  "history.compare.identityAfter": "După",
 
   "notifications.title": "Notificări",
   "notifications.subtitle":
@@ -1014,6 +1078,11 @@ export const ro: Record<TranslationKey, string> = {
   "academy.playGame": "Joacă",
   "academy.continueGame": "Continuă",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Conștientizare phishing",
+  "academy.awarenessDescription":
+    "Citește patru mesaje fictive, învață semnele de alarmă și află un scor de conștientizare. Nu este un joc cu XP.",
+  "academy.awarenessBadge": "Scor de conștientizare",
+  "academy.awarenessCta": "Începe evaluarea",
   "academy.gamesNote":
     "Doar jocurile finalizate pot fi jucate. Jocurile marcate „În curând” deschid o previzualizare și nu acordă încă XP.",
   "academy.achievementUnlocked": "Deblocată",

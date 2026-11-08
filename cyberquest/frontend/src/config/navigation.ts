@@ -59,13 +59,6 @@ const FINDINGS: NavItem = {
   comingSoon: false,
 };
 
-const TOPOLOGY: NavItem = {
-  path: "/topology",
-  labelKey: "nav.topology",
-  icon: Network,
-  comingSoon: false,
-};
-
 const PHISHING_AWARENESS: NavItem = {
   path: "/phishing-awareness",
   labelKey: "nav.phishingAwareness",
@@ -75,7 +68,7 @@ const PHISHING_AWARENESS: NavItem = {
 
 const LOGS_EMAIL: NavItem = {
   path: "/logs-email",
-  labelKey: "nav.logsEmail",
+  labelKey: "nav.emailFindings",
   icon: FileSearch,
   comingSoon: false,
 };
@@ -110,9 +103,9 @@ const SENIOR: NavItem = {
 
 const SETTINGS: NavItem = {
   path: "/settings",
-  labelKey: "nav.settings",
+  labelKey: "account.title",
   icon: Settings,
-  comingSoon: true,
+  comingSoon: false,
 };
 
 const CONNECT_AGENT: NavItem = {
@@ -126,11 +119,9 @@ const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   LOGS_EMAIL,
-  PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
   CONNECT_AGENT,
@@ -144,7 +135,6 @@ const FAMILY_NAV: NavItem[] = [
   HISTORY,
   ACADEMY,
   SENIOR,
-  PHISHING_AWARENESS,
   CONNECT_AGENT,
 ];
 
@@ -153,7 +143,6 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
   LOGS_EMAIL,
