@@ -59,6 +59,10 @@ public final class OfficialDetectionRulesTest {
         run("unrelated service on MQTT port is not MQTT", () -> mqttXml(1883, "open", "http", null, 0));
         run("mqtt on nonstandard port", () -> mqttXml(49123, "open", "mqtt", null, 1));
         run("mqtt service with Mosquitto product produces exactly one finding", () -> mqttXml(1883, "open", "mqtt", "Mosquitto", 1));
+        // Real lab capture: Nmap puts the product/version into the service name.
+        // The official exact service-name semantics are preserved; no broad normalization.
+        run("observed mosquitto version service name is not silently normalized", () ->
+                mqttXml(1883, "open", "mosquitto version 1.6.15", null, 0));
         run("filtered and ambiguous mqtt states are not open", () -> {
             mqttXml(1883, "filtered", "mqtt", null, 0);
             mqttXml(1883, "open|filtered", "mqtt", null, 0);

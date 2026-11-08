@@ -444,7 +444,7 @@ export function FamilyDashboard({ scan, onRefresh }: FamilyDashboardProps) {
                           {device.name}
                         </p>
                         <p className="truncate text-[10px] text-ink-500">
-                          {device.hostname || t("common.notProvided")}
+                          {device.hostname || t("devices.hostnameUnknown")}
                         </p>
                       </div>
                     </li>

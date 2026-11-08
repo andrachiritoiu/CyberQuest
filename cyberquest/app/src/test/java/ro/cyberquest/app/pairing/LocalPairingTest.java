@@ -1,5 +1,6 @@
 package ro.cyberquest.app.pairing;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -15,6 +16,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
@@ -227,6 +229,56 @@ class LocalPairingTest {
         assertEquals("DONE",done.scan().status());
         assertEquals(Long.valueOf(42),done.scan().scanId());
         assertNull(done.scan().error());
+    }
+
+    @Test void agentImportEnrichesHostnamesMasksMacsAndRejectsPublicHints() throws Exception {
+        String ticket=ticket();
+        var claim=service.claim(service.generate().code(),"Agent",ticket);
+        service.confirm(claim.claimId());
+        String credential=service.poll(claim.claimId(),ticket).credential();
+        service.heartbeat(credential);
+
+        String xml = """
+                <?xml version="1.0"?>
+                <!DOCTYPE nmaprun>
+                <nmaprun>
+                  <host>
+                    <status state="up"/>
+                    <address addr="192.168.1.10" addrtype="ipv4"/>
+                    <address addr="AA:BB:CC:DD:EE:FF" addrtype="mac" vendor="Synthetic"/>
+                    <ports><port protocol="tcp" portid="80"><state state="open"/><service name="http"/></port></ports>
+                  </host>
+                </nmaprun>
+                """;
+        var tcp=new MockMultipartFile("tcp","tcp.xml","application/xml",xml.getBytes(StandardCharsets.UTF_8));
+        var udp=new MockMultipartFile("udp","udp.xml","application/xml",xml.getBytes(StandardCharsets.UTF_8));
+        var hints=new MockMultipartFile("hostnames","hostnames.json","application/json",
+                "{\"192.168.1.10\":\"printer.lan\",\"192.168.1.99\":\"ghost.lan\",\"8.8.8.8\":\"public.lan\"}"
+                        .getBytes(StandardCharsets.UTF_8));
+        String response=mvc.perform(multipart("/api/local-agent/scans/import")
+                        .file(tcp).file(udp).file(hints)
+                        .header("X-Agent-Credential",credential)
+                        .header("X-CyberQuest-Confirm","1"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        long scanId=mapper.readTree(response).path("scan_id").asLong();
+        assertTrue(scanId>0);
+
+        String detail=mvc.perform(get("/api/scans/"+scanId)).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        JsonNode devices=mapper.readTree(detail).path("devices");
+        boolean found=false;
+        for(JsonNode device:devices){
+            if("192.168.1.10".equals(device.path("ip").asText())){
+                assertEquals("printer.lan",device.path("hostname").asText());
+                assertEquals("AA:BB:CC:xx:xx:xx",device.path("mac_masked").asText());
+                found=true;
+            }
+        }
+        assertTrue(found);
+        String raw=db.queryForObject("SELECT raw_xml FROM scans WHERE id=?",String.class,scanId);
+        assertNotNull(raw);
+        assertFalse(raw.contains("DD:EE:FF"));
+        assertTrue(raw.contains("AA:BB:CC:xx:xx:xx"));
     }
 
     private Process startCli(Path jar,String command,Path credential,String...args) throws Exception {

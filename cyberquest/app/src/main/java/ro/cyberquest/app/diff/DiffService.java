@@ -17,9 +17,11 @@ import ro.cyberquest.app.model.ScanRecord;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /** Before/after intre doua scanari salvate (C5). Logica pura in {@link #diff}; fara calcul de scor. */
 @Service
@@ -73,21 +75,48 @@ public class DiffService {
             }
         }
 
-        // Porturi: doar starea "open", doar pentru dispozitivele prezente in ambele scanari.
-        Map<String, PortRef> portsBefore = openPorts(b, a);
-        Map<String, PortRef> portsAfter = openPorts(a, b);
-        List<PortRef> opened = minus(portsAfter, portsBefore);
-        List<PortRef> closed = minus(portsBefore, portsAfter);
+        // Porturi: doar dispozitivele prezente in ambele scanari. Starea de dupa este
+        // pastrata pentru a distinge "closed" de "lipsa" si de starile inconcludente.
+        List<PortRef> opened = new ArrayList<>();
+        List<PortRef> closed = new ArrayList<>();
+        for (String ip : intersection(b, a)) {
+            Map<String, PortView> beforePorts = byPort(b.get(ip));
+            Map<String, PortView> afterPorts = byPort(a.get(ip));
+            Set<String> keys = new LinkedHashSet<>(beforePorts.keySet());
+            keys.addAll(afterPorts.keySet());
+            for (String key : keys) {
+                PortView beforePort = beforePorts.get(key);
+                PortView afterPort = afterPorts.get(key);
+                boolean beforeOpen = beforePort != null && "open".equals(beforePort.state());
+                boolean afterOpen = afterPort != null && "open".equals(afterPort.state());
+                if (beforeOpen && !afterOpen) {
+                    closed.add(new PortRef(ip, beforePort.port(), beforePort.protocol(),
+                            beforePort.service(), "open",
+                            afterPort == null ? null : afterPort.state()));
+                } else if (!beforeOpen && afterOpen) {
+                    opened.add(new PortRef(ip, afterPort.port(), afterPort.protocol(),
+                            afterPort.service(), beforePort == null ? null : beforePort.state(), "open"));
+                }
+            }
+        }
+        List<PortRef> confirmedClosed = new ArrayList<>(closed.stream()
+                .filter(port -> "closed".equals(port.stateAfter())).toList());
+        List<PortRef> noLongerOpen = new ArrayList<>(closed.stream()
+                .filter(port -> port.stateAfter() == null).toList());
+        List<PortRef> inconclusive = new ArrayList<>(closed.stream()
+                .filter(port -> port.stateAfter() != null && !"closed".equals(port.stateAfter())).toList());
 
         Map<String, FindingRef> fb = findings(before.findings());
         Map<String, FindingRef> fa = findings(after.findings());
         List<FindingRef> resolved = new ArrayList<>();
+        List<FindingRef> persistent = new ArrayList<>();
         List<FindingRef> unverified = new ArrayList<>();
         for (Map.Entry<String, FindingRef> e : fb.entrySet()) {
             if (fa.containsKey(e.getKey())) {
-                continue;
+                persistent.add(fa.get(e.getKey()));
+            } else {
+                (a.containsKey(e.getValue().ip()) ? resolved : unverified).add(e.getValue());
             }
-            (a.containsKey(e.getValue().ip()) ? resolved : unverified).add(e.getValue());
         }
         List<FindingRef> added = minus(fa, fb);
 
@@ -107,12 +136,18 @@ public class DiffService {
         possibleChange.sort(Comparator.comparing(DeviceChange::ip, IpOrder.COMPARATOR));
         opened.sort(portOrder);
         closed.sort(portOrder);
+        confirmedClosed.sort(portOrder);
+        noLongerOpen.sort(portOrder);
+        inconclusive.sort(portOrder);
         resolved.sort(findingOrder);
+        persistent.sort(findingOrder);
         added.sort(findingOrder);
         unverified.sort(findingOrder);
 
         return new ScanDiff(before.scanId(), after.scanId(), sb, sa, delta, trend,
-                devicesNew, devicesGone, possibleChange, opened, closed, resolved, added, unverified);
+                devicesNew, devicesGone, possibleChange, opened, closed,
+                confirmedClosed, noLongerOpen, inconclusive,
+                resolved, persistent, added, unverified);
     }
 
     /** Doar valori prezente in ambele scanari si diferite: o valoare lipsa nu inseamna alt dispozitiv. */
@@ -140,18 +175,18 @@ public class DiffService {
         return new DeviceRef(d.ip(), d.hostname(), d.vendor(), d.macMasked(), d.type());
     }
 
-    private static Map<String, PortRef> openPorts(Map<String, DeviceView> devices, Map<String, DeviceView> other) {
-        Map<String, PortRef> map = new LinkedHashMap<>();
-        for (DeviceView d : devices.values()) {
-            if (!other.containsKey(d.ip())) {
-                continue;
-            }
-            for (PortView p : d.ports()) {
-                if ("open".equals(p.state())) {
-                    map.putIfAbsent(d.ip() + "|" + p.port() + "|" + p.protocol(),
-                            new PortRef(d.ip(), p.port(), p.protocol(), p.service()));
-                }
-            }
+    private static List<String> intersection(Map<String, DeviceView> before, Map<String, DeviceView> after) {
+        List<String> shared = new ArrayList<>();
+        for (String ip : before.keySet()) {
+            if (after.containsKey(ip)) shared.add(ip);
+        }
+        return shared;
+    }
+
+    private static Map<String, PortView> byPort(DeviceView device) {
+        Map<String, PortView> map = new LinkedHashMap<>();
+        for (PortView port : device.ports()) {
+            map.putIfAbsent(port.port() + "|" + port.protocol(), port);
         }
         return map;
     }

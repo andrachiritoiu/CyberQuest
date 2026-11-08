@@ -157,6 +157,19 @@ use the backend live scan on the same host). Nmap needs privileges for `-sS/-sU`
 `CYBERQUEST_SCANS_DIRECTORY` (default `data/agent-scans`). The legacy
 `POST /api/local/scan` loopback API is unchanged.
 
+## Raw scan privacy and retention
+
+Raw Nmap XML can contain real MAC addresses and hostnames. On the paired scan
+path, both reports are deleted immediately after the authenticated upload; on
+the legacy `POST /api/local/scan` path they remain in
+`CYBERQUEST_SCANS_DIRECTORY` (default `data/agent-scans`) until the operator
+removes them. On POSIX, the scan directory is created `0700` and report files
+`0600`; non-POSIX file systems keep their platform defaults. `data/`,
+`agent-scans/`, logs and pairing credentials are gitignored. The backend stores
+only masked MACs in SQLite; its `data/live-scans` raw reports are owner-only and
+should be cleaned up periodically. Never commit raw reports, credentials or
+local screenshots showing real hostnames/MACs.
+
 ## Engine integration and coverage
 
 NmapXmlParser securely validates the generated file, then

@@ -11,20 +11,23 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.Map;
 import java.util.UUID;
 
-/** Sends the two Nmap XML reports to the paired backend for merging and analysis. */
+/** Sends the two Nmap XML reports (and optional hostname hints) to the paired backend. */
 public interface AgentUploader {
-    long upload(URI backend, String credential, Path tcpXml, Path udpXml) throws Exception;
+    long upload(URI backend, String credential, Path tcpXml, Path udpXml,
+                Map<String, String> hostnames) throws Exception;
 
     final class Http implements AgentUploader {
         private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         private final ObjectMapper mapper = new ObjectMapper();
 
         @Override
-        public long upload(URI backend, String credential, Path tcpXml, Path udpXml) throws Exception {
+        public long upload(URI backend, String credential, Path tcpXml, Path udpXml,
+                           Map<String, String> hostnames) throws Exception {
             String boundary = "----CyberQuest" + UUID.randomUUID().toString().replace("-", "");
-            byte[] body = multipart(boundary, tcpXml, udpXml);
+            byte[] body = multipart(boundary, tcpXml, udpXml, hostnames);
             HttpRequest request = HttpRequest.newBuilder(backend.resolve("/api/local-agent/scans/import"))
                     .timeout(Duration.ofSeconds(60))
                     .header("Content-Type", "multipart/form-data; boundary=" + boundary)
@@ -42,22 +45,27 @@ public interface AgentUploader {
             return scanId;
         }
 
-        private static byte[] multipart(String boundary, Path tcp, Path udp) throws Exception {
+        private byte[] multipart(String boundary, Path tcp, Path udp,
+                                 Map<String, String> hostnames) throws Exception {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            part(out, boundary, "tcp", "tcp.xml", tcp);
-            part(out, boundary, "udp", "udp.xml", udp);
+            part(out, boundary, "tcp", "tcp.xml", "application/xml", Files.readAllBytes(tcp));
+            part(out, boundary, "udp", "udp.xml", "application/xml", Files.readAllBytes(udp));
+            if (hostnames != null && !hostnames.isEmpty()) {
+                part(out, boundary, "hostnames", "hostnames.json", "application/json",
+                        mapper.writeValueAsBytes(hostnames));
+            }
             out.write(("--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
             return out.toByteArray();
         }
 
         private static void part(ByteArrayOutputStream out, String boundary, String name,
-                                 String filename, Path path) throws Exception {
-            out.write(("--" + boundary + "\r\n").getBytes(StandardCharsets.UTF_8));
-            out.write(("Content-Disposition: form-data; name=\"" + name + "\"; filename=\"" + filename + "\"\r\n")
+                                 String filename, String contentType, byte[] data) {
+            out.writeBytes(("--" + boundary + "\r\n").getBytes(StandardCharsets.UTF_8));
+            out.writeBytes(("Content-Disposition: form-data; name=\"" + name + "\"; filename=\"" + filename + "\"\r\n")
                     .getBytes(StandardCharsets.UTF_8));
-            out.write("Content-Type: application/xml\r\n\r\n".getBytes(StandardCharsets.UTF_8));
-            out.write(Files.readAllBytes(path));
-            out.write("\r\n".getBytes(StandardCharsets.UTF_8));
+            out.writeBytes(("Content-Type: " + contentType + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+            out.writeBytes(data);
+            out.writeBytes("\r\n".getBytes(StandardCharsets.UTF_8));
         }
     }
 }

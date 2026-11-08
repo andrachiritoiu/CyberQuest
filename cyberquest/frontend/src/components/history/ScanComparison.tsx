@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   ArrowLeftRight,
   Minus,
@@ -5,6 +6,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useTranslation } from "../../hooks/useTranslation";
+import { fetchScanDiff, type ScanDiff } from "../../services/comparisonService";
+import { ComparisonChanges } from "./ComparisonChanges";
 import { formatDateTime, localizeText } from "../../lib/format";
 import {
   findingMatchKey,
@@ -70,6 +73,41 @@ export function ScanComparison({
   mode,
 }: ScanComparisonProps) {
   const { t, language } = useTranslation();
+  const selectedBefore =
+    scans.find((scan) => scan.scan_id === beforeId) ?? scans[1] ?? null;
+  const selectedAfter =
+    scans.find((scan) => scan.scan_id === afterId) ?? scans[0] ?? null;
+  const fetchBeforeId = selectedBefore?.scan_id ?? null;
+  const fetchAfterId = selectedAfter?.scan_id ?? null;
+  const [scanDiff, setScanDiff] = useState<ScanDiff | null>(null);
+  const [diffLoading, setDiffLoading] = useState(false);
+  const [diffError, setDiffError] = useState(false);
+
+  useEffect(() => {
+    if (!fetchBeforeId || !fetchAfterId || fetchBeforeId === fetchAfterId) {
+      setScanDiff(null);
+      setDiffError(false);
+      setDiffLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    setDiffLoading(true);
+    setDiffError(false);
+    fetchScanDiff(fetchBeforeId, fetchAfterId, controller.signal)
+      .then((value) => {
+        if (!controller.signal.aborted) setScanDiff(value);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setScanDiff(null);
+          setDiffError(true);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setDiffLoading(false);
+      });
+    return () => controller.abort();
+  }, [fetchBeforeId, fetchAfterId]);
 
   if (scans.length < 2) {
     return (
@@ -85,14 +123,8 @@ export function ScanComparison({
     );
   }
 
-  const before =
-    scans.find((scan) => scan.scan_id === beforeId) ??
-    scans[1] ??
-    null;
-  const after =
-    scans.find((scan) => scan.scan_id === afterId) ??
-    scans[0] ??
-    null;
+  const before = selectedBefore;
+  const after = selectedAfter;
   const beforeScore = scoreOf(before);
   const afterScore = scoreOf(after);
   const diff =
@@ -114,8 +146,18 @@ export function ScanComparison({
   const persistentFindings = afterFindings.filter((finding) =>
     beforeById.has(findingMatchKey(finding)),
   );
+  const afterDeviceIds = new Set(
+    (after?.devices ?? []).map((device) => device.id),
+  );
   const noLongerFindings = beforeFindings.filter(
-    (finding) => !afterById.has(findingMatchKey(finding)),
+    (finding) =>
+      !afterById.has(findingMatchKey(finding)) &&
+      afterDeviceIds.has(finding.deviceId ?? ""),
+  );
+  const unverifiedFindings = beforeFindings.filter(
+    (finding) =>
+      !afterById.has(findingMatchKey(finding)) &&
+      !afterDeviceIds.has(finding.deviceId ?? ""),
   );
 
   const plural = (
@@ -237,6 +279,15 @@ export function ScanComparison({
         />
       </div>
 
+      <ComparisonChanges
+        diff={scanDiff}
+        devicesBefore={before?.devices.length ?? 0}
+        devicesAfter={after?.devices.length ?? 0}
+        mode={mode}
+        loading={diffLoading}
+        error={diffError}
+      />
+
       <div className="mt-4 flex flex-wrap gap-2">
         <span className="rounded-full border border-mint-400/25 bg-mint-400/10 px-3 py-1 text-xs font-medium text-mint-400">
           {plural(
@@ -295,6 +346,38 @@ export function ScanComparison({
           mode={mode}
         />
       </div>
+
+      {unverifiedFindings.length > 0 ? (
+        <div
+          className="mt-4 rounded-2xl border border-amber-400/25 bg-amber-400/[0.04] p-4"
+          data-testid="unverified-findings"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-semibold text-white">
+              {t("history.compare.unverifiedTitle")}
+            </h3>
+            <Badge variant="outline">{unverifiedFindings.length}</Badge>
+          </div>
+          <p className="mt-1 text-[11px] leading-relaxed text-ink-500">
+            {t("history.compare.unverifiedHint")}
+          </p>
+          <ul className="mt-2 space-y-1">
+            {unverifiedFindings.map((finding) => (
+              <li
+                key={finding.id}
+                className="truncate text-xs text-ink-200"
+              >
+                {findingLabel(finding, language, mode)}
+                {mode === "enterprise" && finding.code ? (
+                  <span className="ml-2 font-mono text-[9px] text-ink-500">
+                    {finding.code}
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <p className="mt-4 rounded-xl border border-line/60 bg-night-800/40 p-3 text-xs leading-relaxed text-ink-400">
         {t("history.compare.noLongerNote")}
