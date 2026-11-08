@@ -141,6 +141,16 @@ class LiveScanApiTest {
     }
 
     @Test
+    void nmapNotFoundAndPermissionCodesReachTheScan() throws Exception {
+        for (String code : new String[]{NmapScanException.NMAP_NOT_FOUND, NmapScanException.NMAP_PERMISSION}) {
+            nmap.willFail(() -> NmapScanException.failed(code, "simulated", null));
+            JsonNode scan = poll(startOk());
+            assertEquals("failed", scan.get("status").asText());
+            assertEquals(code, scan.get("error").asText());
+        }
+    }
+
+    @Test
     void brokenNmapOutputMarksScanFailed() throws Exception {
         nmap.willReturn("xml/broken.xml");
         JsonNode scan = poll(startOk());
