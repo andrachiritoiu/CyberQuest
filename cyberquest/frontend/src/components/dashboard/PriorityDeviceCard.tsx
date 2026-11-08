@@ -124,7 +124,7 @@ export function PriorityDeviceCard({ scan, mode }: PriorityDeviceCardProps) {
                 {priority.device.ipAddress || t("common.notProvided")}
               </MetaBox>
               <MetaBox label={t("priority.hostname")} mono>
-                {priority.device.hostname || t("common.notProvided")}
+                {priority.device.hostname || t("devices.hostnameUnknown")}
               </MetaBox>
               <MetaBox label={t("priority.type")}>
                 {t(`device.category.${priority.device.category}`)}

@@ -63,6 +63,7 @@ export const en = {
   "common.close": "Close",
   "common.skipToContent": "Skip to main content",
   "common.notProvided": "Not provided",
+  "common.unknown": "Unknown",
   "common.backToDashboard": "Back to dashboard",
   "common.retry": "Try again",
   "common.loading": "Loading…",
@@ -417,6 +418,7 @@ export const en = {
     "This device is not part of the selected scan.",
   "devices.informationTitle": "Device information",
   "devices.hostname": "Hostname",
+  "devices.hostnameUnknown": "Unknown",
   "devices.ip": "IP address",
   "devices.mac": "MAC address (masked)",
   "devices.type": "Device type",
@@ -784,6 +786,42 @@ export const en = {
   "history.compare.noLongerEmpty": "No findings dropped out.",
   "history.compare.noLongerNote":
     "A finding that is no longer detected is not proof that the vulnerability was fixed.",
+
+  "history.compare.deviceChanges": "Device changes",
+  "history.compare.deviceCounts":
+    "Devices before: {before} · Devices after: {after}",
+  "history.compare.devicesNew": "New devices",
+  "history.compare.devicesGone": "Devices no longer detected",
+  "history.compare.devicesNewEmpty": "No new devices.",
+  "history.compare.devicesGoneEmpty": "No devices disappeared.",
+  "history.compare.devicesChanged": "Possible identity changes",
+  "history.compare.devicesChangedHint":
+    "The same IP may have been reassigned to a different device; these are not counted as new or removed.",
+  "history.compare.devicesChangedEmpty": "No identity changes.",
+  "history.compare.portChanges": "Port changes",
+  "history.compare.portsOpened": "Newly opened ports",
+  "history.compare.portsConfirmedClosed": "Confirmed closed ports",
+  "history.compare.portsNoLongerOpen": "Ports no longer reported open",
+  "history.compare.portsInconclusive": "Inconclusive port states",
+  "history.compare.portsOpenedEmpty": "No newly opened ports.",
+  "history.compare.portsConfirmedEmpty": "No confirmed closed ports.",
+  "history.compare.portsNoLongerEmpty":
+    "No previously open ports dropped out.",
+  "history.compare.portsInconclusiveEmpty": "No inconclusive port states.",
+  "history.compare.portsNote":
+    "Only explicitly closed ports are confirmed. A port missing from the later scan is not proof that it is closed; filtered or open|filtered states are inconclusive.",
+  "history.compare.portLabel": "Port {port}",
+  "history.compare.portWas": "was {state}",
+  "history.compare.portWasNotPresent": "not present in the earlier scan",
+  "history.compare.portStateUnknown": "state not reported",
+  "history.compare.detailsLoading": "Loading device and port changes…",
+  "history.compare.detailsUnavailable":
+    "Detailed device and port changes are unavailable for this comparison; scores and findings are still shown.",
+  "history.compare.unverifiedTitle": "Findings not confirmed",
+  "history.compare.unverifiedHint":
+    "These findings belonged to devices that disappeared from the later scan. They are not proof of remediation.",
+  "history.compare.identityBefore": "Before",
+  "history.compare.identityAfter": "After",
 
   "notifications.title": "Notifications",
   "notifications.subtitle": "Alerts generated from your scan data.",

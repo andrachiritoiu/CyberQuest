@@ -29,6 +29,7 @@ public class ScanService {
         this.nmap = nmap;
         this.directory = Path.of(directory).toAbsolutePath().normalize();
         Files.createDirectories(this.directory);
+        SensitiveFiles.directory(this.directory);
         if (Files.isSymbolicLink(this.directory)) {
             throw new IOException("Scan directory must not be a symbolic link.");
         }
@@ -56,6 +57,7 @@ public class ScanService {
                 throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, available.message());
             }
             var result = nmap.scan(xml);
+            SensitiveFiles.file(xml);
             if (result.timedOut()) {
                 return failure(id, "TIMED_OUT", result, "Scan exceeded the configured duration.");
             }

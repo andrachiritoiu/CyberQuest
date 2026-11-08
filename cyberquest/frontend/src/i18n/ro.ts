@@ -68,6 +68,7 @@ export const ro: Record<TranslationKey, string> = {
   "common.close": "Închide",
   "common.skipToContent": "Sari la conținutul principal",
   "common.notProvided": "Nefurnizat",
+  "common.unknown": "Necunoscut",
   "common.backToDashboard": "Înapoi la panoul de control",
   "common.retry": "Reîncearcă",
   "common.loading": "Se încarcă…",
@@ -428,6 +429,7 @@ export const ro: Record<TranslationKey, string> = {
     "Acest dispozitiv nu face parte din scanarea selectată.",
   "devices.informationTitle": "Informații despre dispozitiv",
   "devices.hostname": "Nume gazdă",
+  "devices.hostnameUnknown": "Necunoscut",
   "devices.ip": "Adresă IP",
   "devices.mac": "Adresă MAC (mascată)",
   "devices.type": "Tip dispozitiv",
@@ -805,6 +807,45 @@ export const ro: Record<TranslationKey, string> = {
     "Nicio constatare nu a dispărut.",
   "history.compare.noLongerNote":
     "O constatare care nu mai este detectată nu este dovada că vulnerabilitatea a fost remediată.",
+
+  "history.compare.deviceChanges": "Modificări de dispozitive",
+  "history.compare.deviceCounts":
+    "Dispozitive înainte: {before} · după: {after}",
+  "history.compare.devicesNew": "Dispozitive noi",
+  "history.compare.devicesGone": "Dispozitive care nu mai sunt detectate",
+  "history.compare.devicesNewEmpty": "Niciun dispozitiv nou.",
+  "history.compare.devicesGoneEmpty": "Niciun dispozitiv nu a dispărut.",
+  "history.compare.devicesChanged": "Posibile schimbări de identitate",
+  "history.compare.devicesChangedHint":
+    "Aceeași adresă IP poate fi atribuită altui dispozitiv; nu sunt numărate ca noi sau dispărute.",
+  "history.compare.devicesChangedEmpty": "Nicio schimbare de identitate.",
+  "history.compare.portChanges": "Modificări de porturi",
+  "history.compare.portsOpened": "Porturi nou deschise",
+  "history.compare.portsConfirmedClosed": "Porturi închise confirmat",
+  "history.compare.portsNoLongerOpen":
+    "Porturi care nu mai sunt raportate deschise",
+  "history.compare.portsInconclusive": "Stări de port neconcludente",
+  "history.compare.portsOpenedEmpty": "Niciun port nou deschis.",
+  "history.compare.portsConfirmedEmpty": "Niciun port închis confirmat.",
+  "history.compare.portsNoLongerEmpty":
+    "Niciun port anterior deschis nu a dispărut.",
+  "history.compare.portsInconclusiveEmpty":
+    "Nicio stare de port neconcludentă.",
+  "history.compare.portsNote":
+    "Doar porturile închise explicit sunt confirmate. Un port lipsă din scanarea ulterioară nu dovedește că este închis; stările filtered sau open|filtered sunt neconcludente.",
+  "history.compare.portLabel": "Portul {port}",
+  "history.compare.portWas": "era {state}",
+  "history.compare.portWasNotPresent": "nu exista în scanarea anterioară",
+  "history.compare.portStateUnknown": "stare neraportată",
+  "history.compare.detailsLoading":
+    "Se încarcă modificările de dispozitive și porturi…",
+  "history.compare.detailsUnavailable":
+    "Modificările detaliate de dispozitive și porturi nu sunt disponibile pentru această comparație; scorurile și constatările sunt afișate în continuare.",
+  "history.compare.unverifiedTitle": "Constatări neconfirmate",
+  "history.compare.unverifiedHint":
+    "Aceste constatări aparțineau unor dispozitive care au dispărut din scanarea ulterioară. Nu sunt dovada remedierii.",
+  "history.compare.identityBefore": "Înainte",
+  "history.compare.identityAfter": "După",
 
   "notifications.title": "Notificări",
   "notifications.subtitle":

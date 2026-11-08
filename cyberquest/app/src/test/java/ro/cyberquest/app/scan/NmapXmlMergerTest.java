@@ -61,6 +61,21 @@ class NmapXmlMergerTest {
     }
 
     @Test
+    void hostnameIsPreservedWhenMergingTcpAndUdpReports() throws Exception {
+        Path tcp = write("tcp-host.xml", "<nmaprun><host><status state=\"up\"/>"
+                + "<address addr=\"192.168.1.10\" addrtype=\"ipv4\"/>"
+                + "<hostnames><hostname name=\"printer.lan\"/></hostnames><ports/></host></nmaprun>");
+        Path udp = write("udp-host.xml", "<nmaprun><host><status state=\"up\"/>"
+                + "<address addr=\"192.168.1.10\" addrtype=\"ipv4\"/><ports/></host></nmaprun>");
+        Path merged = tempDir.resolve("merged-hostname.xml");
+
+        new NmapXmlMerger().merge(List.of(tcp, udp), merged);
+
+        assertTrue(Files.readString(merged).contains("printer.lan"));
+        assertEquals("printer.lan", new NmapXmlParser().parse(merged).getFirst().hostname());
+    }
+
+    @Test
     void duplicateHostsPortsAndScanInfoAreMergedOnce() throws Exception {
         Path tcp = write("tcp.xml", tcpXml());
         Path merged = tempDir.resolve("merged.xml");
