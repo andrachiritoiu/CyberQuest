@@ -6,6 +6,9 @@ app/src/main/resources/static/
 
 # Date locale (istoric SQLite)
 data/
+# Network Map ships its synthetic demo provider inside a source data/ folder.
+!frontend/src/features/network-map/visualization/data/
+!frontend/src/features/network-map/visualization/data/**
 *.db
 *.db-wal
 *.db-shm
