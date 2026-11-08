@@ -70,6 +70,48 @@ Offline guardrail check (no network access): `java -jar app/target/cyberquest.ja
 On Windows, `chcp 65001` (or `java "-Dstdout.encoding=UTF-8" -jar ...`) shows the Romanian
 console messages with correct diacritics; the CSV files are always UTF-8.
 
+## AI assistant (FR-12)
+
+The **Agent** page has an assistant that answers questions about one scan, for example
+"is it safe that my printer has port 9100 open?". Endpoint: `POST /api/assistant/ask`
+(see [docs/api.md](docs/api.md)).
+
+- **With Claude:** set `ANTHROPIC_API_KEY` in the terminal that starts the backend, never in files
+  or the browser. In PowerShell, enter it at a hidden prompt so its value is not stored in shell history:
+
+  ```powershell
+  $assistantKey = Read-Host 'ANTHROPIC_API_KEY' -AsSecureString
+  $env:ANTHROPIC_API_KEY = [System.Net.NetworkCredential]::new('', $assistantKey).Password
+  Remove-Variable assistantKey
+  java "-Dfile.encoding=UTF-8" -jar app\target\cyberquest.jar
+  ```
+
+  Run this from `cyberquest/`, after building the application as described below.
+  Optional settings in `application.properties`: `cyberquest.assistant.model` (default
+  `claude-opus-5-5`), `effort`, `timeout-seconds`, `enabled`.
+- **Without a key** (or with `--cyberquest.assistant.enabled=false`, offline, on a timeout or an
+  error) the assistant answers from built-in rules in Romanian and English: most dangerous device,
+  first step, what a finding code means, open ports on an IP or a port, the score. Otherwise it
+  says the scan does not show the information.
+  To force offline mode in the same terminal:
+
+  ```powershell
+  Remove-Item Env:ANTHROPIC_API_KEY -ErrorAction SilentlyContinue
+  java "-Dfile.encoding=UTF-8" -jar app\target\cyberquest.jar --cyberquest.assistant.enabled=false
+  ```
+- **Data sent to the LLM:** only the selected scan's open ports, services, findings, score and the
+  difference from the previous scan. No MAC addresses. Hostnames, banners and page titles are
+  treated as untrusted data (control characters removed, truncated, kept inside a data block).
+  Large scans use a bounded evidence context explicitly marked as partial; omitted data is unknown,
+  rather than proof that a device, port or finding is absent.
+- **Grounding:** an LLM answer that mentions an IP, port or finding code not in the scan, a CVE or a
+  phone number is replaced by the rule-based answer. Each answer says whether it came from AI or from
+  the built-in rules.
+- **Findings, severities and the score never depend on the LLM**; the CLI and the CSV files are unaffected.
+  The conversation is kept only in the page's memory and is never saved. Changing the scan or deleting
+  the history clears the chat, including pending replies. Audit records contain only the scan ID,
+  answer source and duration; neither questions nor scan contents are logged.
+
 ## Run the application
 
 ```bash
