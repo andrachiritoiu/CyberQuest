@@ -47,7 +47,7 @@ export const en = {
     "This dashboard shows a simulated scan of a sample home network. CyberQuest has not scanned a real network.",
   "common.backToDashboard": "Back to dashboard",
   "common.retry": "Try again",
-  "common.loading": "Loading the demo scan…",
+  "common.loading": "Loading…",
   "common.errorTitle": "We couldn't load the scan",
   "common.errorBody": "The scan data could not be read. Please try again.",
   "common.emptyTitle": "No scan data yet",
@@ -357,7 +357,7 @@ export const en = {
   "report.ready": "Report downloaded.",
   "report.error": "The report could not be downloaded.",
   "report.unavailable": "The report is not available for this scan.",
-  "report.aria": "Download the PDF report for scan {id}",
+  "report.aria": "Download report — PDF for scan {id}",
 
   "scan.running.title": "Scan in progress",
   "scan.running.body":

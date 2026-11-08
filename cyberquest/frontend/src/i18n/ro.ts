@@ -51,7 +51,7 @@ export const ro: Record<TranslationKey, string> = {
     "Acest panou afișează o scanare simulată a unei rețele de domiciliu exemplu. CyberQuest nu a scanat o rețea reală.",
   "common.backToDashboard": "Înapoi la panoul de control",
   "common.retry": "Reîncearcă",
-  "common.loading": "Se încarcă scanarea demo…",
+  "common.loading": "Se încarcă…",
   "common.errorTitle": "Scanarea nu a putut fi încărcată",
   "common.errorBody": "Datele scanării nu au putut fi citite. Te rugăm să reîncerci.",
   "common.emptyTitle": "Încă nu există date de scanare",
@@ -367,7 +367,7 @@ export const ro: Record<TranslationKey, string> = {
   "report.ready": "Raportul a fost descărcat.",
   "report.error": "Raportul nu a putut fi descărcat.",
   "report.unavailable": "Raportul nu este disponibil pentru această scanare.",
-  "report.aria": "Descarcă raportul PDF pentru scanarea {id}",
+  "report.aria": "Descarcă raportul — PDF pentru scanarea {id}",
 
   "scan.running.title": "Scanare în curs",
   "scan.running.body":
