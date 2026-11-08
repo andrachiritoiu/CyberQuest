@@ -62,7 +62,7 @@ export function Header({ onOpenSidebar }: { onOpenSidebar: () => void }) {
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-end gap-2 sm:w-auto">
+        <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:w-auto">
           <span className="max-w-28 truncate text-xs text-ink-300" title={auth.user?.email}>{auth.user?.username}</span>
           <Button variant="outline" size="sm" disabled={signingOut} aria-label="Sign out" onClick={async () => {
             setSigningOut(true); setLogoutError(null);

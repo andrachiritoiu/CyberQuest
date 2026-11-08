@@ -5,6 +5,7 @@ export const en = {
   "nav.section": "Workspace",
   "nav.dashboard": "Dashboard",
   "nav.scan": "Network Scan",
+  "nav.networkMap": "Network Map",
   "nav.devices": "Devices",
   "nav.findings": "Security Findings",
   "nav.history": "Scan History",

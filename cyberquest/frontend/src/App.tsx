@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { NetworkMapRoute } from "./features/network-map/NetworkMapRoute";
 import { AppLayout } from "./components/layout/AppLayout";
 import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
 import { NAV_ITEMS } from "./config/navigation";
@@ -61,6 +62,7 @@ function Workspace() {
               <Route path="/scan" element={<ScanPage />} />
               <Route path="/scan/:scanId" element={<ScanDetailsPage />} />
               <Route path="/devices" element={<DevicesPage />} />
+              <Route path="/network-map" element={<NetworkMapRoute />} />
               <Route
                 path="/devices/:deviceId"
                 element={<DeviceDetailsPage />}
