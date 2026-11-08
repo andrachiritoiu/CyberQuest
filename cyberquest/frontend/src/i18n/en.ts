@@ -566,6 +566,7 @@ export const en = {
   "nav.senior": "Senior Mode",
   "nav.phishingAwareness": "Phishing Awareness",
   "nav.logsEmail": "Logs & Email",
+  "nav.emailFindings": "Email Findings",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -972,6 +973,11 @@ export const en = {
   "academy.playGame": "Play",
   "academy.continueGame": "Continue",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Phishing Awareness",
+  "academy.awarenessDescription":
+    "Read four fictional messages, learn the warning signs and get an awareness score. This is not an XP game.",
+  "academy.awarenessBadge": "Awareness score",
+  "academy.awarenessCta": "Start assessment",
   "academy.gamesNote":
     "Only finished games can be played. Games marked Coming Soon open a preview and do not award XP yet.",
   "academy.achievementUnlocked": "Unlocked",

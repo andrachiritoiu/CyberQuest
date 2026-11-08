@@ -75,7 +75,7 @@ const PHISHING_AWARENESS: NavItem = {
 
 const LOGS_EMAIL: NavItem = {
   path: "/logs-email",
-  labelKey: "nav.logsEmail",
+  labelKey: "nav.emailFindings",
   icon: FileSearch,
   comingSoon: false,
 };
@@ -130,7 +130,6 @@ const ENTERPRISE_NAV: NavItem[] = [
   NETWORK_MAP,
   FINDINGS,
   LOGS_EMAIL,
-  PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
   CONNECT_AGENT,
@@ -144,7 +143,6 @@ const FAMILY_NAV: NavItem[] = [
   HISTORY,
   ACADEMY,
   SENIOR,
-  PHISHING_AWARENESS,
   CONNECT_AGENT,
 ];
 

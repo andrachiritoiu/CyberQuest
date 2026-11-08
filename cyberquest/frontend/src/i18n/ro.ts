@@ -579,6 +579,7 @@ export const ro: Record<TranslationKey, string> = {
   "nav.senior": "Mod senior",
   "nav.phishingAwareness": "Conștientizare phishing",
   "nav.logsEmail": "Jurnale și e-mail",
+  "nav.emailFindings": "Constatări e-mail",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",
@@ -1006,6 +1007,11 @@ export const ro: Record<TranslationKey, string> = {
   "academy.playGame": "Joacă",
   "academy.continueGame": "Continuă",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Conștientizare phishing",
+  "academy.awarenessDescription":
+    "Citește patru mesaje fictive, învață semnele de alarmă și află un scor de conștientizare. Nu este un joc cu XP.",
+  "academy.awarenessBadge": "Scor de conștientizare",
+  "academy.awarenessCta": "Începe evaluarea",
   "academy.gamesNote":
     "Doar jocurile finalizate pot fi jucate. Jocurile marcate „În curând” deschid o previzualizare și nu acordă încă XP.",
   "academy.achievementUnlocked": "Deblocată",

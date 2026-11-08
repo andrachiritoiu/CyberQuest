@@ -56,7 +56,7 @@ describe("Additive network page integration", () => {
 describe("Existing menu preservation", () => {
   it.each(["family", "enterprise"] as const)("adds exactly one translated entry in %s", mode => {
     const items = getNavItems(mode); expect(items.filter(item => item.path === "/network-map")).toHaveLength(1);
-    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/phishing-awareness", "/management/agent"] : ["/dashboard", "/scan", "/devices", "/topology", "/findings", "/logs-email", "/phishing-awareness", "/history", "/notifications", "/management/agent"];
+    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/management/agent"] : ["/dashboard", "/scan", "/devices", "/topology", "/findings", "/logs-email", "/history", "/notifications", "/management/agent"];
     expect(items.filter(item => item.path !== "/network-map").map(item => item.path)).toEqual(original);
     expect(translate("ro", "nav.networkMap")).toBe("Harta rețelei"); expect(translate("en", "nav.networkMap")).toBe("Network Map");
   });

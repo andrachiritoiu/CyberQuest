@@ -25,7 +25,7 @@ const TAB_LABEL_KEYS: Record<AnalysisTab, TranslationKey> = {
 export function LogsEmailAnalysisPage() {
   const { mode } = usePreferences();
   const { t } = useTranslation();
-  const [tab, setTab] = useState<AnalysisTab>("logs");
+  const [tab, setTab] = useState<AnalysisTab>("email");
   const tabRefs = useRef<Record<AnalysisTab, HTMLButtonElement | null>>({
     logs: null,
     email: null,
