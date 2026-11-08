@@ -9,8 +9,17 @@ import org.springframework.boot.web.servlet.server.ConfigurableServletWebServerF
 import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
+@org.springframework.scheduling.annotation.EnableScheduling
 public class AgentApplication {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+        if (args.length > 0 && "pair".equals(args[0])) {
+            AgentPairingClient.main(java.util.Arrays.copyOfRange(args, 1, args.length));
+            return;
+        }
+        if (args.length > 0 && "resume".equals(args[0])) {
+            AgentPairingClient.resume();
+            return;
+        }
         SpringApplication.run(AgentApplication.class, args);
     }
 

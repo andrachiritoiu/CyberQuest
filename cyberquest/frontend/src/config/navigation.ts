@@ -8,6 +8,7 @@ import {
   Network,
   Radar,
   Settings,
+  Plug,
   ShieldAlert,
   type LucideIcon,
 } from "lucide-react";
@@ -15,6 +16,7 @@ import type { TranslationKey } from "../i18n";
 import type { AppMode } from "../types";
 
 export interface NavItem {
+  group?: "management";
   path: string;
   labelKey: TranslationKey;
   icon: LucideIcon;
@@ -91,6 +93,14 @@ const SETTINGS: NavItem = {
   comingSoon: true,
 };
 
+const CONNECT_AGENT: NavItem = {
+  path: "/management/agent",
+  labelKey: "nav.connectAgent",
+  icon: Plug,
+  comingSoon: false,
+  group: "management",
+};
+
 const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
@@ -100,6 +110,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   HISTORY,
   NOTIFICATIONS,
   SETTINGS,
+  CONNECT_AGENT,
 ];
 
 const FAMILY_NAV: NavItem[] = [
@@ -111,6 +122,7 @@ const FAMILY_NAV: NavItem[] = [
   ACADEMY,
   SENIOR,
   SETTINGS,
+  CONNECT_AGENT,
 ];
 
 /** Superset used for route generation and page-title lookup. */
@@ -125,6 +137,7 @@ export const NAV_ITEMS: NavItem[] = [
   ACADEMY,
   SENIOR,
   SETTINGS,
+  CONNECT_AGENT,
 ];
 
 export function getNavItems(mode: AppMode): NavItem[] {

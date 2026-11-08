@@ -65,11 +65,17 @@ export function NotificationBell() {
 
         <div className="max-h-80 overflow-y-auto p-1.5">
           {isLoading ? (
-            <p className="px-3 py-6 text-center text-xs text-ink-500">
+            <p
+              role="status"
+              className="px-3 py-6 text-center text-xs text-ink-500"
+            >
               {t("notifications.loading")}
             </p>
           ) : error ? (
-            <p className="px-3 py-6 text-center text-xs text-ink-500">
+            <p
+              role="alert"
+              className="px-3 py-6 text-center text-xs text-ink-500"
+            >
               {t("notifications.errorTitle")}
             </p>
           ) : notifications.length === 0 ? (

@@ -21,7 +21,10 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties = "agent.token=0123456789abcdef0123456789abcdef")
+@SpringBootTest(properties = {
+        "agent.token=0123456789abcdef0123456789abcdef",
+        "agent.pairing-heartbeat-enabled=false"
+})
 @AutoConfigureMockMvc
 class AgentTest {
     @TempDir static Path scans;

@@ -6,7 +6,6 @@ import {
   ShieldQuestion,
 } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import { DemoDataBanner } from "../components/common/DemoDataBanner";
 import { EmptyPanel } from "../components/common/EmptyPanel";
 import { ErrorState } from "../components/common/ErrorState";
 import { LoadingState } from "../components/common/LoadingState";
@@ -107,8 +106,6 @@ export function DevicesPage() {
           ) : null
         }
       />
-
-      {scan.isMock ? <DemoDataBanner /> : null}
 
       {isCompleted && scan.devices.length > 0 && !hasRiskData ? (
         <p className="rounded-xl border border-line/60 bg-night-800/40 px-4 py-3 text-sm text-ink-400">

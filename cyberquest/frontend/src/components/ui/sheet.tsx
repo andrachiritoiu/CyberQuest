@@ -1,6 +1,7 @@
 import * as React from "react";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
+import { useTranslation } from "@/hooks/useTranslation";
 import { cn } from "@/lib/utils";
 
 function Sheet(props: React.ComponentProps<typeof SheetPrimitive.Root>) {
@@ -46,13 +47,15 @@ function SheetContent({
   showCloseButton = true,
   ...props
 }: SheetContentProps) {
+  const { t } = useTranslation();
+
   return (
     <SheetPrimitive.Portal>
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 flex flex-col gap-0 bg-night-900 shadow-xl transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300",
+          "fixed z-50 flex flex-col gap-0 bg-night-900/95 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl transition ease-in-out data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:duration-200 data-[state=open]:duration-300",
           side === "right" &&
             "inset-y-0 right-0 h-full w-3/4 border-l border-line/60 data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
           side === "left" &&
@@ -68,8 +71,8 @@ function SheetContent({
         {children}
         {showCloseButton ? (
           <SheetPrimitive.Close className="focus-ring absolute right-3 top-3 rounded-lg p-2 text-ink-300 transition-colors hover:bg-white/5 hover:text-white">
-            <X className="size-4" />
-            <span className="sr-only">Close</span>
+            <X className="size-4" aria-hidden="true" />
+            <span className="sr-only">{t("common.close")}</span>
           </SheetPrimitive.Close>
         ) : null}
       </SheetPrimitive.Content>

@@ -19,16 +19,16 @@ export function PageHeader({
   meta,
 }: PageHeaderProps) {
   return (
-    <header className="flex flex-wrap items-start justify-between gap-4">
+    <header className="relative flex flex-wrap items-start justify-between gap-4">
       <div className="flex min-w-0 items-start gap-4">
         {Icon ? (
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-aqua-400/20 via-aqua-400/10 to-violette-500/20 text-aqua-300 shadow-[0_14px_34px_-22px_color-mix(in_oklab,var(--color-aqua-400)_70%,transparent)] ring-1 ring-inset ring-aqua-400/20">
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-aqua-400/25 via-aqua-400/10 to-violette-500/25 text-aqua-300 shadow-[0_18px_38px_-22px_color-mix(in_oklab,var(--color-aqua-400)_75%,transparent)] ring-1 ring-inset ring-aqua-400/25">
             <Icon className="h-6 w-6" aria-hidden="true" />
           </span>
         ) : null}
         <div className="min-w-0">
           {eyebrow ? <p className="cq-eyebrow">{eyebrow}</p> : null}
-          <h2 className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl">
+          <h2 className="mt-1 text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
             {title}
           </h2>
           {description ? (

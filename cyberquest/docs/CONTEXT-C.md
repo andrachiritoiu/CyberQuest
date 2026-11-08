@@ -181,7 +181,7 @@ Intrare: ținta (șir) + `record NetworkContext(activeSubnet, ssid, allowlist, t
 2. Adresă privată RFC1918 (10/8, 172.16/12, 192.168/16) → altfel `PUBLIC_IP`; loopback, link-local, multicast se refuză (`RESERVED_IP`)
 3. Fără nume de gazdă / DNS (doar IP-uri literale) → `INVALID_TARGET`
 4. Prefix cel puțin /24 (nu mai mare de /24) → `TOO_LARGE`
-5. Ținta e în subrețeaua activă **și** în allowlist (implicit subrețeaua conectată) → `OUT_OF_SCOPE`
+5. Ținta e în subrețeaua activă **și** în allowlist (`cyberquest.scan.allowlist`; gol = subrețeaua conectată) → `OUT_OF_SCOPE`
 6. SSID-ul activ este **exact** `"RSH-" + teamName` (implicit `RSH-devspark`; potrivire sensibilă la litere,
    fără trim) → `NOT_TEAM_HOTSPOT`. `teamName` null sau gol → orice SSID e refuzat (`NOT_TEAM_HOTSPOT`).
    Regula veche `^RSH-\d+$` nu mai este acceptată.
@@ -190,7 +190,7 @@ Intrare: ținta (șir) + `record NetworkContext(activeSubnet, ssid, allowlist, t
 Metode utile: `ScopeGuard.expectedSsid(teamName)`, `ScopeGuard.isTeamHotspot(ssid, teamName)`,
 `ScopeGuard.DEFAULT_TEAM_NAME` (`"devspark"`).
 
-CLI: subcomanda `guard-check <țintă> --subnet <cidr> --ssid <ssid> [--team <nume>] [--confirm]` (în CLI-ul lui B) apelează clasa, funcționează offline; `--team` lipsă = `devspark`.
+CLI: subcomanda `guard-check <țintă> --subnet <cidr> --ssid <ssid> [--team <nume>] [--confirm]` a CLI-ului lui B (`com.cyberquest.engine.CyberQuestCli guard-check ...`) apelează clasa, funcționează offline; `--team` lipsă = `devspark`.
 
 Teste tabelare, minim 15 cazuri, între care: `8.8.8.8`, `10.0.0.0/8`, `192.168.50.0/24` din afara hotspot-ului, SSID-ul locului (nu RSH-…), lipsa confirmării, IPv6, `localhost`, `127.0.0.1`, `169.254.1.1`, `224.0.0.1`, `192.168.1.0/24` valid, `192.168.1.5` valid.
 

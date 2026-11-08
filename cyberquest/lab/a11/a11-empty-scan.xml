@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<!-- A11 SYNTHETIC FIXTURE, not a real Nmap capture: minimal valid result with zero hosts. -->
+<nmaprun scanner="nmap" args="nmap -sS -n 198.51.100.0/30" start="1700000400" version="7.98" xmloutputversion="1.05">
+  <runstats><finished time="1700000410" timestr="Tue Nov 14 22:20:10 2023"/><hosts up="0" down="0" total="0"/></runstats>
+</nmaprun>

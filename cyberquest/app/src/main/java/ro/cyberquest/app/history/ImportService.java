@@ -21,6 +21,9 @@ import ro.cyberquest.app.trace.TraceService;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.LinkedHashMap;
+import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeSet;
@@ -91,8 +94,31 @@ public class ImportService {
         finish(scanId, start, startDetail, xml, analysis);
     }
 
+    /**
+     * Un MAC complet (AA:BB:CC:DD:EE:FF sau AA-BB-CC-DD-EE-FF) devine AA:BB:CC:xx:xx:xx.
+     * Fara potrivire in interiorul unei adrese IPv6: inainte si dupa MAC nu are voie sa fie hex, ':' sau '-'.
+     */
+    private static final Pattern FULL_MAC = Pattern.compile(
+            "(?<![0-9A-Fa-f:-])([0-9A-Fa-f]{2})[:-]([0-9A-Fa-f]{2})[:-]([0-9A-Fa-f]{2})"
+                    + "[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}[:-][0-9A-Fa-f]{2}(?![0-9A-Fa-f:-])");
+
+    /**
+     * XML-ul pastrat pentru Scan Trace nu are voie sa contina MAC-uri complete ("nu stoca MAC complet nicaieri").
+     * Inlocuirea nu schimba numarul de linii, deci liniile din trace raman corecte.
+     */
+    static String maskMacs(String xml) {
+        Matcher m = FULL_MAC.matcher(xml);
+        StringBuilder out = new StringBuilder(xml.length());
+        while (m.find()) {
+            String masked = (m.group(1) + ":" + m.group(2) + ":" + m.group(3)).toUpperCase(Locale.ROOT) + ":xx:xx:xx";
+            m.appendReplacement(out, masked);
+        }
+        m.appendTail(out);
+        return out.toString();
+    }
+
     private void finish(long id, Instant start, Map<String, Object> startDetail, byte[] xml, Analysis analysis) {
-        String raw = new String(xml, StandardCharsets.UTF_8);
+        String raw = maskMacs(new String(xml, StandardCharsets.UTF_8));
         ScanData data = EvidenceLocator.withLines(analysis.data(), raw);
         try {
             scans.storeResult(id, data, raw); // statusul ramane "running" pana la final

@@ -21,12 +21,12 @@ vi.mock("../../components/common/ErrorState", () => ({ ErrorState: ({ error, onR
 const localized = { en: "Reported MQTT service", ro: "Serviciu MQTT raportat" };
 function fixture(): ScanResult {
   return {
-    scan_id: "actual-scan-17", status: "completed", error: null, isMock: false,
+    scan_id: "actual-scan-17", status: "completed", error: null,
     network: { name: "supplied network", subnet: "192.0.2.0/24", gatewayIp: "192.0.2.1" },
     meta: { scannedAt: "2026-11-08T00:00:00Z", durationSeconds: 1, scannerVersion: "supplied" },
     score: { value: 90, status: "attention" },
     devices: [{ id: "actual-device", name: "Actual broker", ipAddress: "192.0.2.41", category: "other", ports: [{ port: 8183, protocol: "tcp", service: "mosquitto" }] }],
-    findings: [{ id: "actual-finding", deviceId: "actual-device", code: "MQTT_EXPOSED", severity: "medium", port: 8183, protocol: "tcp", title: localized, description: localized, familyTitle: null, familyDescription: null, explanation: null, evidenceLine: "Actual supplied evidence", recommendation: null, familyRecommendation: null }],
+    findings: [{ id: "actual-finding", deviceId: "actual-device", code: "MQTT_EXPOSED", severity: "medium", port: 8183, protocol: "tcp", title: localized, description: localized, familyTitle: null, familyDescription: null, explanation: null, evidenceLine: "Actual supplied evidence", recommendation: null, familyRecommendation: null, steps: null }],
     deviceSummary: { total: 1, safe: 0, attention: 1, highRisk: 0 }, findingSummary: { total: 1, bySeverity: { medium: 1 } },
   };
 }
@@ -47,7 +47,7 @@ describe("Additive network page integration", () => {
     expect(within(story).getByText("medium")).toBeInTheDocument();
     expect(screen.getByLabelText("Supplied score")).toBeInTheDocument();
   });
-  it("labels existing host mock data as demo instead of presenting it as a real scan", () => { harness.state.scan = { ...fixture(), isMock: true }; mount(); expect(screen.getByText(/DEMO MODE/)).toBeInTheDocument(); });
+  it("retains compatibility with explicitly supplied legacy demo metadata", () => { const legacyDemo = { ...fixture(), isMock: true }; harness.state.scan = legacyDemo; mount(); expect(screen.getByText(/DEMO MODE/)).toBeInTheDocument(); });
   it("inherits the host Romanian language and Enterprise presentation default", () => { harness.state.scan = fixture(); harness.preferences = { language: "ro", mode: "enterprise" }; const { container } = mount(); expect(container.querySelector(".cq-topology")).toHaveAttribute("lang", "ro"); fireEvent.click(screen.getByRole("tab", { name: "Remediere" })); expect(container.querySelector(".sht-remediation")).toHaveAttribute("data-audience", "advanced"); expect(container.querySelector(".cq-topology")).toHaveAttribute("data-audience", "beginner"); });
   it("uses the host loader while the selected scan is loading", () => { harness.state.isLoading = true; mount(); expect(screen.getByRole("status")).toHaveAttribute("aria-busy", "true"); expect(screen.queryByRole("button", { name: /^Actual/ })).not.toBeInTheDocument(); });
   it("shows scan errors and allows retry without inventing successful scan data", () => { harness.state.error = new Error("Synthetic load failure"); mount(); expect(screen.getByRole("alert")).toBeInTheDocument(); fireEvent.click(screen.getByRole("button", { name: /try again|retry/i })); expect(harness.state.retry).toHaveBeenCalledOnce(); expect(screen.getByRole("heading", { name: /No scan supplied/ })).toBeInTheDocument(); });
@@ -56,7 +56,7 @@ describe("Additive network page integration", () => {
 describe("Existing menu preservation", () => {
   it.each(["family", "enterprise"] as const)("adds exactly one translated entry in %s", mode => {
     const items = getNavItems(mode); expect(items.filter(item => item.path === "/network-map")).toHaveLength(1);
-    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/settings"] : ["/dashboard", "/scan", "/devices", "/findings", "/history", "/notifications", "/settings"];
+    const original = mode === "family" ? ["/dashboard", "/scan", "/devices", "/history", "/academy", "/senior", "/settings", "/management/agent"] : ["/dashboard", "/scan", "/devices", "/findings", "/history", "/notifications", "/settings", "/management/agent"];
     expect(items.filter(item => item.path !== "/network-map").map(item => item.path)).toEqual(original);
     expect(translate("ro", "nav.networkMap")).toBe("Harta rețelei"); expect(translate("en", "nav.networkMap")).toBe("Network Map");
   });

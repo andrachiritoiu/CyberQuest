@@ -75,7 +75,7 @@ public class EngineAdapter {
             devices.add(toView(d));
             for (Finding f : d.findings()) {
                 findings.add(new FindingView(d.ip(), f.port(), f.protocol(), f.code(), f.severity(),
-                        f.points(), f.evidenceId(), null, f.evidence()));
+                        f.points(), f.evidenceId(), null, limit(f.evidence())));
             }
         }
 
@@ -103,12 +103,32 @@ public class EngineAdapter {
         }
     }
 
+    /** Lungimea maxima a unui text din fisier (hostname, banner, titlu, dovada) salvat si afisat. */
+    public static final int MAX_TEXT_LENGTH = 1024;
+
+    /**
+     * Textul din fisier este nesigur si poate fi oricat de lung (pana la limita de 10 MB a fisierului).
+     * Se taie DUPA ce motorul a aplicat regulile, deci findings si scorul nu depind de limita.
+     * IP-ul si ID-ul dovezii raman neschimbate: sunt chei folosite la comparatii.
+     */
+    static String limit(String s) {
+        if (s == null || s.length() <= MAX_TEXT_LENGTH) {
+            return s;
+        }
+        int end = MAX_TEXT_LENGTH - 1;
+        if (Character.isHighSurrogate(s.charAt(end - 1))) {
+            end--; // nu taiem un caracter Unicode in doua
+        }
+        return s.substring(0, end) + "…";
+    }
+
     private static DeviceView toView(Device d) {
         List<PortView> ports = new ArrayList<>(d.ports().size());
         for (Port p : d.ports()) {
-            ports.add(new PortView(p.port(), p.protocol(), p.state(), p.service(), p.product(), p.serviceVersion(),
-                    p.httpTitle(), p.serviceTunnel()));
+            ports.add(new PortView(p.port(), limit(p.protocol()), limit(p.state()), limit(p.service()),
+                    limit(p.product()), limit(p.serviceVersion()), limit(p.httpTitle()), limit(p.serviceTunnel())));
         }
-        return new DeviceView(d.ip(), d.macMasked(), d.vendor(), d.hostname(), d.deviceType(), ports);
+        return new DeviceView(d.ip(), d.macMasked(), limit(d.vendor()), limit(d.hostname()), limit(d.deviceType()),
+                ports);
     }
 }

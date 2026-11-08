@@ -1,5 +1,7 @@
 export const en = {
   "app.name": "CyberQuest",
+  "nav.management": "Management",
+  "nav.connectAgent": "Connect Agent",
   "app.tagline": "Secure networks, simply explained.",
 
   "nav.section": "Workspace",
@@ -17,6 +19,8 @@ export const en = {
   "header.menu": "Open navigation",
   "header.mode": "Interface mode",
   "header.language": "Language",
+  "header.signOut": "Sign out",
+  "header.signOutError": "Sign out failed. Please try again.",
   "header.familySpace": "Family workspace",
   "header.enterpriseSpace": "Security operations",
 
@@ -384,9 +388,10 @@ export const en = {
     "Ready for a cybersecurity adventure? Learn to spot tricks, build strong passwords, and keep your family safe online.",
   "academy.demoBadge": "Demo preview",
   "academy.demoProgressNote":
-    "Demo progress is illustrative and is not saved yet.",
+    "XP is saved only in this browser and is not sent to the backend.",
   "academy.level": "Level {level}",
-  "academy.xp": "40 / 100 XP",
+  "academy.xp": "{xp} XP",
+  "academy.progressLabel": "Learning progress",
   "academy.exploreGames": "Explore mini-games",
   "academy.backToFamily": "Family dashboard",
   "academy.tipLabel": "CyberBot's tip",
@@ -405,15 +410,14 @@ export const en = {
   "academy.game.danger.description":
     "Find risky links, websites and online situations.",
   "academy.mission": "Mission {number}",
-  "academy.missionXP": "+{xp} XP",
-  "academy.gamesTitle": "Available mini-games",
+  "academy.gamesTitle": "Mini-game previews",
   "academy.gamesSubtitle":
     "Three adventures are being prepared for you.",
   "academy.preview": "Preview",
   "academy.comingSoon": "Coming soon",
   "academy.achievementsTitle": "Achievement badges",
   "academy.achievementsSubtitle":
-    "Locked until the mini-games launch.",
+    "Earned from learning activities you actually completed.",
   "academy.badge.firstSteps": "First Steps",
   "academy.badge.phishingPro": "Phishing Pro",
   "academy.badge.passwordMaster": "Password Master",
@@ -421,7 +425,7 @@ export const en = {
   "academy.locked": "Locked",
   "academy.completedTitle": "Completed lessons",
   "academy.completedEmpty":
-    "No lessons completed yet. The mini-games are coming soon.",
+    "No lessons completed yet. Start a learning mission in one of the zones.",
   "academy.preview.comingSoonTitle": "This mini-game is coming soon",
   "academy.preview.comingSoonBody":
     "The Academy layout, missions and navigation are ready. Full gameplay will arrive in a dedicated story.",
@@ -588,4 +592,573 @@ export const en = {
     "The scan of {network} did not complete.",
   "notifications.typeCompleted": "Completed",
   "notifications.typeFailed": "Failed",
+
+  "family.dashboard.eyebrow": "Family space",
+  "family.dashboard.title": "Your home network at a glance",
+  "family.dashboard.subtitle": "A simple view of what the last scan found.",
+  "family.dashboard.greeting": "Hi! Let's keep your home safe.",
+  "family.dashboard.scoreKicker": "Network safety score",
+  "family.dashboard.scoreBody":
+    "This score comes from the last network scan. Learning missions never change it.",
+  "family.dashboard.safeQuestion": "Is my home network safe?",
+  "family.dashboard.deviceQuestion": "Which device needs attention?",
+  "family.dashboard.actionQuestion": "What should I do next?",
+  "family.dashboard.attentionTitle": "Devices to look at",
+  "family.dashboard.attentionBody":
+    "These devices have findings from the last scan.",
+  "family.dashboard.attentionEmpty":
+    "No devices need attention in this scan.",
+  "family.dashboard.findingCountOne": "1 finding",
+  "family.dashboard.findingCountOther": "{count} findings",
+  "family.dashboard.viewDevice": "View device",
+  "family.dashboard.nextStepTitle": "Recommended next step",
+  "family.dashboard.nextStepEmpty":
+    "The last scan did not return a recommended action.",
+  "family.dashboard.startMission": "Start a learning mission",
+  "family.dashboard.devicesTitle": "Your devices",
+  "family.dashboard.devicesBody":
+    "The last scan found {count} devices.",
+  "family.dashboard.devicesRisk":
+    "{count} marked as needing attention by the scan.",
+  "family.dashboard.devicesRiskUnavailable":
+    "This scan did not classify device risk.",
+  "family.dashboard.zonesTitle": "Adventure zones",
+  "family.dashboard.zonesBody":
+    "Learn how to protect your home, one mission at a time.",
+  "family.dashboard.viewZones": "Explore all zones",
+  "family.dashboard.missionsTitle": "Learning missions from this scan",
+  "family.dashboard.missionsBody":
+    "These missions use real findings from the last scan. They explain what it means and what the scan recommends.",
+  "family.dashboard.missionsEmpty":
+    "The last scan did not return security findings. The zones are still open for practice.",
+  "family.dashboard.viewAllMissions": "See all missions",
+  "family.dashboard.alertsTitle": "Important alerts",
+  "family.dashboard.alertsEmpty": "No important alerts right now.",
+  "family.dashboard.viewAlerts": "Open notification center",
+  "family.dashboard.academyTitle": "Kids Academy",
+  "family.dashboard.academyBody":
+    "Explore three learning worlds with CyberBot.",
+  "family.dashboard.academyOpen": "Open Academy",
+  "family.dashboard.seniorTitle": "Simple view",
+  "family.dashboard.seniorBody":
+    "Larger text, fewer steps, and clear guidance.",
+  "family.dashboard.seniorOpen": "Open Senior Mode",
+  "family.dashboard.progressTitle": "Learning progress",
+  "family.dashboard.progressBody":
+    "XP shows learning only. It is separate from the network safety score.",
+  "family.dashboard.xpTotal": "{xp} XP",
+  "family.dashboard.completedCountOne": "1 mission completed",
+  "family.dashboard.completedCountOther": "{count} missions completed",
+  "family.dashboard.progressNote":
+    "Progress is stored in this browser and is not sent to the backend.",
+  "family.dashboard.refresh": "Refresh",
+  "family.dashboard.scanInfo": "Scan from {time}",
+  "family.dashboard.findingSeverity": "Severity",
+
+  "zones.routerCastle.title": "Router Castle",
+  "zones.routerCastle.subtitle": "Guard the gateway to your home network.",
+  "zones.routerCastle.topicRouter": "Router security",
+  "zones.routerCastle.topicWifi": "Wi-Fi passwords",
+  "zones.routerCastle.topicFirmware": "Firmware updates",
+  "zones.routerCastle.topicConfiguration": "Network configuration",
+  "zones.laptopLab.title": "Laptop Lab",
+  "zones.laptopLab.subtitle": "Keep computers safe and up to date.",
+  "zones.laptopLab.topicUpdates": "Software updates",
+  "zones.laptopLab.topicServices": "Exposed services",
+  "zones.laptopLab.topicConfiguration": "Unsafe configurations",
+  "zones.laptopLab.topicProtection": "Basic device protection",
+  "zones.smartHomeIsland.title": "Smart Home Island",
+  "zones.smartHomeIsland.subtitle":
+    "Look after cameras, TVs and other smart devices.",
+  "zones.smartHomeIsland.topicCameras": "Smart cameras",
+  "zones.smartHomeIsland.topicTvs": "Smart TVs",
+  "zones.smartHomeIsland.topicIot": "IoT security",
+  "zones.smartHomeIsland.topicConfiguration": "Device configuration",
+  "zones.open": "Explore zone",
+  "zones.backToAcademy": "Back to Academy",
+  "zones.backToDashboard": "Back to Family Dashboard",
+  "zones.missionsTitle": "Missions in this zone",
+  "zones.missionsBody": "Missions are based on findings from {scan}.",
+  "zones.emptyTitle": "No missions here yet",
+  "zones.emptyBody":
+    "The last scan did not find anything in this zone. You can still read the topics and come back after a new scan.",
+  "zones.missionCountOne": "1 mission",
+  "zones.missionCountOther": "{count} missions",
+  "zones.loading": "Loading missions…",
+  "zones.errorTitle": "We couldn't load the missions",
+  "zones.errorBody":
+    "The scan data could not be loaded. Please try again.",
+  "zones.retry": "Try again",
+  "zones.genericTitle": "Other practice missions",
+  "zones.genericBody":
+    "These findings could not be matched to a zone safely, so they use a general learning mission.",
+  "zones.completedNote": "Completed missions stay completed in this browser.",
+
+  "mission.eyebrow": "Learning mission",
+  "mission.learningOnly": "Learning only",
+  "mission.backToZone": "Back to zone",
+  "mission.backToDashboard": "Back to dashboard",
+  "mission.titleFallback": "Security mission",
+  "mission.findingTitle": "What the scan found",
+  "mission.explanationTitle": "What this means",
+  "mission.recommendationTitle": "What the scan recommends",
+  "mission.noRecommendation":
+    "The scan did not return a recommendation for this finding.",
+  "mission.stepsTitle": "Educational steps",
+  "mission.stepsBackendNote":
+    "These steps come from CyberQuest's finding guidance.",
+  "mission.stepsFallbackNote":
+    "The backend did not provide step-by-step guidance for this finding. These learning steps use the scan's recommendation and do not add technical fixes.",
+  "mission.genericStepUnderstand":
+    "Read the explanation with an adult and make sure you understand it.",
+  "mission.genericStepRecommendation":
+    "Follow this recommendation with an adult: {recommendation}",
+  "mission.genericStepVerify":
+    "Run a new scan later to check whether the finding is gone.",
+  "mission.start": "Start mission",
+  "mission.startTitle": "Ready to learn?",
+  "mission.startBody":
+    "You will read the steps and mark them as you go. Completing this mission records learning only.",
+  "mission.stepCheckbox": "I read and understood this step",
+  "mission.stepProgress": "{done} of {total} steps marked",
+  "mission.complete": "Complete mission",
+  "mission.completedTitle": "Mission completed",
+  "mission.completedBody":
+    "You finished the learning steps. Your network safety score did not change, and the finding stays in the scan until a new scan verifies it.",
+  "mission.xpEarned": "+{xp} XP earned",
+  "mission.xpAlready":
+    "This mission was already completed, so no extra XP is awarded.",
+  "mission.practiceNoXp":
+    "Practice mission — no XP for this finding.",
+  "mission.severity": "Severity",
+  "mission.device": "Device",
+  "mission.zone": "Zone",
+  "mission.genericZone": "General mission",
+  "mission.scan": "Scan",
+  "mission.completedBadge": "Completed",
+  "mission.notStartedBadge": "Not started",
+  "mission.notFoundTitle": "Mission not found",
+  "mission.notFoundBody":
+    "This mission is not in the selected scan. It may have been replaced by a newer scan.",
+  "mission.incompleteScan":
+    "This scan is not complete yet, so missions are not available.",
+  "mission.scoreNote": "Missions never change the security score.",
+  "mission.learningNote":
+    "This mission records learning only. It does not fix the finding or change the security score.",
+  "mission.stepsAria": "Learning steps",
+  "mission.completionProgress": "Mission completion progress",
+  "mission.cardStart": "Open mission",
+  "mission.cardReview": "Review mission",
+  "mission.cardXp": "+{xp} XP",
+  "mission.cardPractice": "Practice",
+  "mission.cardNoDevice": "Device not provided",
+
+  "academy.zonesTitle": "Choose your adventure",
+  "academy.zonesSubtitle":
+    "Three worlds, each with missions from your latest scan.",
+  "academy.zonesBody":
+    "Missions connect to real findings. Finishing one records learning — it does not fix the device or change the score.",
+  "academy.xpLabel": "Learning XP",
+  "academy.xpEarned": "{xp} XP earned in this browser",
+  "academy.missionsAvailable": "{count} missions from the last scan",
+  "academy.openZone": "Enter zone",
+  "academy.noScanTitle": "No scan yet",
+  "academy.noScanBody":
+    "Run a scan to unlock missions in the adventure zones.",
+  "academy.companyMission": "General mission",
+  "academy.missionDone": "Completed",
+  "academy.missionTodo": "Not started",
+  "academy.localProgressNote":
+    "XP is saved only in this browser. It is separate from the network safety score.",
+  "academy.zonesEmpty": "No missions yet",
+  "academy.completedMissionsOne": "1 mission completed",
+  "academy.completedMissionsOther": "{count} missions completed",
+  "academy.welcomeGreeting":
+    "Welcome back, explorer! Pick a zone, finish a mission and watch your learning level grow.",
+  "academy.levelLabel": "Level {level}",
+  "academy.xpTotal": "{xp} XP total",
+  "academy.progressToNext": "{current} / {required} XP to Level {next}",
+  "academy.levelRule": "Every 100 XP raises your learning level.",
+  "academy.continueLearning": "Continue learning",
+  "academy.chooseMission": "Choose a mission",
+  "academy.playGame": "Play",
+  "academy.continueGame": "Continue",
+  "academy.xpReward": "+{xp} XP",
+  "academy.gamesNote":
+    "Only finished games can be played. Games marked Coming Soon open a preview and do not award XP yet.",
+  "academy.achievementUnlocked": "Unlocked",
+  "academy.achievementLocked": "Locked",
+  "academy.achievementProgress": "{current} / {target}",
+  "academy.progressTitle": "Your progress",
+  "academy.activitiesCompletedOne": "1 learning activity completed",
+  "academy.activitiesCompletedOther":
+    "{count} learning activities completed",
+  "academy.lastCompleted": "Last completed: {time}",
+  "academy.noCompletedYet":
+    "Complete a mission in any zone to start your progress.",
+  "academy.noPersonalData":
+    "No account is needed. No name or personal details are collected.",
+
+  "achievements.firstMission.title": "First Mission",
+  "achievements.firstMission.description":
+    "Complete your first learning mission.",
+  "achievements.threeActivities.title": "Three Adventures",
+  "achievements.threeActivities.description":
+    "Complete three learning activities.",
+  "achievements.zoneExplorer.title": "Zone Explorer",
+  "achievements.zoneExplorer.description":
+    "Complete a mission in Router Castle, Laptop Lab and Smart Home Island.",
+  "achievements.firstQuiz.title": "Quiz Rookie",
+  "achievements.firstQuiz.description":
+    "Finish a quiz when quizzes become available.",
+
+  "mission.cyberBotIntro":
+    "Hi! I'll guide you. Read each step with an adult and tick it when you understand it.",
+  "mission.cyberBotPraise":
+    "Great work! You finished a learning mission. Your network score is unchanged — this is learning progress only.",
+  "mission.levelUpTitle": "New level!",
+  "mission.levelUpBody": "You reached Level {level}.",
+  "mission.newAchievementsTitle": "New achievements",
+
+  "academy.difficulty.beginner": "Beginner",
+  "achievements.firstGame.title": "First Case",
+  "achievements.firstGame.description":
+    "Finish a Kids Academy mini-game.",
+
+  "phishing.eyebrow": "Kids Academy game",
+  "phishing.title": "Phishing Detective",
+  "phishing.subtitle":
+    "Read fictional messages and decide: safe or suspicious?",
+  "phishing.backToAcademy": "Back to Kids Academy",
+  "phishing.intro.title": "Become a phishing detective",
+  "phishing.intro.body":
+    "Scammers use prizes, urgency and links to trick people. Read each message and look for clues before you choose.",
+  "phishing.intro.howTitle": "How to play",
+  "phishing.intro.how.1": "Read the sender, subject and message carefully.",
+  "phishing.intro.how.2": "Choose Safe or Suspicious.",
+  "phishing.intro.how.3": "Read the clues and learn from every answer.",
+  "phishing.intro.fiction":
+    "Every message, person and address in this game is fictional. Never enter real passwords or codes, and never open links from unexpected messages.",
+  "phishing.start": "Start game",
+  "phishing.replayNote":
+    "You already finished this game. Replays are for practice and do not award more XP.",
+  "phishing.round": "Message {current} of {total}",
+  "phishing.progressLabel": "Game progress",
+  "phishing.question": "Is this message safe or suspicious?",
+  "phishing.safe": "Safe",
+  "phishing.safeHint": "No warning signs",
+  "phishing.suspicious": "Suspicious",
+  "phishing.suspiciousHint": "Something looks wrong",
+  "phishing.format.sms": "SMS",
+  "phishing.format.chat": "Chat",
+  "phishing.format.email": "Email",
+  "phishing.from": "From",
+  "phishing.subject": "Subject",
+  "phishing.feedback.correctTitle": "Great detective work!",
+  "phishing.feedback.correctBody": "You spotted the warning signs.",
+  "phishing.feedback.incorrectTitle": "Not quite!",
+  "phishing.feedback.incorrectBody":
+    "This message is {answer}. Look at the clues below.",
+  "phishing.feedback.yourAnswer": "Your answer: {answer}",
+  "phishing.feedback.correctAnswer": "Correct answer: {answer}",
+  "phishing.feedback.cluesTitle": "Phishing clues",
+  "phishing.feedback.cyberBotCorrect":
+    "I saw that too! You checked the sender and the request before choosing.",
+  "phishing.feedback.cyberBotIncorrect":
+    "That was a tricky one. Let's look at the clues together.",
+  "phishing.next": "Next message",
+  "phishing.seeResults": "See results",
+  "phishing.exitNote": "Leaving before the end does not earn XP.",
+  "phishing.results.title": "Case closed!",
+  "phishing.results.subtitle":
+    "Here is how you did as a phishing detective.",
+  "phishing.results.correct": "Correct answers",
+  "phishing.results.score": "{correct} of {total}",
+  "phishing.results.accuracy": "Accuracy",
+  "phishing.results.xpEarned": "+{xp} XP earned",
+  "phishing.results.xpNone":
+    "No extra XP — this game was already completed.",
+  "phishing.results.perfect":
+    "Perfect score! You are a true phishing detective.",
+  "phishing.results.good":
+    "Nice work! You spotted most of the tricks.",
+  "phishing.results.practice":
+    "Every detective keeps learning. Read the clues and try again.",
+  "phishing.results.summaryTitle": "Detective tips",
+  "phishing.results.summaryBody":
+    "Check the sender, watch for urgency, be careful with links, and never share passwords or verification codes.",
+  "phishing.playAgain": "Play again",
+  "phishing.cyberBotResults":
+    "Great practice! Spotting these signs helps keep your family safer.",
+  "phishing.results.xpNote":
+    "XP is learning progress only and never changes your network security score.",
+
+  "achievements.passwordHero.title": "Password Hero",
+  "achievements.passwordHero.description":
+    "Finish the Password Hero mini-game.",
+
+  "password.eyebrow": "Kids Academy game",
+  "password.title": "Password Hero",
+  "password.subtitle":
+    "Choose the strongest option and learn how passphrases work.",
+  "password.backToAcademy": "Back to Kids Academy",
+  "password.intro.title": "Become a password hero",
+  "password.intro.body":
+    "CyberBot needs your help. Choose the strongest option in each challenge and learn how to build a long, unique passphrase.",
+  "password.intro.howTitle": "How to play",
+  "password.intro.how.1": "Read the options carefully.",
+  "password.intro.how.2": "Choose the strongest one.",
+  "password.intro.how.3": "Read the explanation after every answer.",
+  "password.intro.demoNote":
+    "These passwords and passphrases are fictional examples for the game. Never use them for a real account, never share a real password, and never type a real password into a game.",
+  "password.start": "Start game",
+  "password.replayNote":
+    "You already finished this game. Replays are for practice and do not award more XP.",
+  "password.challenge": "Challenge {current} of {total}",
+  "password.progressLabel": "Game progress",
+  "password.topicLabel": "Learning topic",
+  "password.feedback.correctTitle": "Great choice!",
+  "password.feedback.correctBody": "You spotted the stronger option.",
+  "password.feedback.incorrectTitle": "Good try!",
+  "password.feedback.incorrectBody":
+    "The strongest option is shown below. Let's see why.",
+  "password.feedback.strongest": "Strongest option",
+  "password.feedback.yourChoice": "Your choice: {choice}",
+  "password.feedback.cyberBotCorrect":
+    "Nice work! Long and unique is a strong start.",
+  "password.feedback.cyberBotIncorrect":
+    "No worries — every hero keeps learning. Let's look at the explanation.",
+  "password.next": "Next challenge",
+  "password.seeResults": "See results",
+  "password.exitNote": "Leaving before the end does not earn XP.",
+  "password.results.title": "Hero training complete!",
+  "password.results.subtitle":
+    "Here is how you did in Password Hero.",
+  "password.results.correct": "Correct answers",
+  "password.results.score": "{correct} of {total}",
+  "password.results.accuracy": "Accuracy",
+  "password.results.xpEarned": "+{xp} XP earned",
+  "password.results.xpNone":
+    "No extra XP — this game was already completed.",
+  "password.results.perfect":
+    "Perfect score! You are a password hero.",
+  "password.results.good":
+    "Great job! You recognized most of the stronger options.",
+  "password.results.practice":
+    "Every hero keeps practicing. Read the tips and try again.",
+  "password.results.summaryTitle": "Hero tips",
+  "password.results.summaryBody":
+    "Choose long, unique passphrases made of unrelated words. Avoid names, common words and simple patterns, and never reuse a password.",
+  "password.results.xpNote":
+    "XP is learning progress only and never changes your network security score.",
+  "password.playAgain": "Play again",
+  "password.cyberBotResults":
+    "Great training! A long, unique passphrase is a strong habit.",
+
+  "senior.home.title": "What would you like help with?",
+  "senior.home.subtitle": "Choose one of the three options below.",
+  "senior.home.action.message.title": "I received a suspicious message",
+  "senior.home.action.message.description":
+    "Check a suspicious message safely. It stays on this device.",
+  "senior.message.pageSubtitle":
+    "This tool is not ready yet. When it is available, it will explain how to check a message safely.",
+  "senior.home.action.network.title": "Is my network safe?",
+  "senior.home.action.network.description":
+    "See a simple summary of your home network.",
+  "senior.home.action.learn.title": "Learn how to stay safe online",
+  "senior.home.action.learn.description":
+    "Practice realistic scam situations at your own pace.",
+  "senior.page.backHome": "Back to Senior Home",
+  "senior.network.pageSubtitle":
+    "A simple look at your home network.",
+  "senior.network.simpleSafe": "Your network looks safe.",
+  "senior.network.simpleAttention":
+    "Your network needs a little attention.",
+  "senior.network.simpleCritical":
+    "Your network needs help soon.",
+  "senior.network.statusUnavailable":
+    "The scan did not give a safety rating.",
+  "senior.network.heading": "Your home network",
+  "senior.network.safetyScore":
+    "Safety score: {score} out of 100",
+  "senior.network.scanTime": "Last check: {time}",
+  "senior.network.devicesLabel": "Devices",
+  "senior.network.problemsLabel": "Problems found",
+  "senior.network.devicesFoundOne": "1 device found",
+  "senior.network.devicesFoundOther": "{count} devices found",
+  "senior.network.problemsFoundOne": "1 security problem found",
+  "senior.network.problemsFoundOther":
+    "{count} security problems found",
+  "senior.network.devicesAttentionOne":
+    "1 device may need a check.",
+  "senior.network.devicesAttentionOther":
+    "{count} devices may need a check.",
+  "senior.network.recommendedTitle": "What we recommend",
+  "senior.network.noAction":
+    "There is no specific problem to fix right now.",
+  "senior.network.seeWhatToDo": "See what I should do",
+  "senior.network.checkAgain": "Check my network again",
+  "senior.network.simpleNote":
+    "This summary uses your latest network check. It does not show technical addresses.",
+  "senior.network.runningTitle":
+    "Your network check is still running",
+  "senior.network.failedTitle":
+    "Your network check did not finish",
+  "senior.message.comingSoonTitle":
+    "The message checker is not available yet",
+  "senior.learn.title":
+    "Simple lessons for staying safe online",
+  "senior.learn.subtitle":
+    "Practice realistic situations and choose the safest response.",
+  "senior.learn.tip": "Tip {number}",
+  "senior.learn.moreComing": "More lessons are coming soon.",
+  "senior.guide.title": "Let's improve your network safety",
+  "senior.guide.problemTitle": "The problem",
+  "senior.guide.problemFallback": "A security problem",
+  "senior.guide.deviceType": "This is your {type}.",
+  "senior.guide.stepProgress": "Step {current} of {total}",
+  "senior.guide.progressLabel": "Guide progress",
+  "senior.guide.back": "Back",
+  "senior.guide.next": "Next step",
+  "senior.guide.finish": "Finish",
+  "senior.guide.exit": "Exit guide",
+  "senior.guide.sourceBackend":
+    "These steps come from CyberQuest's guidance for this problem.",
+  "senior.guide.sourceScan":
+    "The scan provided this recommendation. You may need help from someone who knows this device.",
+  "senior.guide.noSteps":
+    "The scan did not provide a step-by-step guide for this problem.",
+  "senior.guide.doneTitle":
+    "You have finished reading the recommended steps.",
+  "senior.guide.doneBody":
+    "Run another scan to check whether the problem is still present.",
+  "senior.guide.rescan": "Check my network again",
+  "senior.guide.backOverview": "Back to network overview",
+  "senior.guide.notFoundTitle": "We could not find that problem",
+  "senior.guide.notFoundBody":
+    "The problem is not in the selected scan. Return to the network summary and try again.",
+
+  "phishingCheck.subtitle":
+    "Paste a suspicious message below. It is checked on this device and is not sent anywhere.",
+  "phishingCheck.instructionsTitle": "How to check a message",
+  "phishingCheck.instructions":
+    "Paste the whole message, then choose Check message. Do not add your password or private details.",
+  "phishingCheck.label": "Message to check",
+  "phishingCheck.placeholder": "Paste the suspicious message here.",
+  "phishingCheck.counter": "{count} / {max} characters",
+  "phishingCheck.hint":
+    "The message is checked only in this browser. It is not sent, saved or logged.",
+  "phishingCheck.check": "Check message",
+  "phishingCheck.clear": "Clear message",
+  "phishingCheck.examplesTitle": "Examples you can try",
+  "phishingCheck.examplesNote":
+    "These messages are made up for practice. Do not use a real message.",
+  "phishingCheck.example.badge": "Example",
+  "phishingCheck.example.bank.label": "Bank message",
+  "phishingCheck.example.bank.text":
+    "URGENT: Your bank account will be blocked today. Verify your account now at bank-verify.example and confirm your password and the SMS code. Act now.",
+  "phishingCheck.example.parcel.label": "Parcel message",
+  "phishingCheck.example.parcel.text":
+    "Your parcel could not be delivered. Pay a 3 lei delivery fee within 2 hours at delivery-pay.example to receive it.",
+  "phishingCheck.example.prize.label": "Prize message",
+  "phishingCheck.example.prize.text":
+    "Congratulations! You have won a 500 lei gift card. Claim your prize now at prize.example/claim, pay a 10 lei fee and send your card number to receive it.",
+  "phishingCheck.error.empty": "Enter or paste a message to check.",
+  "phishingCheck.truncated":
+    "This message is very long. Only the first 5,000 characters were checked.",
+  "phishingCheck.privacy":
+    "The message stays on this device. It is not sent to a server, saved or logged.",
+  "phishingCheck.resultsHeading": "What we noticed",
+  "phishingCheck.count": "Warning signs found: {count}",
+  "phishingCheck.assessment.several": "Several warning signs detected",
+  "phishingCheck.assessment.some": "Some warning signs detected",
+  "phishingCheck.assessment.none": "No obvious warning signs detected",
+  "phishingCheck.disclaimer":
+    "No checker can guarantee that a message is safe. If anything feels wrong, check with the organization using a phone number or website you already know.",
+  "phishingCheck.findingsTitle": "Warning signs",
+  "phishingCheck.findingsEmpty":
+    "We did not find the warning signs this checker looks for. That does not mean the message is safe.",
+  "phishingCheck.evidenceLabel": "Text noticed",
+  "phishingCheck.linkNotOpened":
+    "Link-like text was found but not opened.",
+  "phishingCheck.recommendationsTitle": "What should you do?",
+  "phishingCheck.rec.doNotClick":
+    "Do not click links in this message.",
+  "phishingCheck.rec.doNotShare":
+    "Do not share passwords, PINs or verification codes.",
+  "phishingCheck.rec.doNotSendMoney":
+    "Do not send money or gift cards based only on this message.",
+  "phishingCheck.rec.slowDown":
+    "Slow down. Urgent messages are a common trick.",
+  "phishingCheck.rec.verifyOfficial":
+    "Check the request using the organization's official website or a phone number you already know.",
+  "phishingCheck.rec.askTrusted":
+    "Ask someone you trust for help if you are unsure.",
+  "phishingCheck.rec.noGuarantee":
+    "No checker can promise that a message is safe. If anything feels wrong, do not reply or click.",
+  "phishingCheck.rule.urgency.title":
+    "It asks you to act urgently",
+  "phishingCheck.rule.urgency.explanation":
+    "Scammers use short deadlines and fear to stop you thinking carefully.",
+  "phishingCheck.rule.sensitiveInfo.title":
+    "It asks for private information",
+  "phishingCheck.rule.sensitiveInfo.explanation":
+    "A real organization will not ask for your password, PIN or verification code by message.",
+  "phishingCheck.rule.links.title": "It contains a link",
+  "phishingCheck.rule.links.explanation":
+    "Links can lead to a fake website. We found link-like text but did not open it. A link alone does not prove a message is fake.",
+  "phishingCheck.rule.financial.title":
+    "It asks for money or payment",
+  "phishingCheck.rule.financial.explanation":
+    "Unexpected fees or money requests are common in scams.",
+  "phishingCheck.rule.reward.title": "It offers a surprising prize",
+  "phishingCheck.rule.reward.explanation":
+    "Unexpected prizes are often used to get money or private details.",
+
+  "antiScam.category.banking": "Banking",
+  "antiScam.category.parcel": "Parcel delivery",
+  "antiScam.category.prize": "Prize or lottery",
+  "antiScam.category.family": "Family impersonation",
+  "antiScam.introTitle": "Practice spotting a scam",
+  "antiScam.introBody":
+    "Read a short fictional situation, choose the safest response, and see practical advice.",
+  "antiScam.instructions1": "Take your time. Read the whole situation.",
+  "antiScam.instructions2": "Choose the response that feels safest.",
+  "antiScam.instructions3":
+    "Read the explanation and advice after each choice.",
+  "antiScam.fictionalNote":
+    "All situations, people and organizations here are fictional. Do not enter real personal details.",
+  "antiScam.start": "Start learning",
+  "antiScam.progress": "Scenario {current} of {total}",
+  "antiScam.progressLabel": "Learning progress",
+  "antiScam.situationLabel": "Situation",
+  "antiScam.answerHint": "Choose one response.",
+  "antiScam.feedback.correctTitle":
+    "That is the safest response.",
+  "antiScam.feedback.incorrectTitle":
+    "That choice could be risky.",
+  "antiScam.feedback.yourChoice": "You chose: {answer}",
+  "antiScam.feedback.correctChoice": "Safest response: {answer}",
+  "antiScam.explanationTitle": "Why this matters",
+  "antiScam.adviceTitle": "What to do",
+  "antiScam.next": "Next scenario",
+  "antiScam.seeRecap": "See recap",
+  "antiScam.recapTitle": "Practice complete",
+  "antiScam.recapSubtitle":
+    "You finished all the situations. These ideas can help, but no one can guarantee that every scam will be caught.",
+  "antiScam.recapCount":
+    "{correct} of {total} answers chose the safest response.",
+  "antiScam.principlesTitle": "Five ideas to remember",
+  "antiScam.principle1":
+    "Do not rush when someone demands immediate action.",
+  "antiScam.principle2":
+    "Never share passwords, PINs or verification codes.",
+  "antiScam.principle3":
+    "Do not send money based only on an unexpected message.",
+  "antiScam.principle4":
+    "Check requests through official or previously trusted contacts.",
+  "antiScam.principle5":
+    "Ask a trusted person for help if you are unsure.",
+  "antiScam.practiceAgain": "Practice again",
+  "antiScam.backHome": "Back to Senior Home",
 } as const;

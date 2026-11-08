@@ -6,7 +6,7 @@ Owner: C. Serverul ascultă doar pe `http://127.0.0.1:8080`. Toate câmpurile JS
 > oficiale și scorul lui B (`max(0, 100 − Σ puncte)`, același cod ca CLI-ul care scrie CSV-urile), salvate în SQLite.
 > `most_dangerous`, `first_fix_code` și `type` vin din B6 (motorul lui B); `network` este încă `null`.
 > Compare (C5), notificările (C6), trace (C7), preferințele și scanarea live (C8) sunt reale; nu mai e nimic mock.
-> Guardrail-ul folosește rețeaua **reală** a laptopului (Windows sau Linux). Doar raportul PDF (C9) lipsește.
+> Guardrail-ul folosește rețeaua **reală** a laptopului (Windows sau Linux). Raportul PDF (C9) este gata.
 >
 > **Pentru UI cu date complete:** porniți cu profilul `dev`. Dacă istoricul e gol, se încarcă două scanări
 > demonstrative (60 → 100, 3 findings rezolvate).
@@ -33,7 +33,7 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | HTTP | `error_code` | Când |
 |---|---|---|
 | 400 | `BAD_REQUEST` | JSON stricat, id nenumeric |
-| 400 | `FILE_REQUIRED` | import fără fișier |
+| 400 | `FILE_REQUIRED` | import sau analiză e-mail fără fișier |
 | 400 | `INVALID_TARGET`, `IPV6_NOT_SUPPORTED`, `TOO_LARGE`, `CONFIRM_REQUIRED` | guardrail: cerere greșită |
 | 400 | `SAME_SCAN`, `INVALID_CODE`, `INVALID_PREFERENCE` | validări |
 | 403 | `PUBLIC_IP`, `RESERVED_IP`, `OUT_OF_SCOPE`, `NOT_TEAM_HOTSPOT` | guardrail: țintă nepermisă |
@@ -43,10 +43,12 @@ Toate erorile, inclusiv 404 și refuzurile de securitate:
 | 409 | `SCAN_IN_PROGRESS` | o scanare live rulează deja |
 | 409 | `SCAN_NOT_COMPLETE` | compare pe o scanare `running` sau `failed` |
 | 413 | `FILE_TOO_LARGE` | fișier > 10 MB |
+| 413 | `EML_TOO_LARGE` | e-mail (.eml) > 1 MB |
 | 415 | `UNSUPPORTED_MEDIA_TYPE` | |
 | 422 | `PARSE_ERROR` | fișierul nu e nmap XML valid (ex. V7) |
+| 422 | `EML_EMPTY`, `EML_INVALID` | e-mail gol / fișierul nu este un e-mail (fără antete valide, binar, > 200 de antete) |
 | 500 | `INTERNAL_ERROR` | orice altceva, fără stack trace |
-| 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă (`/api/reports/{id}`, `/api/ask`) |
+| 501 | `NOT_IMPLEMENTED` | endpoint care nu e gata încă |
 
 Mesajele `message_ro` / `message_en` sunt gata de afișat utilizatorului.
 
@@ -94,6 +96,9 @@ Un /24 poate dura câteva minute (nmap TCP top 1000 + UDP pe 5 porturi, ~100 pac
 Verificările guardrail, în ordine (primul refuz câștigă): IPv4 literal (fără nume de gazdă) →
 nu e rezervată/publică → cel mult /24 → în subrețeaua activă și în allowlist → SSID exact `RSH-<nume echipă>`
 (`RSH-devspark`; altfel `403 NOT_TEAM_HOTSPOT`) → `confirm: true`.
+
+Allowlist: `cyberquest.scan.allowlist` (rețele IPv4 separate prin virgulă, ex. `192.168.1.0/25`). Gol (implicit) =
+doar subrețeaua activă. Poate doar restrânge zona permisă; o intrare invalidă oprește pornirea aplicației.
 
 ### `GET /api/scans`
 
@@ -233,7 +238,20 @@ Salvate în SQLite; rămân după repornire și după `DELETE /api/history`.
 
 Fără `confirm=true`: `400 CONFIRM_REQUIRED`.
 
-### `GET /api/reports/{id}` → `501 NOT_IMPLEMENTED` (C9)
+### `GET /api/reports/{id}[?lang=ro|en]` → PDF (C9)
+
+Raportul Enterprise local (OpenPDF, fără serviciu extern), descărcat ca fișier
+`cyberquest-scan-{id}-{lang}.pdf`. Fără `lang` se folosește limba din preferințe. Pentru UI: un link/buton
+de descărcare către acest URL (nu e JSON).
+
+- Conținutul vine din `content/report.json` (E8): cele **6 secțiuni în ordine fixă**, într-o singură limbă,
+  plus **avertismentul NIS2 obligatoriu**, într-o casetă vizibilă, mereu prezent.
+- Date doar din scanarea selectată: valorile lipsă apar ca „nu se poate determina” sau „—”, niciodată
+  inventate; un scor `0` rămâne `0`. Findings, severități, puncte și prioritatea sunt exact cele salvate.
+- Scanare `running`/`failed`: raportul se generează totuși, cu toate secțiunile în starea „gol”, fără scor,
+  și cu avertismentul.
+- Textul din fișierul nmap (servicii, dovezi) e scris doar ca text; fontul DejaVuSans e inclus (diacritice).
+- Erori: `404 NOT_FOUND`, `400 INVALID_LANGUAGE`.
 
 ### `POST /api/ask` (E6)
 
@@ -245,6 +263,65 @@ Returns `answer`, `grounded`, `evidence`, `scan_id`.
 Requires the existing confirmation header plus a trusted authenticated Principal
 and scan ownership authorization. Without C's authentication/ACL integration,
 requests fail closed with 401 or 503; localhost access is not authorization.
+
+### `POST /api/eml/analyze` (C12, P3 – bonus)
+
+Analiza locală a unui e-mail salvat (`.eml`) cu motorul B11 (`engine`, pachetul `ro.cyberquest.engine.eml`).
+`multipart/form-data`, câmpul `file`, cu antetul `X-CyberQuest-Confirm: 1` (ca orice `POST`). Răspuns `200`.
+
+**Rezultatul este un set de indicii, nu un verdict.** Nu există câmp „este phishing” și nici scor de risc.
+Funcția nu atinge scanările, scorul rețelei, notificările sau CSV-urile.
+
+```json
+{
+  "clues": [
+    { "code": "ATTACHMENT_RISKY_TYPE", "strength": "high", "evidence": "factura.pdf.exe",
+      "explanation_ro": "Atașamentul are un tip de fișier care poate rula cod …", "explanation_en": "The attachment …" },
+    { "code": "LINK_DISPLAY_MISMATCH", "strength": "high",
+      "evidence": "example-bank[.]test → login[.]example[.]invalid", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "FROM_REPLYTO_MISMATCH", "strength": "medium",
+      "evidence": "From: example-bank[.]test; Reply-To: example[.]invalid", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "PRESSURE_LANGUAGE", "strength": "medium", "evidence": "contul tău va fi blocat",
+      "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "SPF_FAIL", "strength": "medium", "evidence": "spf=fail", "explanation_ro": "…", "explanation_en": "…" },
+    { "code": "LINK_NON_HTTPS", "strength": "low", "evidence": "hxxp://192[.]0[.]2[.]15",
+      "explanation_ro": "…", "explanation_en": "…" }
+  ],
+  "headers": { "from": "s***@example-bank.test", "reply_to": "r***@example.invalid",
+               "return_path": "b***@bulk.example.net", "subject": "Urgent: contul tău va fi blocat",
+               "date": "Mon, 2 Nov 2026 10:00:00 +0000", "received_hops": 1 },
+  "links": [ { "display_domain": "example-bank[.]test", "target_domain_defanged": "login[.]example[.]invalid", "mismatch": true },
+             { "display_domain": null, "target_domain_defanged": "192[.]0[.]2[.]15", "mismatch": false } ],
+  "attachments": [ { "filename_sanitized": "factura.pdf.exe", "declared_type": "application/octet-stream", "size": 17 } ],
+  "authentication": { "spf": "fail", "dkim": "none", "dmarc": "fail" },
+  "limitations": [
+    { "ro": "Rezultatul este un set de indicii, nu un verdict: …", "en": "The result is a set of clues, not a verdict: …" },
+    { "ro": "Antetele unui e-mail … pot fi falsificate …", "en": "E-mail headers … can be forged …" },
+    { "ro": "Nu s-a deschis niciun link, … și nu s-a analizat conținutul atașamentelor.", "en": "No link was opened, …" },
+    { "ro": "Lipsa unui indiciu nu înseamnă că mesajul este sigur.", "en": "The absence of a clue does not mean the message is safe." }
+  ]
+}
+```
+
+- `clues`: ordonate după `strength` (`high` → `medium` → `low`), apoi `code`, apoi `evidence`. Coduri:
+  `FROM_REPLYTO_MISMATCH`, `FROM_RETURNPATH_MISMATCH`, `SPF_FAIL`, `DKIM_FAIL`, `DMARC_FAIL` (doar dacă antetul
+  spune explicit `fail`), `LINK_DISPLAY_MISMATCH`, `LINK_IP_ADDRESS`, `LINK_SHORTENER`, `LINK_NON_HTTPS`,
+  `PRESSURE_LANGUAGE` (evidența este expresia din lista fixă, nu textul mesajului), `ATTACHMENT_RISKY_TYPE`,
+  `NO_AUTH_INFO` (informativ). Cel mult 10 indicii de același tip.
+- `authentication.*`: `pass` | `fail` | `softfail` | `neutral` | `none` | `error` | `unknown` |
+  `signed_unverified` (există `DKIM-Signature`, dar fără rezultat) | `not_available` (mesajul nu are informații).
+  Sunt valorile scrise de serverele de e-mail în antete; aplicația nu verifică nimic (nu face DNS).
+- `limitations`: mereu cele 4 de mai sus, plus, la nevoie: prea multe părți MIME (> 50), multipart imbricat
+  pe mai mult de 5 niveluri, prea multe linkuri (> 100), prea multe antete într-o parte, text nedecodabil,
+  semnătură DKIM neverificată.
+- Fără corpul mesajului, fără URL-uri complete (doar domenii „defanged”, `[.]`; în `subject`, un URL devine
+  `hxxps://domeniu[.]tld`), fără adrese complete (`a***@domeniu`). Linkurile nu se deschid. Atașamentele nu se
+  decodează și nu se salvează: doar nume curățat, tip declarat și `size` (aproximativ, în octeți, calculat fără decodare).
+- Tot textul (subiect, nume de fișier, evidențe) este **nesigur**: se afișează doar ca text.
+- `display_domain` este `null` când textul linkului nu arată un domeniu („Click aici”) sau linkul vine din text simplu.
+- Erori: `413 EML_TOO_LARGE` (> 1 MB), `422 EML_EMPTY`, `422 EML_INVALID`, `400 FILE_REQUIRED`.
+- Audit: fiecare analiză reușită scrie un rând în `eml_audit_events` (pasul `EML_ANALYZED`, `ts`, detalii
+  `{size_bytes, sha256, clues}`). E-mailul și adresele nu se salvează. `DELETE /api/history` golește și această tabelă.
 
 ## Pornire
 
@@ -259,6 +336,8 @@ java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar --spring.profiles.acti
 Verificare offline a guardrail-ului (verificarea live nr. 4):
 
 ```bash
-java -cp engine/target/classes ro.cyberquest.engine.guard.GuardCheckCommand 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
+java -cp engine/target/classes com.cyberquest.engine.CyberQuestCli guard-check 8.8.8.8 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
+java -cp engine/target/classes com.cyberquest.engine.CyberQuestCli guard-check 10.0.0.0/24 --subnet 192.168.1.0/24 --ssid RSH-devspark --confirm
 # --team <nume> schimbă echipa (implicit devspark: hotspot-ul acceptat este RSH-devspark)
+# Coduri de ieșire: 0 = permis, 2 = refuzat, 1 = utilizare greșită. Pe Windows: java "-Dfile.encoding=UTF-8" ...
 ```

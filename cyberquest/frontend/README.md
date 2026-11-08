@@ -6,26 +6,31 @@ existing dashboard, scans, devices, history, academy, and senior pages. The old
 
 ## Run
 
-Use Node 22.12+ and a compatible npm (10+). From `cyberquest/`:
+Use JDK 21, Node 22.12+ and a compatible npm (10+). From `cyberquest/`:
 
 ```bash
 ./mvnw -pl app -am package -DskipTests
 java -Dfile.encoding=UTF-8 -jar app/target/cyberquest.jar \
-  --server.port=8081 \
   --cyberquest.security.extra-origins=http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174,http://localhost:5174
 ```
+
+The backend listens on its default port 8080. Alternatively use
+`--spring.profiles.active=dev`, which also allows the Vite origins. If the
+backend must run on another port, keep the dev proxy in sync:
+`CYBERQUEST_BACKEND_URL=http://127.0.0.1:8081 npm run dev` (PowerShell:
+`$env:CYBERQUEST_BACKEND_URL="http://127.0.0.1:8081"; npm run dev`).
 
 In another terminal:
 
 ```bash
 cd cyberquest/frontend
 npm install --legacy-peer-deps
-VITE_USE_MOCKS=false npm run dev
+npm run dev
 ```
 
 `--legacy-peer-deps` works around the npm peer graph failure encountered with this
 dependency set. Build and interaction tests were run after installation. Vite uses
-http://127.0.0.1:5174 and proxies `/api` to backend port 8081. The original prototype
+http://127.0.0.1:5174 and proxies `/api` to backend port 8080. The original prototype
 can continue on 5173 without a port collision. Keep the same hostname for cookies.
 
 Local session paths:
@@ -40,10 +45,10 @@ expired sessions do not produce fake logins. Passwords/tokens are never written 
 browser storage. Shared authentication components are under `src/auth/`; auth CSS
 is scoped to `.cq-auth` to preserve the existing dashboard styles and themes.
 
-With `VITE_USE_MOCKS=false` the dashboard uses actual backend scan data. An empty
-history is expected until XML is imported or a real authorized scan runs. For
-production, build with `VITE_USE_MOCKS=false npm run build`; serve built files via
-the backend as described by the team's existing packaging workflow.
+The dashboard uses actual backend scan data; no bundled mock scans remain. An
+empty history is expected until XML is imported or a real authorized scan runs.
+For production, build with `npm run build` and serve the built files via the
+backend as described by the team's existing packaging workflow.
 
 ## Verify
 
