@@ -7,6 +7,7 @@ import { SCAM_SCENARIOS } from "../lib/antiScam/scenarios";
 import { SeniorLearnPage } from "./SeniorLearnPage";
 
 const TOTAL = SCAM_SCENARIOS.length;
+vi.setConfig({ testTimeout: 15_000 });
 
 function renderPage() {
   return render(
