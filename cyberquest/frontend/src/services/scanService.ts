@@ -11,6 +11,9 @@ import type {
   ScanResult,
   ScanStatus,
   ScanSummary,
+  ScanTrace,
+  ScanTraceFinding,
+  ScanTraceStep,
   SecurityFinding,
   SecurityScore,
 } from "../types";
@@ -112,6 +115,31 @@ interface ApiLiveScanAccepted {
   target: string;
 }
 
+interface ApiTraceStep {
+  step?: string | null;
+  ts?: string | null;
+  detail?: Record<string, unknown> | null;
+}
+
+interface ApiTraceFinding {
+  evidence_id?: string | null;
+  code?: string | null;
+  ip?: string | null;
+  port?: number | null;
+  protocol?: string | null;
+  evidence_line?: number | null;
+  xml_excerpt?: string | null;
+  evidence?: string | null;
+}
+
+interface ApiScanTrace {
+  scan_id?: number | null;
+  status?: string | null;
+  file?: string | null;
+  steps?: ApiTraceStep[] | null;
+  findings?: ApiTraceFinding[] | null;
+}
+
 export interface NetworkInfoResult {
   interfaceName: string | null;
   localIp: string | null;
@@ -188,8 +216,13 @@ function normalizeFinding(
     description: normalizeLocalized(raw.description) ?? { en: "", ro: "" },
     familyDescription: normalizeLocalized(raw.familyDescription),
     explanation: normalizeLocalized(raw.explanation),
+    evidence:
+      typeof raw.evidence === "string" && raw.evidence.length > 0
+        ? raw.evidence
+        : null,
     evidenceLine:
-      typeof raw.evidenceLine === "string" && raw.evidenceLine.length > 0
+      typeof raw.evidenceLine === "number" &&
+      Number.isFinite(raw.evidenceLine)
         ? raw.evidenceLine
         : null,
     recommendation: normalizeLocalized(raw.recommendation),
@@ -445,7 +478,11 @@ async function adaptApiScan(record: ApiScanRecord): Promise<ScanResult> {
       description: copy?.description ?? { ro: "", en: "" },
       familyDescription: copy?.description ?? null,
       explanation: copy?.description ?? null,
-      evidenceLine: finding.evidence ?? null,
+      evidence: finding.evidence ?? null,
+      evidenceLine:
+        typeof finding.evidence_line === "number"
+          ? finding.evidence_line
+          : null,
       recommendation: copy?.recommendation ?? null,
       familyRecommendation: copy?.recommendation ?? null,
       steps: copy?.steps ?? null,
@@ -456,6 +493,8 @@ async function adaptApiScan(record: ApiScanRecord): Promise<ScanResult> {
     scan_id: String(record.scan_id),
     status: mapApiStatus(record.status),
     error: record.error ?? null,
+    source: record.source ?? null,
+    file: record.file ?? null,
     network: {
       name: record.network || record.file || `scan-${record.scan_id}`,
       gatewayIp: "",
@@ -508,6 +547,64 @@ export async function fetchScanById(scanId: string): Promise<ScanResult> {
     `${SCAN_LIST_ENDPOINT}/${encodeURIComponent(scanId)}`,
   );
   return adaptApiScan(record);
+}
+
+function normalizeTraceStep(raw: ApiTraceStep): ScanTraceStep | null {
+  if (!raw || typeof raw.step !== "string" || !raw.step.trim()) {
+    return null;
+  }
+  return {
+    step: raw.step.trim(),
+    ts: typeof raw.ts === "string" ? raw.ts : null,
+    detail:
+      raw.detail && typeof raw.detail === "object" && !Array.isArray(raw.detail)
+        ? raw.detail
+        : {},
+  };
+}
+
+function normalizeTraceFinding(raw: ApiTraceFinding): ScanTraceFinding | null {
+  if (!raw || typeof raw.code !== "string" || !raw.code.trim()) {
+    return null;
+  }
+  return {
+    evidenceId:
+      typeof raw.evidence_id === "string" ? raw.evidence_id : null,
+    code: raw.code.trim(),
+    ip: typeof raw.ip === "string" ? raw.ip : "",
+    port: typeof raw.port === "number" ? raw.port : null,
+    protocol: typeof raw.protocol === "string" ? raw.protocol : null,
+    evidenceLine:
+      typeof raw.evidence_line === "number" ? raw.evidence_line : null,
+    xmlExcerpt:
+      typeof raw.xml_excerpt === "string" ? raw.xml_excerpt : null,
+    evidence: typeof raw.evidence === "string" ? raw.evidence : null,
+  };
+}
+
+/** Loads the backend scan trace (`GET /api/scans/{id}/trace`). */
+export async function fetchScanTrace(scanId: string): Promise<ScanTrace> {
+  const raw = await apiRequest<ApiScanTrace>(
+    `${SCAN_LIST_ENDPOINT}/${encodeURIComponent(scanId)}/trace`,
+  );
+  const steps = Array.isArray(raw?.steps)
+    ? raw.steps
+        .map(normalizeTraceStep)
+        .filter((step): step is ScanTraceStep => step !== null)
+    : [];
+  const findings = Array.isArray(raw?.findings)
+    ? raw.findings
+        .map(normalizeTraceFinding)
+        .filter((finding): finding is ScanTraceFinding => finding !== null)
+    : [];
+  return {
+    scanId:
+      typeof raw?.scan_id === "number" ? String(raw.scan_id) : scanId,
+    status: typeof raw?.status === "string" ? raw.status : "",
+    file: typeof raw?.file === "string" ? raw.file : null,
+    steps,
+    findings,
+  };
 }
 
 /** Latest scan for the dashboard; uses list+detail. */

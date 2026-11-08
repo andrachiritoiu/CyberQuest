@@ -60,6 +60,19 @@ export function statusTone(status: string): BadgeTone {
   }
 }
 
+export function scanStatusTone(status: string): BadgeTone {
+  switch (status.toLowerCase()) {
+    case "running":
+      return "info";
+    case "completed":
+      return "success";
+    case "failed":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
+
 export function severityTone(severity: string): BadgeTone {
   switch (severity.toLowerCase()) {
     case "critical":

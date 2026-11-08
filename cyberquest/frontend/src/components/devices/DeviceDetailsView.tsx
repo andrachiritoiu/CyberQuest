@@ -345,7 +345,7 @@ function DeviceFinding({
             {explanation || t("devices.noExplanation")}
           </p>
         </div>
-        {finding.evidenceLine ? (
+        {finding.evidence ? (
           <div className="rounded-xl border border-line/60 bg-night-800/40 p-3.5">
             <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-ink-500">
               {t(
@@ -353,8 +353,11 @@ function DeviceFinding({
                   ? "devices.evidenceFamily"
                   : "devices.evidenceEnterprise",
               )}
+              {typeof finding.evidenceLine === "number"
+                ? ` · ${t("finding.detail.evidenceLine")} ${finding.evidenceLine}`
+                : ""}
             </p>
-            <pre className="mt-1.5 whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-ink-300">{finding.evidenceLine}</pre>
+            <pre className="mt-1.5 whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-ink-300">{finding.evidence}</pre>
           </div>
         ) : null}
       </div>
