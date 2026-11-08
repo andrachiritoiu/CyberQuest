@@ -38,7 +38,7 @@ export function NotificationBell() {
           <Bell className="size-4" aria-hidden="true" />
           {unreadCount > 0 ? (
             <span className="pointer-events-none absolute -right-1.5 -top-1.5 grid min-h-4.5 min-w-4.5 place-items-center rounded-full bg-berry-400 px-1 text-[9px] font-bold leading-none text-night-950 ring-2 ring-night-950">
-              {unreadCount > 9 ? "9+" : unreadCount}
+              {unreadCount}
             </span>
           ) : null}
         </Button>

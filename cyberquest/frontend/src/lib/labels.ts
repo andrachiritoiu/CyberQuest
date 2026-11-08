@@ -20,7 +20,7 @@ export const DEVICE_RISK_FAMILY_KEYS = {
 } as const satisfies Record<DeviceRisk, TranslationKey>;
 
 /**
- * Provisional ordering of the severities used by the mock contract.
+ * Provisional ordering of the severities used by the backend contract.
  * Unknown severities are never assigned a security rank; they sort last
  * and are displayed verbatim.
  */
