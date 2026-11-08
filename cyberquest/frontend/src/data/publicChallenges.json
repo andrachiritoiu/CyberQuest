@@ -1,0 +1,520 @@
+{
+  "phishing": [
+    {
+      "id": "prize-sms",
+      "format": "sms",
+      "sender": "Prize Central",
+      "senderDetail": "+40 700 000 001",
+      "content": {
+        "ro": "Felicitări! Ai câștigat un card cadou de 500 lei. Revendică-l în 10 minute la prize.example/claim și introdu datele cardului unui adult.",
+        "en": "Congratulations! You won a 500 lei gift card. Claim it within 10 minutes at prize.example/claim and enter an adult's card details."
+      }
+    },
+    {
+      "id": "bank-email",
+      "format": "email",
+      "sender": "Secure Bank Support",
+      "senderDetail": "support@bank-verify.example",
+      "subject": {
+        "ro": "Urgent: verifică-ți contul acum",
+        "en": "Urgent: verify your account now"
+      },
+      "content": {
+        "ro": "Am detectat o problemă cu contul tău. Confirmă-ți parola și codul primit prin SMS la bank-verify.example/secure pentru a evita blocarea contului.",
+        "en": "We detected a problem with your account. Confirm your password and the SMS code at bank-verify.example/secure to avoid the account being blocked."
+      }
+    },
+    {
+      "id": "friend-chat",
+      "format": "chat",
+      "sender": "Ana",
+      "senderDetail": "@ana",
+      "content": {
+        "ro": "Hei! Ne vedem tot la bibliotecă după școală? Aduc eu notițele de la științe.",
+        "en": "Hey! Are we still meeting at the library after school? I'll bring the science notes."
+      }
+    },
+    {
+      "id": "delivery-email",
+      "format": "email",
+      "sender": "FastDelivery",
+      "senderDetail": "info@fast-delivery.example",
+      "subject": {
+        "ro": "Coletul tău așteaptă",
+        "en": "Your parcel is waiting"
+      },
+      "content": {
+        "ro": "Coletul tău nu a putut fi livrat. Plătește 3 lei la delivery-pay.example în următoarele 2 ore pentru a-l primi.",
+        "en": "Your parcel could not be delivered. Pay 3 lei at delivery-pay.example within the next 2 hours to receive it."
+      }
+    },
+    {
+      "id": "library-email",
+      "format": "email",
+      "sender": "School Library",
+      "senderDetail": "library@school.example",
+      "subject": {
+        "ro": "Memento: returnează cartea",
+        "en": "Reminder: return your book"
+      },
+      "content": {
+        "ro": "Cartea „Atlasul oceanelor” trebuie returnată vineri. Te rugăm să o aduci la biroul bibliotecii. Nu este nevoie de nicio plată.",
+        "en": "The book 'Ocean Atlas' is due on Friday. Please bring it to the library desk. No payment is needed."
+      }
+    },
+    {
+      "id": "support-chat",
+      "format": "chat",
+      "sender": "Game Support",
+      "senderDetail": "unknown account",
+      "content": {
+        "ro": "Am observat o conectare din alt oraș. Trimite-ne codul de 6 cifre primit pe telefon pentru a-ți securiza contul.",
+        "en": "We noticed a login from another city. Send us the 6-digit code sent to your phone to secure your account."
+      }
+    },
+    {
+      "id": "family-sms",
+      "format": "sms",
+      "sender": "Mom",
+      "senderDetail": "+40 700 000 002",
+      "content": {
+        "ro": "Cina este la ora 7. Te rog să pui masa. Te iubesc!",
+        "en": "Dinner is at 7. Please set the table. Love you!"
+      }
+    },
+    {
+      "id": "school-portal-email",
+      "format": "email",
+      "sender": "School Portal",
+      "senderDetail": "security@school-login.example",
+      "subject": {
+        "ro": "Mesaj nou de la profesor",
+        "en": "New message from your teacher"
+      },
+      "content": {
+        "ro": "Un raport nou așteaptă. Conectează-te în 30 de minute la school-login.example/verify cu parola ta.",
+        "en": "A new report is waiting. Sign in within 30 minutes at school-login.example/verify with your password."
+      }
+    }
+  ],
+  "password": [
+    {
+      "id": "length",
+      "topic": {
+        "ro": "Lungimea parolei",
+        "en": "Password length"
+      },
+      "question": {
+        "ro": "Care parolă este mai puternică?",
+        "en": "Which password is stronger?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Spark1!",
+            "en": "Spark1!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Blue-River-Panda-Lantern-82",
+            "en": "Blue-River-Panda-Lantern-82"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Summer2026",
+            "en": "Summer2026"
+          },
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "predictable-patterns",
+      "topic": {
+        "ro": "Modele previzibile",
+        "en": "Predictable patterns"
+      },
+      "question": {
+        "ro": "Care variantă este mai greu de ghicit?",
+        "en": "Which option is harder to guess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Qwerty2026!",
+            "en": "Qwerty2026!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "11111111",
+            "en": "11111111"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Orbit-Mango-Turtle-47",
+            "en": "Orbit-Mango-Turtle-47"
+          },
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "common-passwords",
+      "topic": {
+        "ro": "Parole comune",
+        "en": "Common passwords"
+      },
+      "question": {
+        "ro": "Care parolă este cea mai puternică?",
+        "en": "Which password is strongest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Little-Cedar-Otter-58",
+            "en": "Little-Cedar-Otter-58"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Password123!",
+            "en": "Password123!"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Alex2015",
+            "en": "Alex2015"
+          },
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "personal-info",
+      "topic": {
+        "ro": "Informații personale",
+        "en": "Personal information"
+      },
+      "question": {
+        "ro": "Care variantă este cea mai sigură alegere?",
+        "en": "Which option is the safest choice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Maria2014!",
+            "en": "Maria2014!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Sofia2009",
+            "en": "Sofia2009"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Violet-Canyon-Moth-73",
+            "en": "Violet-Canyon-Moth-73"
+          },
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "unique-passwords",
+      "topic": {
+        "ro": "Parole unice",
+        "en": "Unique passwords"
+      },
+      "question": {
+        "ro": "Care obicei este mai sigur?",
+        "en": "Which password habit is safer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Folosește aceeași parolă puternică pentru toate conturile.",
+            "en": "Use the same strong password for every account."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Folosește o passfrază lungă diferită pentru fiecare cont.",
+            "en": "Use a different long passphrase for each account."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Schimbă doar o literă între conturi.",
+            "en": "Change just one letter between accounts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "adding-symbols",
+      "topic": {
+        "ro": "Adăugarea de simboluri",
+        "en": "Adding symbols"
+      },
+      "question": {
+        "ro": "Care parolă este mai greu de ghicit?",
+        "en": "Which password is harder to guess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Sunshine!123",
+            "en": "Sunshine!123"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Yellow-Otter-Cloud-64",
+            "en": "Yellow-Otter-Cloud-64"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Sunshine2026",
+            "en": "Sunshine2026"
+          },
+          "mono": true
+        }
+      ]
+    },
+    {
+      "id": "length-and-complexity",
+      "topic": {
+        "ro": "Lungime și complexitate",
+        "en": "Length and complexity"
+      },
+      "question": {
+        "ro": "Care variantă este cea mai bună alegere?",
+        "en": "Which option is the best choice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Tr0ub4dor&3",
+            "en": "Tr0ub4dor&3"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "letmein!",
+            "en": "letmein!"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Copper-River-Fox-39",
+            "en": "Copper-River-Fox-39"
+          },
+          "mono": true
+        }
+      ]
+    }
+  ],
+  "awareness": [
+    {
+      "id": "banking-account-suspended",
+      "category": "banking",
+      "channel": "sms",
+      "sender": "SecureBank Alerts",
+      "senderDetail": "+40 700 000 101",
+      "message": {
+        "ro": "URGENT: Contul tău va fi suspendat astăzi. Verifică-ți identitatea la securebank-verify.example și introdu PIN-ul cardului plus codul de 6 cifre primit prin SMS.",
+        "en": "URGENT: Your account will be suspended today. Verify your identity at securebank-verify.example and enter your card PIN plus the 6-digit code you just received by SMS."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Deschide linkul și introdu PIN-ul și codul primit.",
+            "en": "Open the link and enter your PIN and the code you received."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Ignoră mesajul și sună banca la numărul de pe cardul tău.",
+            "en": "Ignore the message and call the bank using the number on your card."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Răspunde cu codul de 6 cifre ca să te verifice banca.",
+            "en": "Reply with the 6-digit code so the bank can verify you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "delivery-redelivery-fee",
+      "category": "delivery",
+      "channel": "email",
+      "sender": "QuickParcel Delivery",
+      "senderDetail": "no-reply@quickparcel-delivery.example",
+      "subject": {
+        "ro": "Coletul tău este reținut — acțiune necesară",
+        "en": "Your parcel is on hold — action required"
+      },
+      "message": {
+        "ro": "Nu am putut livra coletul tău. Plătește taxa de relivrare de 3,99 lei în următoarele 24 de ore la quickparcel-pay.example pentru a evita returnarea expeditorului.",
+        "en": "We could not deliver your parcel. Pay the 3.99 lei redelivery fee within 24 hours at quickparcel-pay.example to avoid returning it to the sender."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Plătește taxa prin link; 3,99 lei este o sumă mică.",
+            "en": "Pay the fee through the link; 3.99 lei is a small amount."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Răspunde cu adresa ta ca să poată relivra coletul.",
+            "en": "Reply with your home address so they can redeliver the parcel."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Verifică coletul în aplicația sau pe site-ul oficial al curierului, fără linkul din e-mail.",
+            "en": "Check the parcel in the courier's official app or website without using the email link."
+          }
+        }
+      ]
+    },
+    {
+      "id": "prize-voucher-id",
+      "category": "prize",
+      "channel": "chat",
+      "sender": "Rewards Team",
+      "senderDetail": "@rewards-official",
+      "message": {
+        "ro": "Ai fost selectat pentru un voucher de cumpărături de 1.000 lei! Trimite o fotografie a actului de identitate și numărul cardului în următoarele 30 de minute pentru a-l revendica.",
+        "en": "You have been selected for a 1,000 lei shopping voucher! Send a photo of your ID and your card number within the next 30 minutes to claim it."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Ignoră mesajul și verifică promoția doar prin canalul oficial al magazinului.",
+            "en": "Ignore the message and check the promotion only through the retailer's official channel."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Trimite actul de identitate și numărul cardului în 30 de minute.",
+            "en": "Send your ID and card number within 30 minutes."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Trimite mesajul prietenilor ca să poată revendica și ei voucherul.",
+            "en": "Forward the message to friends so they can claim the voucher too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "impersonation-it-helpdesk",
+      "category": "impersonation",
+      "channel": "email",
+      "sender": "IT Helpdesk",
+      "senderDetail": "it-support@company-helpdesk.example",
+      "subject": {
+        "ro": "Actualizarea conturilor — păstrează-ți căsuța activă",
+        "en": "Account update — keep your mailbox active"
+      },
+      "message": {
+        "ro": "Astăzi actualizăm conturile companiei. Răspunde la acest e-mail cu numele de utilizator și parola actuală pentru a-ți menține căsuța activă.",
+        "en": "We are updating company accounts today. Reply to this email with your username and current password to keep your mailbox active."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Răspunde cu numele de utilizator și parola actuală.",
+            "en": "Reply with your username and current password."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Raportează mesajul și confirmă cu IT prin datele de contact pe care le cunoști deja.",
+            "en": "Report the message and confirm with IT using contact details you already know."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Ai încredere pentru că numele afișat este „IT Helpdesk”.",
+            "en": "Trust it because the display name says “IT Helpdesk”."
+          }
+        }
+      ]
+    }
+  ]
+}

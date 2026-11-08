@@ -1,0 +1,791 @@
+{
+  "phishing": [
+    {
+      "id": "prize-sms",
+      "format": "sms",
+      "sender": "Prize Central",
+      "senderDetail": "+40 700 000 001",
+      "content": {
+        "ro": "Felicitări! Ai câștigat un card cadou de 500 lei. Revendică-l în 10 minute la prize.example/claim și introdu datele cardului unui adult.",
+        "en": "Congratulations! You won a 500 lei gift card. Claim it within 10 minutes at prize.example/claim and enter an adult's card details."
+      },
+      "answer": "suspicious",
+      "explanation": {
+        "ro": "Un premiu neașteptat, o limită de timp foarte scurtă și cererea datelor cardului sunt semne de înșelăciune. Un premiu real nu cere niciodată datele cardului prin SMS.",
+        "en": "An unexpected prize, a very short deadline and a request for card details are scam signs. A real prize never asks for card details by SMS."
+      },
+      "clues": {
+        "ro": [
+          "Premiu neașteptat, fără o inscripție la concurs.",
+          "Urgență: doar 10 minute.",
+          "Cere datele cardului unui adult.",
+          "Link neobișnuit, care nu aparține unei firme cunoscute."
+        ],
+        "en": [
+          "Unexpected prize with no contest entry.",
+          "Urgency: only 10 minutes.",
+          "Asks for an adult's card details.",
+          "Unusual link that does not belong to a known company."
+        ]
+      }
+    },
+    {
+      "id": "bank-email",
+      "format": "email",
+      "sender": "Secure Bank Support",
+      "senderDetail": "support@bank-verify.example",
+      "subject": {
+        "ro": "Urgent: verifică-ți contul acum",
+        "en": "Urgent: verify your account now"
+      },
+      "content": {
+        "ro": "Am detectat o problemă cu contul tău. Confirmă-ți parola și codul primit prin SMS la bank-verify.example/secure pentru a evita blocarea contului.",
+        "en": "We detected a problem with your account. Confirm your password and the SMS code at bank-verify.example/secure to avoid the account being blocked."
+      },
+      "answer": "suspicious",
+      "explanation": {
+        "ro": "Băncile nu cer niciodată parola sau codul din SMS printr-un link. Adresa expeditorului nu aparține băncii tale, iar mesajul încearcă să te sperie ca să acționezi repede.",
+        "en": "Banks never ask for your password or SMS code through a link. The sender address does not belong to your bank, and the message uses fear to make you act quickly."
+      },
+      "clues": {
+        "ro": [
+          "Adresa expeditorului imită o bancă, dar nu este a acesteia.",
+          "Cere parola și codul primit prin SMS.",
+          "Limbaj de urgență și amenințare cu blocarea contului.",
+          "Link către o pagină care nu este site-ul băncii."
+        ],
+        "en": [
+          "The sender address imitates a bank but is not the bank's address.",
+          "Asks for your password and the SMS code.",
+          "Urgent, threatening language about the account being blocked.",
+          "Link to a page that is not the bank's website."
+        ]
+      }
+    },
+    {
+      "id": "friend-chat",
+      "format": "chat",
+      "sender": "Ana",
+      "senderDetail": "@ana",
+      "content": {
+        "ro": "Hei! Ne vedem tot la bibliotecă după școală? Aduc eu notițele de la științe.",
+        "en": "Hey! Are we still meeting at the library after school? I'll bring the science notes."
+      },
+      "answer": "safe",
+      "explanation": {
+        "ro": "Mesajul vine de la o persoană cunoscută și vorbește despre un plan obișnuit. Nu cere date personale, bani sau coduri și nu conține niciun link.",
+        "en": "The message comes from someone you know and is about an ordinary plan. It does not ask for personal details, money or codes, and it contains no link."
+      },
+      "clues": {
+        "ro": [
+          "Expeditor cunoscut.",
+          "Subiect obișnuit, despre școală.",
+          "Nu cere date, bani sau coduri.",
+          "Nu conține linkuri."
+        ],
+        "en": [
+          "Known sender.",
+          "Ordinary school-related topic.",
+          "No request for details, money or codes.",
+          "No links."
+        ]
+      }
+    },
+    {
+      "id": "delivery-email",
+      "format": "email",
+      "sender": "FastDelivery",
+      "senderDetail": "info@fast-delivery.example",
+      "subject": {
+        "ro": "Coletul tău așteaptă",
+        "en": "Your parcel is waiting"
+      },
+      "content": {
+        "ro": "Coletul tău nu a putut fi livrat. Plătește 3 lei la delivery-pay.example în următoarele 2 ore pentru a-l primi.",
+        "en": "Your parcel could not be delivered. Pay 3 lei at delivery-pay.example within the next 2 hours to receive it."
+      },
+      "answer": "suspicious",
+      "explanation": {
+        "ro": "Nu așteptai un colet, suma este foarte mică, timpul este limitat, iar linkul nu aparține unei firme cunoscute. Verifică livrările doar în aplicația oficială a curierului.",
+        "en": "You were not expecting a parcel, the amount is very small, the deadline is short, and the link does not belong to a known company. Check deliveries only in the courier's official app."
+      },
+      "clues": {
+        "ro": [
+          "Colet neașteptat.",
+          "Plată foarte mică, cerută urgent.",
+          "Termen de doar 2 ore.",
+          "Link necunoscut, care nu este site-ul curierului."
+        ],
+        "en": [
+          "Unexpected parcel.",
+          "A very small payment requested urgently.",
+          "A deadline of only 2 hours.",
+          "Unknown link that is not the courier's website."
+        ]
+      }
+    },
+    {
+      "id": "library-email",
+      "format": "email",
+      "sender": "School Library",
+      "senderDetail": "library@school.example",
+      "subject": {
+        "ro": "Memento: returnează cartea",
+        "en": "Reminder: return your book"
+      },
+      "content": {
+        "ro": "Cartea „Atlasul oceanelor” trebuie returnată vineri. Te rugăm să o aduci la biroul bibliotecii. Nu este nevoie de nicio plată.",
+        "en": "The book 'Ocean Atlas' is due on Friday. Please bring it to the library desk. No payment is needed."
+      },
+      "answer": "safe",
+      "explanation": {
+        "ro": "Este un mesaj obișnuit de la școală. Nu conține linkuri și nu cere parola, coduri sau bani. Informația este clară și poate fi verificată la bibliotecă.",
+        "en": "This is an ordinary message from school. It contains no links and does not ask for a password, codes or money. The information is clear and can be checked at the library."
+      },
+      "clues": {
+        "ro": [
+          "Context cunoscut: biblioteca școlii.",
+          "Fără linkuri.",
+          "Fără cerere de parolă, coduri sau bani.",
+          "Informație simplă, care poate fi verificată direct."
+        ],
+        "en": [
+          "Known context: the school library.",
+          "No links.",
+          "No request for a password, codes or money.",
+          "Simple information that can be checked in person."
+        ]
+      }
+    },
+    {
+      "id": "support-chat",
+      "format": "chat",
+      "sender": "Game Support",
+      "senderDetail": "unknown account",
+      "content": {
+        "ro": "Am observat o conectare din alt oraș. Trimite-ne codul de 6 cifre primit pe telefon pentru a-ți securiza contul.",
+        "en": "We noticed a login from another city. Send us the 6-digit code sent to your phone to secure your account."
+      },
+      "answer": "suspicious",
+      "explanation": {
+        "ro": "Nimeni nu trebuie să îți ceară codul de verificare. Un cont necunoscut care folosește frica și o problemă inventată este un semn clasic de înșelăciune.",
+        "en": "Nobody should ever ask for your verification code. An unknown account using fear and an invented problem is a classic scam sign."
+      },
+      "clues": {
+        "ro": [
+          "Cont necunoscut, care pretinde că este suport.",
+          "Cere codul de verificare primit pe telefon.",
+          "Creează panică despre o conectare inventată.",
+          "Te grăbește să răspunzi."
+        ],
+        "en": [
+          "Unknown account pretending to be support.",
+          "Asks for the verification code sent to your phone.",
+          "Creates panic about an invented login.",
+          "Pressures you to reply quickly."
+        ]
+      }
+    },
+    {
+      "id": "family-sms",
+      "format": "sms",
+      "sender": "Mom",
+      "senderDetail": "+40 700 000 002",
+      "content": {
+        "ro": "Cina este la ora 7. Te rog să pui masa. Te iubesc!",
+        "en": "Dinner is at 7. Please set the table. Love you!"
+      },
+      "answer": "safe",
+      "explanation": {
+        "ro": "Mesajul vine de la un contact cunoscut și vorbește despre un plan obișnuit. Nu cere date, bani sau coduri și nu conține linkuri.",
+        "en": "The message comes from a known contact and is about an ordinary plan. It does not ask for details, money or codes and contains no links."
+      },
+      "clues": {
+        "ro": [
+          "Contact cunoscut.",
+          "Mesaj de zi cu zi.",
+          "Fără linkuri.",
+          "Fără cerere de informații sau bani."
+        ],
+        "en": [
+          "Known contact.",
+          "Everyday message.",
+          "No links.",
+          "No request for information or money."
+        ]
+      }
+    },
+    {
+      "id": "school-portal-email",
+      "format": "email",
+      "sender": "School Portal",
+      "senderDetail": "security@school-login.example",
+      "subject": {
+        "ro": "Mesaj nou de la profesor",
+        "en": "New message from your teacher"
+      },
+      "content": {
+        "ro": "Un raport nou așteaptă. Conectează-te în 30 de minute la school-login.example/verify cu parola ta.",
+        "en": "A new report is waiting. Sign in within 30 minutes at school-login.example/verify with your password."
+      },
+      "answer": "suspicious",
+      "explanation": {
+        "ro": "Adresa seamănă cu cea a școlii, dar nu este aceeași. Portalul școlii nu îți cere parola printr-un link și nu folosește urgența ca să te grăbești.",
+        "en": "The address looks like the school's, but it is not the same. The school portal does not ask for your password through a link and does not use urgency to rush you."
+      },
+      "clues": {
+        "ro": [
+          "Domeniu care imită școala, dar este diferit.",
+          "Cere parola printr-un link.",
+          "Urgență de 30 de minute.",
+          "Raport neașteptat, folosit ca momeală."
+        ],
+        "en": [
+          "A domain that imitates the school but is different.",
+          "Asks for your password through a link.",
+          "A 30-minute urgency.",
+          "An unexpected report used as bait."
+        ]
+      }
+    }
+  ],
+  "password": [
+    {
+      "id": "length",
+      "topic": {
+        "ro": "Lungimea parolei",
+        "en": "Password length"
+      },
+      "question": {
+        "ro": "Care parolă este mai puternică?",
+        "en": "Which password is stronger?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Spark1!",
+            "en": "Spark1!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Blue-River-Panda-Lantern-82",
+            "en": "Blue-River-Panda-Lantern-82"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Summer2026",
+            "en": "Summer2026"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ro": "Passfraza lungă este mai greu de ghicit pentru că are multe cuvinte și caractere. Lungimea ajută, dar creează-ți propria passfrază unică și nu o refolosi.",
+        "en": "The long passphrase is harder to guess because it has many words and characters. Length helps, but create your own unique passphrase and never reuse it."
+      }
+    },
+    {
+      "id": "predictable-patterns",
+      "topic": {
+        "ro": "Modele previzibile",
+        "en": "Predictable patterns"
+      },
+      "question": {
+        "ro": "Care variantă este mai greu de ghicit?",
+        "en": "Which option is harder to guess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Qwerty2026!",
+            "en": "Qwerty2026!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "11111111",
+            "en": "11111111"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Orbit-Mango-Turtle-47",
+            "en": "Orbit-Mango-Turtle-47"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "ro": "Modelele de tastatură și cifrele repetate sunt ușor de ghicit. O combinație de cuvinte fără legătură între ele este mai greu de ghicit.",
+        "en": "Keyboard patterns and repeated digits are easy to guess. A mix of unrelated words is harder to guess."
+      }
+    },
+    {
+      "id": "common-passwords",
+      "topic": {
+        "ro": "Parole comune",
+        "en": "Common passwords"
+      },
+      "question": {
+        "ro": "Care parolă este cea mai puternică?",
+        "en": "Which password is strongest?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Little-Cedar-Otter-58",
+            "en": "Little-Cedar-Otter-58"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Password123!",
+            "en": "Password123!"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Alex2015",
+            "en": "Alex2015"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "ro": "„Password123!” și „Alex2015” sunt exemple comune și previzibile. O passfrază lungă din cuvinte fără legătură este mai greu de ghicit.",
+        "en": "'Password123!' and 'Alex2015' are common, predictable examples. A long passphrase made of unrelated words is harder to guess."
+      }
+    },
+    {
+      "id": "personal-info",
+      "topic": {
+        "ro": "Informații personale",
+        "en": "Personal information"
+      },
+      "question": {
+        "ro": "Care variantă este cea mai sigură alegere?",
+        "en": "Which option is the safest choice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Maria2014!",
+            "en": "Maria2014!"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Sofia2009",
+            "en": "Sofia2009"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Violet-Canyon-Moth-73",
+            "en": "Violet-Canyon-Moth-73"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "ro": "Numele și anul nașterii sunt ușor de ghicit de cineva care te cunoaște. Cuvintele fără legătură dintr-o passfrază lungă sunt o alegere mai bună.",
+        "en": "Names and birth years are easy to guess for someone who knows you. Unrelated words in a long passphrase are a better choice."
+      }
+    },
+    {
+      "id": "unique-passwords",
+      "topic": {
+        "ro": "Parole unice",
+        "en": "Unique passwords"
+      },
+      "question": {
+        "ro": "Care obicei este mai sigur?",
+        "en": "Which password habit is safer?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Folosește aceeași parolă puternică pentru toate conturile.",
+            "en": "Use the same strong password for every account."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Folosește o passfrază lungă diferită pentru fiecare cont.",
+            "en": "Use a different long passphrase for each account."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Schimbă doar o literă între conturi.",
+            "en": "Change just one letter between accounts."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ro": "Dacă o parolă este aflată, refolosirea ei pune în pericol și celelalte conturi. O passfrază diferită pentru fiecare cont limitează paguba. Schimbarea unei singure litere lasă parolele prea asemănătoare.",
+        "en": "If one password is exposed, reusing it puts other accounts at risk. A different passphrase for each account limits the damage. Changing one letter still leaves the passwords too similar."
+      }
+    },
+    {
+      "id": "adding-symbols",
+      "topic": {
+        "ro": "Adăugarea de simboluri",
+        "en": "Adding symbols"
+      },
+      "question": {
+        "ro": "Care parolă este mai greu de ghicit?",
+        "en": "Which password is harder to guess?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Sunshine!123",
+            "en": "Sunshine!123"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Yellow-Otter-Cloud-64",
+            "en": "Yellow-Otter-Cloud-64"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Sunshine2026",
+            "en": "Sunshine2026"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ro": "Adăugarea lui „123” sau „!” la un cuvânt previzibil nu îl face greu de ghicit. O passfrază lungă din cuvinte fără legătură este mai puternică.",
+        "en": "Adding '123' or '!' to a predictable word does not make it hard to guess. A long passphrase with unrelated words is stronger."
+      }
+    },
+    {
+      "id": "length-and-complexity",
+      "topic": {
+        "ro": "Lungime și complexitate",
+        "en": "Length and complexity"
+      },
+      "question": {
+        "ro": "Care variantă este cea mai bună alegere?",
+        "en": "Which option is the best choice?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Tr0ub4dor&3",
+            "en": "Tr0ub4dor&3"
+          },
+          "mono": true
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "letmein!",
+            "en": "letmein!"
+          },
+          "mono": true
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Copper-River-Fox-39",
+            "en": "Copper-River-Fox-39"
+          },
+          "mono": true
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "ro": "Parolele scurte, chiar și cu simboluri, pot fi ghicite rapid. O passfrază mai lungă este de obicei mai ușor de ținut minte și mai greu de ghicit. Nicio parolă nu este perfectă: folosește parole unice și păstrează-le private.",
+        "en": "Short passwords, even with symbols, can be guessed quickly. A longer passphrase is usually easier to remember and harder to guess. No password is perfect: use unique ones and keep them private."
+      }
+    }
+  ],
+  "awareness": [
+    {
+      "id": "banking-account-suspended",
+      "category": "banking",
+      "channel": "sms",
+      "sender": "SecureBank Alerts",
+      "senderDetail": "+40 700 000 101",
+      "message": {
+        "ro": "URGENT: Contul tău va fi suspendat astăzi. Verifică-ți identitatea la securebank-verify.example și introdu PIN-ul cardului plus codul de 6 cifre primit prin SMS.",
+        "en": "URGENT: Your account will be suspended today. Verify your identity at securebank-verify.example and enter your card PIN plus the 6-digit code you just received by SMS."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Deschide linkul și introdu PIN-ul și codul primit.",
+            "en": "Open the link and enter your PIN and the code you received."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Ignoră mesajul și sună banca la numărul de pe cardul tău.",
+            "en": "Ignore the message and call the bank using the number on your card."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Răspunde cu codul de 6 cifre ca să te verifice banca.",
+            "en": "Reply with the 6-digit code so the bank can verify you."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ro": "Băncile nu cer niciodată PIN-ul sau codul primit prin SMS printr-un link. Mesajul folosește urgența și amenințarea cu suspendarea pentru a te face să acționezi fără să verifici.",
+        "en": "Banks never ask for your PIN or SMS code through a link. The message uses urgency and the threat of suspension to make you act without checking."
+      },
+      "indicators": {
+        "ro": [
+          "Amenințare urgentă cu suspendarea contului.",
+          "Adresă care imită banca, dar nu este site-ul oficial.",
+          "Cere PIN-ul și codul de verificare primit prin SMS."
+        ],
+        "en": [
+          "Urgent threat that the account will be suspended.",
+          "Address that imitates the bank but is not the official website.",
+          "Requests your PIN and the SMS verification code."
+        ]
+      },
+      "recommendation": {
+        "ro": "Nu folosi linkul sau datele de contact din mesaj. Deschide aplicația oficială a băncii sau sună la numărul de pe card. Nu împărtăși niciodată PIN-ul sau codul de verificare.",
+        "en": "Do not use the link or contact details in the message. Open the bank's official app or call the number on your card. Never share your PIN or verification code."
+      }
+    },
+    {
+      "id": "delivery-redelivery-fee",
+      "category": "delivery",
+      "channel": "email",
+      "sender": "QuickParcel Delivery",
+      "senderDetail": "no-reply@quickparcel-delivery.example",
+      "subject": {
+        "ro": "Coletul tău este reținut — acțiune necesară",
+        "en": "Your parcel is on hold — action required"
+      },
+      "message": {
+        "ro": "Nu am putut livra coletul tău. Plătește taxa de relivrare de 3,99 lei în următoarele 24 de ore la quickparcel-pay.example pentru a evita returnarea expeditorului.",
+        "en": "We could not deliver your parcel. Pay the 3.99 lei redelivery fee within 24 hours at quickparcel-pay.example to avoid returning it to the sender."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Plătește taxa prin link; 3,99 lei este o sumă mică.",
+            "en": "Pay the fee through the link; 3.99 lei is a small amount."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Răspunde cu adresa ta ca să poată relivra coletul.",
+            "en": "Reply with your home address so they can redeliver the parcel."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Verifică coletul în aplicația sau pe site-ul oficial al curierului, fără linkul din e-mail.",
+            "en": "Check the parcel in the courier's official app or website without using the email link."
+          }
+        }
+      ],
+      "correctOptionId": "c",
+      "explanation": {
+        "ro": "O taxă mică și un termen scurt sunt folosite des pentru a reduce atenția. Adresa expeditorului nu aparține curierului, iar linkul duce către o altă pagină. Plata nu ar trebui făcută dintr-un mesaj neașteptat.",
+        "en": "A small fee and a short deadline are often used to lower your guard. The sender address does not belong to the courier, and the link goes to a different page. Payment should not be made from an unexpected message."
+      },
+      "indicators": {
+        "ro": [
+          "Termen limită scurt și taxă neașteptată.",
+          "Domeniu care imită numele curierului.",
+          "Cerere de plată printr-un link din e-mail."
+        ],
+        "en": [
+          "Short deadline and an unexpected fee.",
+          "Domain that imitates the courier's name.",
+          "Payment request through a link in the email."
+        ]
+      },
+      "recommendation": {
+        "ro": "Deschide separat aplicația curierului sau site-ul oficial pe care îl cunoști și verifică numărul de urmărire. Nu plăti și nu trimite adresa prin linkul din mesaj.",
+        "en": "Open the courier's app or the official website you already know and check the tracking number. Do not pay or send your address through the link in the message."
+      }
+    },
+    {
+      "id": "prize-voucher-id",
+      "category": "prize",
+      "channel": "chat",
+      "sender": "Rewards Team",
+      "senderDetail": "@rewards-official",
+      "message": {
+        "ro": "Ai fost selectat pentru un voucher de cumpărături de 1.000 lei! Trimite o fotografie a actului de identitate și numărul cardului în următoarele 30 de minute pentru a-l revendica.",
+        "en": "You have been selected for a 1,000 lei shopping voucher! Send a photo of your ID and your card number within the next 30 minutes to claim it."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Ignoră mesajul și verifică promoția doar prin canalul oficial al magazinului.",
+            "en": "Ignore the message and check the promotion only through the retailer's official channel."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Trimite actul de identitate și numărul cardului în 30 de minute.",
+            "en": "Send your ID and card number within 30 minutes."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Trimite mesajul prietenilor ca să poată revendica și ei voucherul.",
+            "en": "Forward the message to friends so they can claim the voucher too."
+          }
+        }
+      ],
+      "correctOptionId": "a",
+      "explanation": {
+        "ro": "Un premiu neașteptat și un termen foarte scurt sunt semne clasice de înșelăciune. Un magazin real nu cere fotografia actului de identitate și numărul cardului printr-un mesaj.",
+        "en": "An unexpected prize and a very short deadline are classic scam signs. A real retailer does not ask for a photo of your ID and your card number in a message."
+      },
+      "indicators": {
+        "ro": [
+          "Premiu neașteptat, fără o înscriere cunoscută.",
+          "Termen artificial de 30 de minute.",
+          "Cere act de identitate și datele cardului."
+        ],
+        "en": [
+          "Unexpected prize with no known entry.",
+          "Artificial 30-minute deadline.",
+          "Requests an ID document and card details."
+        ]
+      },
+      "recommendation": {
+        "ro": "Nu trimite documente sau date bancare. Verifică promoția pe site-ul sau în aplicația oficială a magazinului și folosește doar canalele de contact cunoscute.",
+        "en": "Do not send documents or banking details. Check the promotion on the retailer's official website or app and use only known contact channels."
+      }
+    },
+    {
+      "id": "impersonation-it-helpdesk",
+      "category": "impersonation",
+      "channel": "email",
+      "sender": "IT Helpdesk",
+      "senderDetail": "it-support@company-helpdesk.example",
+      "subject": {
+        "ro": "Actualizarea conturilor — păstrează-ți căsuța activă",
+        "en": "Account update — keep your mailbox active"
+      },
+      "message": {
+        "ro": "Astăzi actualizăm conturile companiei. Răspunde la acest e-mail cu numele de utilizator și parola actuală pentru a-ți menține căsuța activă.",
+        "en": "We are updating company accounts today. Reply to this email with your username and current password to keep your mailbox active."
+      },
+      "question": {
+        "ro": "Care este răspunsul cel mai sigur?",
+        "en": "What is the safest response?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "ro": "Răspunde cu numele de utilizator și parola actuală.",
+            "en": "Reply with your username and current password."
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "ro": "Raportează mesajul și confirmă cu IT prin datele de contact pe care le cunoști deja.",
+            "en": "Report the message and confirm with IT using contact details you already know."
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "ro": "Ai încredere pentru că numele afișat este „IT Helpdesk”.",
+            "en": "Trust it because the display name says “IT Helpdesk”."
+          }
+        }
+      ],
+      "correctOptionId": "b",
+      "explanation": {
+        "ro": "Numele afișat al expeditorului poate fi imitat ușor. IT nu are nevoie de parola ta prin e-mail, iar adresa expeditorului nu aparține companiei. Cere confirmarea prin canalul intern oficial.",
+        "en": "A sender's display name is easy to imitate. IT does not need your password by email, and the sender address does not belong to the company. Confirm through the official internal channel."
+      },
+      "indicators": {
+        "ro": [
+          "Expeditor care imită un serviciu intern cunoscut.",
+          "Cere parola prin e-mail.",
+          "Nume afișat convingător, dar adresă externă."
+        ],
+        "en": [
+          "Sender imitating a known internal service.",
+          "Requests your password by email.",
+          "Convincing display name but an external address."
+        ]
+      },
+      "recommendation": {
+        "ro": "Nu răspunde cu parole. Raportează mesajul și contactează IT prin directorul intern sau un număr cunoscut. Nimeni nu ar trebui să îți ceară parola prin e-mail.",
+        "en": "Do not reply with passwords. Report the message and contact IT through the internal directory or a known number. No one should ask for your password by email."
+      }
+    }
+  ]
+}
