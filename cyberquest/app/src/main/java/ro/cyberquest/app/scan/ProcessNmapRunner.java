@@ -168,6 +168,13 @@ public class ProcessNmapRunner implements NmapRunner {
             throw NmapScanException.failed(phase + " returned no process result.", null);
         }
         if (result.success()) {
+            // Fara Npcap, nmap pe Windows trece singur de la -sS la connect(). Nu acceptam o scanare cu
+            // alt tip decat cel oficial: o raportam ca problema de permisiuni, cu mesaj clar.
+            if (lower(result.output()).contains("resorting to connect() mode")) {
+                throw NmapScanException.failed(NmapScanException.NMAP_PERMISSION,
+                        phase + ": nmap could not use raw packets and switched to connect() mode. " + PERMISSION_HINT,
+                        null);
+            }
             return;
         }
         if (result.timedOut()) {
@@ -178,10 +185,56 @@ public class ProcessNmapRunner implements NmapRunner {
         if (output.length() > MAX_ERROR_OUTPUT) {
             output = output.substring(0, MAX_ERROR_OUTPUT) + "…";
         }
-        throw NmapScanException.failed(
-                phase + " failed with exit code " + result.exitCode()
-                        + (output.isBlank() ? "." : ": " + output),
-                null);
+        String detail = phase + " failed with exit code " + result.exitCode()
+                + (output.isBlank() ? "." : ": " + output);
+        String code = classify(result);
+        if (NmapScanException.NMAP_NOT_FOUND.equals(code)) {
+            detail += " " + NOT_FOUND_HINT;
+        } else if (NmapScanException.NMAP_PERMISSION.equals(code)) {
+            detail += " " + PERMISSION_HINT;
+        }
+        throw NmapScanException.failed(code, detail, null);
+    }
+
+    static final String NOT_FOUND_HINT = "Install Nmap (https://nmap.org/download.html) or set "
+            + "--cyberquest.nmap.binary to the full path of nmap / nmap.exe.";
+    static final String PERMISSION_HINT = "Raw scans (-sS/-sU) need Npcap on Windows and an administrator "
+            + "terminal (or root / cap_net_raw on Linux). The scan type was not changed.";
+
+    /**
+     * Codul unei scanari esuate, dupa iesirea procesului. Nu schimba niciodata comanda nmap.
+     * <ul>
+     *   <li>{@code NMAP_NOT_FOUND}: procesul nu a pornit (Java: "Cannot run program ... error=2").</li>
+     *   <li>{@code NMAP_PERMISSION}: nmap nu are acces la pachete raw (root, Npcap, driver restrictionat).</li>
+     *   <li>altfel {@code NMAP_FAILED}.</li>
+     * </ul>
+     */
+    static String classify(ProcessResult result) {
+        String out = lower(result.output());
+        if (result.exitCode() == -1 && out.contains("cannot run program") && out.contains("error=2")) {
+            return NmapScanException.NMAP_NOT_FOUND;
+        }
+        for (String marker : PERMISSION_MARKERS) {
+            if (out.contains(marker)) {
+                return NmapScanException.NMAP_PERMISSION;
+            }
+        }
+        return NmapScanException.NMAP_FAILED;
+    }
+
+    /** Mesaje nmap / Npcap / libpcap pentru lipsa accesului la pachete raw (litere mici). */
+    private static final List<String> PERMISSION_MARKERS = List.of(
+            "requires root privileges",
+            "operation not permitted",
+            "pcap_open_live",
+            "failed to open device",
+            "npcap",
+            "winpcap",
+            "access is denied",
+            "resorting to connect() mode");
+
+    private static String lower(String s) {
+        return s == null ? "" : s.toLowerCase(java.util.Locale.ROOT);
     }
 
     private static void validateMergedXml(Path mergedXml) {

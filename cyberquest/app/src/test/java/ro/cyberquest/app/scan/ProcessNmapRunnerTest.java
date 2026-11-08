@@ -205,6 +205,65 @@ class ProcessNmapRunnerTest {
         assertEquals(Duration.ofSeconds(9), process.timeouts.get(1));
     }
 
+    // ------------------------------------------------------------------ coduri de eroare (Windows)
+
+    private NmapScanException failure(ProcessResult tcp) {
+        Recorder process = new Recorder(TCP_XML, UDP_XML, tcp, null);
+        NmapScanException e = assertThrows(NmapScanException.class,
+                () -> runner(process).scan("192.168.1.5", HOTSPOT, true));
+        assertFalse(e.isGuardDenial());
+        assertEquals(1, process.commands.size(), "dupa esecul TCP nu mai porneste UDP");
+        assertEquals("-sS", process.commands.get(0).get(1), "tipul de scanare nu se schimba");
+        return e;
+    }
+
+    @Test
+    void missingExecutableIsNmapNotFound() {
+        for (String javaMessage : List.of(
+                "Cannot run program \"nmap\": CreateProcess error=2, The system cannot find the file specified",
+                "Cannot run program \"nmap\": error=2, No such file or directory")) {
+            NmapScanException e = failure(ProcessResult.failed(-1, javaMessage));
+            assertEquals(NmapScanException.NMAP_NOT_FOUND, e.errorCode(), javaMessage);
+            assertTrue(e.getMessage().contains("cyberquest.nmap.binary"), e.getMessage());
+        }
+    }
+
+    @Test
+    void missingRawAccessIsNmapPermission() {
+        for (String nmapOutput : List.of(
+                "You requested a scan type which requires root privileges.\nQUITTING!",
+                "dnet: Failed to open device \\Device\\NPF_{00000000-0000-4000-8000-000000000000}\nQUITTING!",
+                "pcap_open_live(\\Device\\NPF_Loopback, 128, 0, 1) FAILED. Reported error: Error opening adapter: "
+                        + "Access is denied.  (5)\nQUITTING!",
+                "WARNING: Could not import all necessary Npcap functions. You may need to upgrade to the latest "
+                        + "version from https://npcap.com.")) {
+            NmapScanException e = failure(ProcessResult.failed(1, nmapOutput));
+            assertEquals(NmapScanException.NMAP_PERMISSION, e.errorCode(), nmapOutput);
+            assertTrue(e.getMessage().contains("administrator"), e.getMessage());
+        }
+    }
+
+    /** Fara Npcap, nmap trece singur la connect() si iese cu 0: nu acceptam in tacere alt tip de scanare. */
+    @Test
+    void silentFallbackToConnectScanIsRefused() throws Exception {
+        NmapScanException e = failure(ProcessResult.ok("WARNING: Could not import all necessary Npcap functions. "
+                + "You may need to upgrade to the latest version from https://npcap.com. "
+                + "Resorting to connect() mode -- Nmap may not function completely\nNmap done: 1 IP address"));
+        assertEquals(NmapScanException.NMAP_PERMISSION, e.errorCode());
+        try (Stream<Path> saved = Files.list(outputDir)) {
+            assertEquals(0, saved.count(), "nu se salveaza niciun rezultat");
+        }
+    }
+
+    @Test
+    void otherFailuresStayNmapFailed() {
+        assertEquals(NmapScanException.NMAP_FAILED, failure(ProcessResult.failed(2, "tcp denied")).errorCode());
+        assertEquals(NmapScanException.NMAP_FAILED,
+                ProcessNmapRunner.classify(ProcessResult.failed(1, "Failed to resolve \"x\".")));
+        assertEquals(NmapScanException.NMAP_FAILED, ProcessNmapRunner.classify(ProcessResult.failed(-1,
+                "Cannot run program \"nmap\": CreateProcess error=193, %1 is not a valid Win32 application")));
+    }
+
     private ProcessNmapRunner runner(Recorder process) {
         return new ProcessNmapRunner(
                 process, new NmapXmlMerger(), "nmap", 30, 20, outputDir.toString());

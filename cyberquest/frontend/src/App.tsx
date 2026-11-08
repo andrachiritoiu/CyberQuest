@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { NetworkMapRoute } from "./features/network-map/NetworkMapRoute";
-import { AuthProvider } from "./auth/AuthContext";
+import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { AuthScreen, RequireAuth } from "./auth/AuthRouting";
 import { AppLayout } from "./components/layout/AppLayout";
 import { FamilyOnlyRoute } from "./components/routing/FamilyOnlyRoute";
@@ -11,6 +12,7 @@ import {
   PreferencesProvider,
   usePreferences,
 } from "./contexts/PreferencesContext";
+import { AccountSettingsPage } from "./pages/AccountSettingsPage";
 import { AcademyGamePreviewPage } from "./pages/AcademyGamePreviewPage";
 import { AcademyZonePage } from "./pages/AcademyZonePage";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
@@ -21,6 +23,7 @@ import { DevicesPage } from "./pages/DevicesPage";
 import { FindingDetailPage } from "./pages/FindingDetailPage";
 import { FindingsPage } from "./pages/FindingsPage";
 import { KidsAcademyPage } from "./pages/KidsAcademyPage";
+import { LogsEmailAnalysisPage } from "./pages/LogsEmailAnalysisPage";
 import { MissionPage } from "./pages/MissionPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
@@ -35,9 +38,20 @@ import { SeniorHomePage } from "./pages/SeniorHomePage";
 import { SeniorLearnPage } from "./pages/SeniorLearnPage";
 import { SeniorNetworkPage } from "./pages/SeniorNetworkPage";
 import { SeniorPhishingCheckerPage } from "./pages/SeniorPhishingCheckerPage";
-import { TopologyPage } from "./pages/TopologyPage";
 
 const comingSoonRoutes = NAV_ITEMS.filter((item) => item.comingSoon);
+
+function AccountModeSync() {
+  const { user } = useAuth();
+  const { setMode } = usePreferences();
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+    setMode(user.account_type === "enterprise" ? "enterprise" : "family");
+  }, [user, setMode]);
+  return null;
+}
 
 function LegacyEducationRedirect() {
   const { mode } = usePreferences();
@@ -77,6 +91,7 @@ export default function App() {
 function Workspace() {
   return (
     <NotificationsProvider>
+      <AccountModeSync />
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/education" element={<LegacyEducationRedirect />} />
@@ -89,13 +104,14 @@ function Workspace() {
           <Route path="/devices" element={<DevicesPage />} />
           <Route path="/network-map" element={<NetworkMapRoute />} />
           <Route path="/devices/:deviceId" element={<DeviceDetailsPage />} />
-          <Route path="/topology" element={<TopologyPage />} />
           <Route path="/findings" element={<FindingsPage />} />
           <Route path="/findings/:findingId" element={<FindingDetailPage />} />
           <Route
             path="/phishing-awareness"
             element={<PhishingAwarenessPage />}
           />
+          <Route path="/logs-email" element={<LogsEmailAnalysisPage />} />
+          <Route path="/settings" element={<AccountSettingsPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
 

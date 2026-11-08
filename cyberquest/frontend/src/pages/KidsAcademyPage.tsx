@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Lock,
+  MailWarning,
   Play,
   Sparkles,
 } from "lucide-react";
@@ -282,6 +283,33 @@ export function KidsAcademyPage() {
             );
           })}
         </div>
+
+        <Card className="relative overflow-hidden border-aqua-400/25 bg-gradient-to-br from-aqua-400/[0.08] via-night-800/40 to-violette-500/[0.08]">
+          <Link
+            to="/phishing-awareness"
+            className="focus-ring group flex flex-wrap items-center gap-4 rounded-2xl p-5"
+          >
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-aqua-400/15 text-aqua-300 ring-1 ring-inset ring-aqua-400/25">
+              <MailWarning className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="text-base font-semibold tracking-tight text-white">
+                {t("academy.awarenessTitle")}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-ink-400">
+                {t("academy.awarenessDescription")}
+              </p>
+            </div>
+            <Badge variant="outline" className="text-[10px]">
+              {t("academy.awarenessBadge")}
+            </Badge>
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-aqua-300">
+              {t("academy.awarenessCta")}
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </Link>
+        </Card>
+
         <p className="rounded-xl border border-line/60 bg-night-800/40 p-3.5 text-xs leading-relaxed text-ink-400">
           {t("academy.gamesNote")}
         </p>

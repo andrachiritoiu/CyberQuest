@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
-import { Building2, Settings, ShieldCheck, Users, X } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { Building2, ShieldCheck, Users, X } from "lucide-react";
 import { getNavItems } from "../../config/navigation";
+import { useNotifications } from "../../contexts/NotificationsContext";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useTranslation } from "../../hooks/useTranslation";
 import { Button } from "../ui/button";
@@ -13,6 +13,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "../ui/sheet";
+import { SidebarProfile } from "./SidebarProfile";
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
@@ -49,9 +50,8 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
   const { mode } = usePreferences();
+  const { unreadCount } = useNotifications();
   const items = getNavItems(mode);
-  const location = useLocation();
-  const [managementOpen, setManagementOpen] = useState(() => location.pathname.startsWith("/management"));
 
   return (
     <div className="cq-sidebar flex h-full flex-col">
@@ -70,8 +70,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             const Icon = item.icon;
             return (
               <li key={item.path}>
-                {item.group === "management" && <button type="button" aria-expanded={managementOpen} onClick={() => setManagementOpen(open => !open)} className="focus-ring mb-2 mt-6 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-wide text-ink-400"><Settings className="h-4 w-4" aria-hidden="true" />{t("nav.management")}</button>}
-                {(item.group !== "management" || managementOpen) && <NavLink
+                <NavLink
                   to={item.path}
                   onClick={onNavigate}
                   end={item.path === "/dashboard"}
@@ -103,6 +102,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       <span className="flex-1 truncate">
                         {t(item.labelKey)}
                       </span>
+                      {item.path === "/notifications" && unreadCount > 0 ? (
+                        <span className="grid min-h-5 min-w-5 place-items-center rounded-full bg-berry-400 px-1 text-[9px] font-bold leading-none text-night-950">
+                          {unreadCount}
+                        </span>
+                      ) : null}
                       {item.comingSoon ? (
                         <span className="rounded-full border border-line/80 bg-night-800/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.1em] text-ink-500">
                           {t("nav.soon")}
@@ -110,13 +114,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                       ) : null}
                     </>
                   )}
-                </NavLink>}
+                </NavLink>
               </li>
             );
           })}
         </ul>
       </nav>
-
+      <SidebarProfile onNavigate={onNavigate} />
     </div>
   );
 }

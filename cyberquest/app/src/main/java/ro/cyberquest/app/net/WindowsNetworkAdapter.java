@@ -111,8 +111,16 @@ public class WindowsNetworkAdapter implements NetworkAdapter {
      * Parseaza {@code netsh wlan show interfaces}. Etichetele sunt traduse pe un Windows in alta limba
      * ("Name" devine "Nume"), dar "SSID" nu. Asociem blocul de interfata dupa valoarea egala cu aliasul
      * (ex. "Wi-Fi") si citim doar cheia exacta "SSID" (nu "AP BSSID"). Fara linie SSID = neconectat.
+     *
+     * <p>SSID-ul vine doar din blocul interfetei cu ruta activa: daca ruta e pe Ethernet/VPN/USB, nu
+     * imprumutam SSID-ul altei placi Wi-Fi (altfel subreteaua si SSID-ul ar fi de pe interfete diferite).
+     * Valoarea SSID se pastreaza exact (netsh scrie "SSID<spatii>: valoare"; se scoate doar spatiul de dupa
+     * ':'), pentru ca regula hotspot-ului este "exact, fara trim".
      */
     String connectedSsid(String alias) {
+        if (alias == null) {
+            return null;
+        }
         CommandResult result = runner.run(WLAN_COMMAND);
         if (!result.success()) {
             return null;
@@ -128,36 +136,30 @@ public class WindowsNetworkAdapter implements NetworkAdapter {
                 }
                 continue;
             }
-            current.add(new String[]{line.substring(0, colon).trim(), line.substring(colon + 1).trim()});
+            String raw = line.substring(colon + 1);
+            current.add(new String[]{line.substring(0, colon).trim(), raw.trim(),
+                    raw.startsWith(" ") ? raw.substring(1) : raw});
         }
         if (!current.isEmpty()) {
             blocks.add(current);
         }
 
-        String onlySsid = null;
-        int withSsid = 0;
         for (List<String[]> block : blocks) {
             String ssid = null;
             boolean isAlias = false;
             for (String[] kv : block) {
                 if (kv[0].equals("SSID")) {
-                    ssid = kv[1];
+                    ssid = kv[2];
                 }
-                if (alias != null && kv[1].equals(alias)) {
+                if (kv[1].equals(alias)) {
                     isAlias = true;
                 }
             }
-            if (ssid == null || ssid.isBlank()) {
-                continue;
-            }
             if (isAlias) {
-                return ssid;
+                return ssid == null || ssid.isBlank() ? null : ssid;
             }
-            withSsid++;
-            onlySsid = ssid;
         }
-        // Nicio potrivire dupa alias: acceptam doar daca exista exact o retea Wi-Fi conectata.
-        return withSsid == 1 ? onlySsid : null;
+        return null; // interfata rutei active nu e Wi-Fi (sau nu e conectata): fara SSID
     }
 
     static boolean isVirtual(String alias) {

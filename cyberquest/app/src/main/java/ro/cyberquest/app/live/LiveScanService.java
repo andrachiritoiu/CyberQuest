@@ -94,7 +94,8 @@ public class LiveScanService {
             byte[] xml = Files.readAllBytes(result.xmlFile());
             importer.completeLive(id, result.xmlFile().getFileName().toString(), xml, start, result.target());
         } catch (NmapScanException e) {
-            String code = e.isGuardDenial() ? e.decision().code().name() : "NMAP_FAILED";
+            // NMAP_FAILED, NMAP_NOT_FOUND sau NMAP_PERMISSION (vezi ProcessNmapRunner.classify)
+            String code = e.isGuardDenial() ? e.decision().code().name() : e.errorCode();
             log.warn("Scanarea live {} a esuat ({}): {}", id, code, e.getMessage());
             scans.fail(id, code);
         } catch (Exception e) {

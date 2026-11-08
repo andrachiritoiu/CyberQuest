@@ -1,4 +1,5 @@
-export interface User { id: number; username: string; email: string }
+export type AccountType = "family" | "enterprise";
+export interface User { id: number; username: string; email: string; account_type: AccountType }
 export interface Session { user: User | null; csrf_token: string }
 export class AuthError extends Error {
   constructor(message: string, public readonly code: string) { super(message); }
@@ -30,6 +31,6 @@ async function request<T>(path: string, body?: unknown, token?: string): Promise
 export const authApi = {
   session: () => request<Session>('session'),
   login: (email: string, password: string, token: string) => request<Session>('login', { email, password }, token),
-  register: (username: string, email: string, password: string, token: string) => request<Session>('register', { username, email, password }, token),
+  register: (username: string, email: string, password: string, accountType: AccountType, token: string) => request<Session>('register', { username, email, password, account_type: accountType }, token),
   logout: (token: string) => request<void>('logout', {}, token),
 };

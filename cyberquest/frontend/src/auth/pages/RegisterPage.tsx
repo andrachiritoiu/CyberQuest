@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Circle } from 'lucide-react';
+import { Building2, Check, Circle, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AuthCard } from '../components/AuthCard';
 import { PasswordInput } from '../components/PasswordInput';
@@ -13,18 +13,45 @@ export function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
+  const [accountType, setAccountType] = useState<"family" | "enterprise" | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const submission = useAuthSubmission();
   const auth = useAuth();
   const checks = passwordChecks(password);
   const score = checks.filter(check => check.met).length;
-  const valid = validUsername(username) && validEmail(email) && score === 4 && confirm === password;
+  const valid = accountType !== null && validUsername(username) && validEmail(email) && score === 4 && confirm === password;
   const touch = (name: string) => () => setTouched(t => ({ ...t, [name]: true }));
   return <AuthCard title="Start your quest" subtitle="A safer digital world starts with you."
     footer={<>Already part of CyberQuest? <Link to="/login">Sign in <span aria-hidden="true">↗</span></Link></>}>
-    <form noValidate onSubmit={e => { e.preventDefault(); if (valid) void submission.submit(async () => {
-      await auth.register(username, email, password); setPassword(''); setConfirm('');
+    <form noValidate onSubmit={e => { e.preventDefault(); if (valid && accountType) void submission.submit(async () => {
+      await auth.register(username, email, password, accountType); setPassword(''); setConfirm('');
     }); }} aria-busy={submission.busy}>
+      <fieldset className="account-type">
+        <legend>Account type</legend>
+        <p className="account-type-hint">Choose the experience you want for this account.</p>
+        <div className="account-type-options">
+          <label className={`account-type-card ${accountType === "family" ? "selected" : ""}`}>
+            <input type="radio" name="account-type" value="family" checked={accountType === "family"}
+              onChange={() => setAccountType("family")} className="account-type-radio" />
+            <span className="account-type-icon" aria-hidden="true"><Users size={20} /></span>
+            <span className="account-type-copy">
+              <strong>Family Account</strong>
+              <small>Simple home network guidance, devices and learning.</small>
+            </span>
+            <span className="account-type-check" aria-hidden="true">{accountType === "family" ? <Check size={15} /> : null}</span>
+          </label>
+          <label className={`account-type-card ${accountType === "enterprise" ? "selected" : ""}`}>
+            <input type="radio" name="account-type" value="enterprise" checked={accountType === "enterprise"}
+              onChange={() => setAccountType("enterprise")} className="account-type-radio" />
+            <span className="account-type-icon" aria-hidden="true"><Building2 size={20} /></span>
+            <span className="account-type-copy">
+              <strong>Enterprise Account</strong>
+              <small>Technical dashboard, findings, topology and analysis.</small>
+            </span>
+            <span className="account-type-check" aria-hidden="true">{accountType === "enterprise" ? <Check size={15} /> : null}</span>
+          </label>
+        </div>
+      </fieldset>
       <TextField id="username" label="Username" placeholder="Choose your username" autoComplete="username" value={username} onChange={setUsername} onBlur={touch('username')}
         error={touched.username && !validUsername(username) ? 'Use 3–30 letters, numbers, underscores or hyphens.' : undefined} />
       <TextField id="email" label="Email address" type="email" placeholder="you@example.com" autoComplete="email" value={email} onChange={setEmail} onBlur={touch('email')}

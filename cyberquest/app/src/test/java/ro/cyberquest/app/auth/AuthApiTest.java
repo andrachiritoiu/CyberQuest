@@ -116,4 +116,38 @@ class AuthApiTest {
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM auth_users", Integer.class));
         assertNotEquals(hasher.hash(PASSWORD), hasher.hash(PASSWORD));
     }
+
+    @Test void registrationPersistsAndReturnsAccountType() throws Exception {
+        Client client = client();
+        postAs("register", client, Map.of("username", "test_user", "email", "TEST@example.com",
+                "password", PASSWORD, "account_type", "enterprise"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.user.account_type").value("enterprise"));
+        assertEquals("enterprise", jdbc.queryForObject(
+                "SELECT account_type FROM auth_users WHERE email='test@example.com'", String.class));
+        mvc.perform(get("/api/auth/session").session(client.session()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.user.account_type").value("enterprise"));
+    }
+
+    @Test void registrationDefaultsAccountTypeForLegacyClients() throws Exception {
+        postAs("register", client(), registration())
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.user.account_type").value("family"));
+    }
+
+    @Test void invalidAccountTypeIsRejected() throws Exception {
+        postAs("register", client(), Map.of("username", "test_user", "email", "test@example.com",
+                "password", PASSWORD, "account_type", "admin"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error_code").value("INVALID_ACCOUNT_INPUT"));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM auth_users", Integer.class));
+    }
+
+    @Test void legacyRowsWithoutAccountTypeDefaultToFamily() {
+        jdbc.update("INSERT INTO auth_users(username,email,password_hash,created_at) VALUES (?,?,?,?)",
+                "legacy_user", "legacy@example.com", hasher.hash(PASSWORD), "2026-01-01T00:00:00Z");
+        assertEquals("family", jdbc.queryForObject(
+                "SELECT account_type FROM auth_users WHERE email='legacy@example.com'", String.class));
+    }
 }

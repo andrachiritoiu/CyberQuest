@@ -18,6 +18,28 @@ export const ro: Record<TranslationKey, string> = {
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
+  "account.title": "Setările contului",
+  "account.subtitle": "Profilul local și preferințele de afișare.",
+  "account.menu": "Meniul contului",
+  "account.myAccount": "Contul meu",
+  "account.editProfile": "Editează profilul",
+  "account.darkMode": "Tema întunecată",
+  "account.logout": "Deconectare",
+  "account.logoutError": "Deconectarea a eșuat. Încearcă din nou.",
+  "account.username": "Nume de utilizator",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Numele de utilizator, emailul și tipul contului sunt gestionate de serviciul local de conturi. Editarea profilului nu este disponibilă fără un endpoint de profil în backend.",
+  "account.preferencesTitle": "Preferințe",
+  "account.preferencesBody":
+    "Tema și limba sunt salvate în acest browser.",
+  "account.theme": "Temă",
+  "account.language": "Limbă",
+  "account.accountTypeNote":
+    "Tipul contului schimbă doar experiența din interfață. Nu acordă roluri sau permisiuni suplimentare în backend.",
+  "account.securityTitle": "Securitatea contului",
+  "account.securityBody":
+    "Parolele sunt salvate ca hash PBKDF2 cu salt. Cookie-ul de sesiune este HttpOnly, iar deconectarea invalidează sesiunea.",
   "nav.soon": "În curând",
   "nav.aria": "Navigare principală",
 
@@ -52,7 +74,7 @@ export const ro: Record<TranslationKey, string> = {
     "Acest panou afișează o scanare simulată a unei rețele de domiciliu exemplu. CyberQuest nu a scanat o rețea reală.",
   "common.backToDashboard": "Înapoi la panoul de control",
   "common.retry": "Reîncearcă",
-  "common.loading": "Se încarcă scanarea demo…",
+  "common.loading": "Se încarcă…",
   "common.errorTitle": "Scanarea nu a putut fi încărcată",
   "common.errorBody": "Datele scanării nu au putut fi citite. Te rugăm să reîncerci.",
   "common.emptyTitle": "Încă nu există date de scanare",
@@ -160,8 +182,8 @@ export const ro: Record<TranslationKey, string> = {
   "device.category.printer": "Imprimantă",
   "device.category.other": "Dispozitiv",
 
-  "priority.kickerFamily": "Dispozitivul care necesită atenție",
-  "priority.kickerEnterprise": "Activ prioritar",
+  "priority.kickerFamily": "Cel mai periculos dispozitiv",
+  "priority.kickerEnterprise": "Cel mai periculos activ",
   "priority.familyBody":
     "Acest dispozitiv are o problemă de securitate raportată care ar trebui verificată.",
   "priority.highestSeverity": "Severitate maximă",
@@ -176,8 +198,8 @@ export const ro: Record<TranslationKey, string> = {
   "priority.unavailable.body":
     "Scanarea nu oferă suficiente informații pentru a identifica un singur dispozitiv cu risc maxim.",
 
-  "action.kickerFamily": "Primul tău pas",
-  "action.kickerEnterprise": "Remediere prioritară",
+  "action.kickerFamily": "Ce faci primul",
+  "action.kickerEnterprise": "Ce remediezi primul",
   "action.recommended": "Acțiune recomandată",
   "action.unavailable.title": "Nu există o acțiune recomandată",
   "action.unavailable.body":
@@ -368,7 +390,7 @@ export const ro: Record<TranslationKey, string> = {
   "report.ready": "Raportul a fost descărcat.",
   "report.error": "Raportul nu a putut fi descărcat.",
   "report.unavailable": "Raportul nu este disponibil pentru această scanare.",
-  "report.aria": "Descarcă raportul PDF pentru scanarea {id}",
+  "report.aria": "Descarcă raportul — PDF pentru scanarea {id}",
 
   "scan.running.title": "Scanare în curs",
   "scan.running.body":
@@ -558,6 +580,8 @@ export const ro: Record<TranslationKey, string> = {
   "nav.academy": "Academia copiilor",
   "nav.senior": "Mod senior",
   "nav.phishingAwareness": "Conștientizare phishing",
+  "nav.logsEmail": "Jurnale și e-mail",
+  "nav.emailFindings": "Constatări e-mail",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",
@@ -667,6 +691,13 @@ export const ro: Record<TranslationKey, string> = {
     "Revizuiește scanările anterioare, urmărește scorul și compară constatările de securitate.",
   "history.totalCount": "{count} scanări",
   "history.completedCount": "{count} finalizate",
+  "history.delete.button": "Șterge-mi istoricul",
+  "history.delete.title": "Ștergi tot istoricul?",
+  "history.delete.body":
+    "Toate scanările, dispozitivele, problemele și alertele salvate se șterg de pe acest laptop. Nu se poate anula.",
+  "history.delete.confirm": "Șterge",
+  "history.delete.cancel": "Renunță",
+  "history.delete.error": "Istoricul nu a putut fi șters. Încearcă din nou.",
   "history.allScans": "Toate scanările",
   "history.allScansSubtitle":
     "Scanări returnate de backend, cele mai recente primele.",
@@ -1024,6 +1055,11 @@ export const ro: Record<TranslationKey, string> = {
   "academy.playGame": "Joacă",
   "academy.continueGame": "Continuă",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Conștientizare phishing",
+  "academy.awarenessDescription":
+    "Citește patru mesaje fictive, învață semnele de alarmă și află un scor de conștientizare. Nu este un joc cu XP.",
+  "academy.awarenessBadge": "Scor de conștientizare",
+  "academy.awarenessCta": "Începe evaluarea",
   "academy.gamesNote":
     "Doar jocurile finalizate pot fi jucate. Jocurile marcate „În curând” deschid o previzualizare și nu acordă încă XP.",
   "academy.achievementUnlocked": "Deblocată",
@@ -1416,6 +1452,117 @@ export const ro: Record<TranslationKey, string> = {
     "Cere ajutorul unei persoane de încredere dacă nu ești sigur.",
   "antiScam.practiceAgain": "Exersează din nou",
   "antiScam.backHome": "Înapoi la Modul senior",
+
+  "logsEmail.title": "Analiza jurnalelor și e-mailurilor",
+  "logsEmail.subtitle":
+    "Inspectează un fișier .eml suspect cu analizorul local. Analiza jurnalelor de sistem nu este disponibilă în API-ul actual.",
+  "logsEmail.badges.emailAvailable": "Analiză EML disponibilă",
+  "logsEmail.badges.logsUnavailable": "Analiza jurnalelor indisponibilă",
+  "logsEmail.tabs.logs": "Jurnale de sistem",
+  "logsEmail.tabs.email": "Analiză e-mail",
+  "logsEmail.tabs.aria": "Secțiuni de analiză",
+  "logsEmail.logs.title": "Analiza jurnalelor de sistem nu este disponibilă",
+  "logsEmail.logs.body":
+    "Contractul actual al backendului nu documentează niciun endpoint de analiză pentru jurnale Windows sau Linux. CyberQuest nu va încărca, analiza sau inventa rezultate de jurnale.",
+  "logsEmail.logs.point1":
+    "Pentru analiza fișierelor este documentat doar POST /api/eml/analyze.",
+  "logsEmail.logs.point2":
+    "Niciun fișier de jurnal nu este citit, încărcat sau interpretat în această pagină.",
+  "logsEmail.logs.point3":
+    "Această secțiune rămâne indisponibilă până când un endpoint este documentat în docs/api.md.",
+  "logsEmail.logs.openEmail": "Deschide analiza e-mail",
+  "logsEmail.email.panelTitle": "Analiza unui e-mail suspect",
+  "logsEmail.email.panelSubtitle":
+    "Încarcă un fișier .eml salvat. Backendul returnează indicii și limitări, nu un verdict.",
+  "logsEmail.email.dropTitle": "Trage aici un fișier .eml",
+  "logsEmail.email.dropHint": "Mesaj salvat · maximum {size}",
+  "logsEmail.email.choose": "Alege fișierul .eml",
+  "logsEmail.email.remove": "Elimină fișierul selectat",
+  "logsEmail.email.fileError.invalidType":
+    "Alege un fișier salvat cu extensia .eml.",
+  "logsEmail.email.fileError.empty": "Fișierul selectat este gol.",
+  "logsEmail.email.fileError.tooLarge":
+    "Fișierul depășește limita de 1 MB pentru analiza e-mailului.",
+  "logsEmail.email.fileError.invalidContent":
+    "Backendul nu a putut citi fișierul ca e-mail. Salvează mesajul din aplicația de e-mail ca .eml.",
+  "logsEmail.email.fileError.required":
+    "Alege un fișier .eml (un e-mail salvat).",
+  "logsEmail.email.analyze": "Analizează e-mailul",
+  "logsEmail.email.analyzing": "Se analizează…",
+  "logsEmail.email.analyzingStatus":
+    "Fișierul este trimis analizorului local.",
+  "logsEmail.email.analyzeAnother": "Analizează alt fișier",
+  "logsEmail.email.errorTitle": "E-mailul nu a putut fi analizat",
+  "logsEmail.email.errorBody":
+    "Cererea de analiză a eșuat. Fișierul nu a fost interpretat în această pagină.",
+  "logsEmail.email.privacyNote":
+    "Fișierul este trimis doar backendului local CyberQuest. Pagina nu afișează corpul sau HTML-ul e-mailului, nu deschide linkuri și nu execută atașamente.",
+  "logsEmail.email.noResultTitle": "Încă nu există analiză",
+  "logsEmail.email.noResultBody":
+    "Alege un fișier .eml și rulează analiza. Câmpurile returnate de backend vor apărea aici.",
+  "logsEmail.email.disclaimerTitle": "Analizează indiciile în context",
+  "logsEmail.email.disclaimerBody":
+    "Indicatorii detectați nu sunt dovada unei compromiteri. Rezultatele trebuie analizate în context.",
+  "logsEmail.email.partialTitle": "Răspuns de analiză parțial",
+  "logsEmail.email.partialBody":
+    "Unele secțiuni documentate lipsesc din răspuns. Câmpurile lipsă apar ca nefurnizate și nu sunt deduse.",
+  "logsEmail.email.resultsKicker": "Analiză EML de la backend",
+  "logsEmail.email.resultsTitle": "Rezultatele analizei e-mailului",
+  "logsEmail.email.resultsSummary":
+    "Indicii returnate de backend: {count}",
+  "logsEmail.email.thresholdStatus":
+    "{count} indicii sunt la sau peste pragul local {threshold}.",
+  "logsEmail.email.thresholdNone":
+    "Niciun indiciu nu este la sau peste pragul local {threshold}.",
+  "logsEmail.email.cluesTitle": "Indicii",
+  "logsEmail.email.cluesSubtitle":
+    "Indicii de la backend, afișate ca text inert în ordinea returnată.",
+  "logsEmail.email.resultsCount": "{count} din {total} indicii",
+  "logsEmail.email.filterStrength": "Intensitate",
+  "logsEmail.email.allStrengths": "Toate intensitățile",
+  "logsEmail.email.filterSearch": "Căutare",
+  "logsEmail.email.searchPlaceholder": "Cod, dovadă sau explicație",
+  "logsEmail.email.noMatches":
+    "Niciun indiciu nu corespunde filtrelor.",
+  "logsEmail.email.strength.high": "Ridicat",
+  "logsEmail.email.strength.medium": "Mediu",
+  "logsEmail.email.strength.low": "Scăzut",
+  "logsEmail.email.aboveThreshold": "La sau peste pragul local",
+  "logsEmail.email.noCluesTitle":
+    "Această analiză nu a identificat indicii",
+  "logsEmail.email.noCluesBody":
+    "Absența unui indiciu nu înseamnă că mesajul este sigur. Citește limitările de mai jos și verifică mesajele neașteptate prin alt canal.",
+  "logsEmail.email.headersTitle": "Antetele e-mailului",
+  "logsEmail.email.from": "De la",
+  "logsEmail.email.replyTo": "Reply-To",
+  "logsEmail.email.returnPath": "Return-Path",
+  "logsEmail.email.subject": "Subiect",
+  "logsEmail.email.date": "Data",
+  "logsEmail.email.receivedHops": "Salturi Received",
+  "logsEmail.email.authTitle": "Valori de autentificare din antete",
+  "logsEmail.email.authNote":
+    "Acestea sunt valori scrise în antetele mesajului. CyberQuest nu face verificări DNS sau de semnătură.",
+  "logsEmail.email.linksTitle": "Linkuri detectate",
+  "logsEmail.email.linksNote":
+    "Afișate ca text inert, cu domenii defangate. Niciun link nu a fost deschis sau făcut clicabil.",
+  "logsEmail.email.displayDomain": "Text afișat",
+  "logsEmail.email.mismatch": "Nepotrivire",
+  "logsEmail.email.noLinks": "Nu au fost returnate linkuri.",
+  "logsEmail.email.attachmentsTitle": "Atașamente",
+  "logsEmail.email.attachmentsNote":
+    "Atașamentele nu au fost deschise, decodate, descărcate sau executate.",
+  "logsEmail.email.noAttachments":
+    "Nu au fost returnate atașamente.",
+  "logsEmail.email.limitationsTitle": "Limitările analizei",
+  "logsEmail.email.limitationsUnavailable":
+    "Backendul nu a returnat text despre limitări pentru această analiză.",
+  "logsEmail.threshold.title": "Prag de notificare (local)",
+  "logsEmail.threshold.description":
+    "Alege ce intensități de indicii returnate de backend sunt evidențiate ca importante în această pagină.",
+  "logsEmail.threshold.label": "Evidențiază indiciile de la nivelul",
+  "logsEmail.threshold.openNotifications": "Deschide centrul de notificări",
+  "logsEmail.threshold.localNote":
+    "Acesta este doar un prag local de evidențiere. Nu creează alerte pe server, e-mailuri sau notificări push. Centrul de notificări existent continuă să afișeze notificările backend.",
 
   "phishingAwareness.title": "Capcana phishing",
   "phishingAwareness.subtitleFamily":

@@ -16,7 +16,7 @@ beforeEach(() => {
       authenticated = true;
     }
     if (url.endsWith('/logout')) { authenticated = false; return new Response(null, { status: 204 }); }
-    return Response.json({ user: authenticated ? { id: 1, username: 'test-user', email: 'test@example.com' } : null, csrf_token: 'test-token' });
+    return Response.json({ user: authenticated ? { id: 1, username: 'test-user', email: 'test@example.com', account_type: 'family' } : null, csrf_token: 'test-token' });
   }));
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -50,6 +50,7 @@ test('real server response permits dashboard routing and logout removes access',
 });
 test('registration opens the dashboard after server confirmation', async () => {
   const user = userEvent.setup(); mount('/register');
+  await user.click(screen.getByRole('radio', { name: /Family Account/ }));
   await user.type(screen.getByLabelText('Username'), 'test_user');
   await user.type(screen.getByLabelText('Email address'), 'test@example.com');
   await user.type(screen.getByLabelText('Password', { exact: true }), 'Local-Password2026!');

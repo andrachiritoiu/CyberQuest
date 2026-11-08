@@ -1,6 +1,7 @@
 import {
   Accessibility,
   Bell,
+  FileSearch,
   Gamepad2,
   History,
   LayoutDashboard,
@@ -17,7 +18,6 @@ import type { TranslationKey } from "../i18n";
 import type { AppMode } from "../types";
 
 export interface NavItem {
-  group?: "management";
   path: string;
   labelKey: TranslationKey;
   icon: LucideIcon;
@@ -59,17 +59,17 @@ const FINDINGS: NavItem = {
   comingSoon: false,
 };
 
-const TOPOLOGY: NavItem = {
-  path: "/topology",
-  labelKey: "nav.topology",
-  icon: Network,
-  comingSoon: false,
-};
-
 const PHISHING_AWARENESS: NavItem = {
   path: "/phishing-awareness",
   labelKey: "nav.phishingAwareness",
   icon: MailWarning,
+  comingSoon: false,
+};
+
+const LOGS_EMAIL: NavItem = {
+  path: "/logs-email",
+  labelKey: "nav.emailFindings",
+  icon: FileSearch,
   comingSoon: false,
 };
 
@@ -103,9 +103,9 @@ const SENIOR: NavItem = {
 
 const SETTINGS: NavItem = {
   path: "/settings",
-  labelKey: "nav.settings",
+  labelKey: "account.title",
   icon: Settings,
-  comingSoon: true,
+  comingSoon: false,
 };
 
 const CONNECT_AGENT: NavItem = {
@@ -113,20 +113,17 @@ const CONNECT_AGENT: NavItem = {
   labelKey: "nav.connectAgent",
   icon: Plug,
   comingSoon: false,
-  group: "management",
 };
 
 const ENTERPRISE_NAV: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
-  PHISHING_AWARENESS,
+  LOGS_EMAIL,
   HISTORY,
   NOTIFICATIONS,
-  SETTINGS,
   CONNECT_AGENT,
 ];
 
@@ -138,8 +135,6 @@ const FAMILY_NAV: NavItem[] = [
   HISTORY,
   ACADEMY,
   SENIOR,
-  PHISHING_AWARENESS,
-  SETTINGS,
   CONNECT_AGENT,
 ];
 
@@ -148,9 +143,9 @@ export const NAV_ITEMS: NavItem[] = [
   DASHBOARD,
   SCAN,
   DEVICES,
-  TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
+  LOGS_EMAIL,
   PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,

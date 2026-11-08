@@ -14,6 +14,27 @@ export const en = {
   "nav.history": "Scan History",
   "nav.education": "Security Education",
   "nav.settings": "Settings",
+  "account.title": "Account settings",
+  "account.subtitle": "Your local profile and display preferences.",
+  "account.menu": "Account menu",
+  "account.myAccount": "My Account",
+  "account.editProfile": "Edit Profile",
+  "account.darkMode": "Dark mode",
+  "account.logout": "Log out",
+  "account.logoutError": "Sign out failed. Please try again.",
+  "account.username": "Username",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Username, email and account type are managed by the local account service. Profile editing is not available without a backend profile endpoint.",
+  "account.preferencesTitle": "Preferences",
+  "account.preferencesBody": "Theme and language are stored in this browser.",
+  "account.theme": "Theme",
+  "account.language": "Language",
+  "account.accountTypeNote":
+    "Account type changes the workspace experience only. It does not grant additional backend roles or permissions.",
+  "account.securityTitle": "Account security",
+  "account.securityBody":
+    "Passwords are stored as salted PBKDF2 hashes. The session cookie is HttpOnly, and sign-out invalidates the session.",
   "nav.soon": "Soon",
   "nav.aria": "Main navigation",
 
@@ -48,7 +69,7 @@ export const en = {
     "This dashboard shows a simulated scan of a sample home network. CyberQuest has not scanned a real network.",
   "common.backToDashboard": "Back to dashboard",
   "common.retry": "Try again",
-  "common.loading": "Loading the demo scan…",
+  "common.loading": "Loading…",
   "common.errorTitle": "We couldn't load the scan",
   "common.errorBody": "The scan data could not be read. Please try again.",
   "common.emptyTitle": "No scan data yet",
@@ -156,8 +177,8 @@ export const en = {
   "device.category.printer": "Printer",
   "device.category.other": "Device",
 
-  "priority.kickerFamily": "Device that needs attention",
-  "priority.kickerEnterprise": "Priority asset",
+  "priority.kickerFamily": "Most dangerous device",
+  "priority.kickerEnterprise": "Most dangerous asset",
   "priority.familyBody":
     "This device has a reported security issue that should be reviewed.",
   "priority.highestSeverity": "Highest severity",
@@ -172,8 +193,8 @@ export const en = {
   "priority.unavailable.body":
     "The scan does not provide enough information to identify a single highest-risk device.",
 
-  "action.kickerFamily": "Your first step",
-  "action.kickerEnterprise": "Priority remediation",
+  "action.kickerFamily": "What to do first",
+  "action.kickerEnterprise": "What to fix first",
   "action.recommended": "Recommended action",
   "action.unavailable.title": "No recommended action available",
   "action.unavailable.body":
@@ -358,7 +379,7 @@ export const en = {
   "report.ready": "Report downloaded.",
   "report.error": "The report could not be downloaded.",
   "report.unavailable": "The report is not available for this scan.",
-  "report.aria": "Download the PDF report for scan {id}",
+  "report.aria": "Download report — PDF for scan {id}",
 
   "scan.running.title": "Scan in progress",
   "scan.running.body":
@@ -546,6 +567,8 @@ export const en = {
   "nav.academy": "Kids Academy",
   "nav.senior": "Senior Mode",
   "nav.phishingAwareness": "Phishing Awareness",
+  "nav.logsEmail": "Logs & Email",
+  "nav.emailFindings": "Email Findings",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -650,6 +673,13 @@ export const en = {
     "Review previous scans, follow score trends and compare security findings.",
   "history.totalCount": "{count} scans",
   "history.completedCount": "{count} completed",
+  "history.delete.button": "Delete my history",
+  "history.delete.title": "Delete the whole history?",
+  "history.delete.body":
+    "All saved scans, devices, findings and alerts are deleted from this laptop. This cannot be undone.",
+  "history.delete.confirm": "Delete",
+  "history.delete.cancel": "Cancel",
+  "history.delete.error": "The history could not be deleted. Try again.",
   "history.allScans": "All scans",
   "history.allScansSubtitle":
     "Scans returned by the backend, newest first.",
@@ -988,6 +1018,11 @@ export const en = {
   "academy.playGame": "Play",
   "academy.continueGame": "Continue",
   "academy.xpReward": "+{xp} XP",
+  "academy.awarenessTitle": "Phishing Awareness",
+  "academy.awarenessDescription":
+    "Read four fictional messages, learn the warning signs and get an awareness score. This is not an XP game.",
+  "academy.awarenessBadge": "Awareness score",
+  "academy.awarenessCta": "Start assessment",
   "academy.gamesNote":
     "Only finished games can be played. Games marked Coming Soon open a preview and do not award XP yet.",
   "academy.achievementUnlocked": "Unlocked",
@@ -1365,6 +1400,115 @@ export const en = {
     "Ask a trusted person for help if you are unsure.",
   "antiScam.practiceAgain": "Practice again",
   "antiScam.backHome": "Back to Senior Home",
+
+  "logsEmail.title": "Logs & Email Analysis",
+  "logsEmail.subtitle":
+    "Inspect a suspicious .eml file with the local backend analyzer. System log analysis is not available in the current API.",
+  "logsEmail.badges.emailAvailable": "EML analysis available",
+  "logsEmail.badges.logsUnavailable": "Log analysis unavailable",
+  "logsEmail.tabs.logs": "System Logs",
+  "logsEmail.tabs.email": "Email Analysis",
+  "logsEmail.tabs.aria": "Analysis sections",
+  "logsEmail.logs.title": "System log analysis is not available",
+  "logsEmail.logs.body":
+    "The current backend contract documents no Windows or Linux log-analysis endpoint. CyberQuest will not upload, parse, or invent log results.",
+  "logsEmail.logs.point1":
+    "Only POST /api/eml/analyze is documented for file analysis.",
+  "logsEmail.logs.point2":
+    "No log file is read, uploaded, or interpreted on this page.",
+  "logsEmail.logs.point3":
+    "This section will remain unavailable until an endpoint is documented in docs/api.md.",
+  "logsEmail.logs.openEmail": "Open email analysis",
+  "logsEmail.email.panelTitle": "Suspicious email analysis",
+  "logsEmail.email.panelSubtitle":
+    "Upload a saved .eml file. The backend returns indicators and limitations, not a verdict.",
+  "logsEmail.email.dropTitle": "Drop a .eml file here",
+  "logsEmail.email.dropHint": "Saved email message · maximum {size}",
+  "logsEmail.email.choose": "Choose .eml file",
+  "logsEmail.email.remove": "Remove selected file",
+  "logsEmail.email.fileError.invalidType":
+    "Choose a file saved with the .eml extension.",
+  "logsEmail.email.fileError.empty": "The selected file is empty.",
+  "logsEmail.email.fileError.tooLarge":
+    "The file is larger than the 1 MB limit for email analysis.",
+  "logsEmail.email.fileError.invalidContent":
+    "The backend could not read this file as an email. Save the message from your email app as an .eml file.",
+  "logsEmail.email.fileError.required":
+    "Choose an .eml file (a saved email).",
+  "logsEmail.email.analyze": "Analyze email",
+  "logsEmail.email.analyzing": "Analyzing…",
+  "logsEmail.email.analyzingStatus":
+    "Sending the file to the local backend analyzer.",
+  "logsEmail.email.analyzeAnother": "Analyze another file",
+  "logsEmail.email.errorTitle": "The email could not be analyzed",
+  "logsEmail.email.errorBody":
+    "The analysis request failed. The file was not interpreted on this page.",
+  "logsEmail.email.privacyNote":
+    "The file is sent only to the local CyberQuest backend. This page does not render the email body or HTML, open links, or execute attachments.",
+  "logsEmail.email.noResultTitle": "No analysis yet",
+  "logsEmail.email.noResultBody":
+    "Choose a .eml file and run the analysis. Backend-returned fields will appear here.",
+  "logsEmail.email.disclaimerTitle": "Review indicators in context",
+  "logsEmail.email.disclaimerBody":
+    "Detected indicators are not proof of compromise. Results should be reviewed in context.",
+  "logsEmail.email.partialTitle": "Partial analysis response",
+  "logsEmail.email.partialBody":
+    "Some documented sections were missing from the response. Missing fields are shown as not provided and are not inferred.",
+  "logsEmail.email.resultsKicker": "Backend EML analysis",
+  "logsEmail.email.resultsTitle": "Email analysis results",
+  "logsEmail.email.resultsSummary":
+    "Indicators returned by the backend: {count}",
+  "logsEmail.email.thresholdStatus":
+    "{count} indicators are at or above your local {threshold} threshold.",
+  "logsEmail.email.thresholdNone":
+    "No indicators are at or above your local {threshold} threshold.",
+  "logsEmail.email.cluesTitle": "Indicators",
+  "logsEmail.email.cluesSubtitle":
+    "Backend-provided clues, shown as inert text in the order returned.",
+  "logsEmail.email.resultsCount": "{count} of {total} indicators",
+  "logsEmail.email.filterStrength": "Strength",
+  "logsEmail.email.allStrengths": "All strengths",
+  "logsEmail.email.filterSearch": "Search",
+  "logsEmail.email.searchPlaceholder": "Code, evidence or explanation",
+  "logsEmail.email.noMatches": "No indicators match these filters.",
+  "logsEmail.email.strength.high": "High",
+  "logsEmail.email.strength.medium": "Medium",
+  "logsEmail.email.strength.low": "Low",
+  "logsEmail.email.aboveThreshold": "At or above local threshold",
+  "logsEmail.email.noCluesTitle":
+    "No indicators identified by this analysis",
+  "logsEmail.email.noCluesBody":
+    "The absence of a clue does not mean the message is safe. Review the limitations below and verify unexpected messages through another channel.",
+  "logsEmail.email.headersTitle": "Email headers",
+  "logsEmail.email.from": "From",
+  "logsEmail.email.replyTo": "Reply-To",
+  "logsEmail.email.returnPath": "Return-Path",
+  "logsEmail.email.subject": "Subject",
+  "logsEmail.email.date": "Date",
+  "logsEmail.email.receivedHops": "Received hops",
+  "logsEmail.email.authTitle": "Authentication header claims",
+  "logsEmail.email.authNote":
+    "These are values written in the message headers. CyberQuest does not perform DNS or signature verification.",
+  "logsEmail.email.linksTitle": "Detected links",
+  "logsEmail.email.linksNote":
+    "Shown as inert, defanged text. No link was opened or made clickable.",
+  "logsEmail.email.displayDomain": "Display text",
+  "logsEmail.email.mismatch": "Mismatch",
+  "logsEmail.email.noLinks": "No links were returned.",
+  "logsEmail.email.attachmentsTitle": "Attachments",
+  "logsEmail.email.attachmentsNote":
+    "Attachments were not opened, decoded, downloaded or executed.",
+  "logsEmail.email.noAttachments": "No attachments were returned.",
+  "logsEmail.email.limitationsTitle": "Analysis limitations",
+  "logsEmail.email.limitationsUnavailable":
+    "The backend did not return limitation text for this analysis.",
+  "logsEmail.threshold.title": "Notification threshold (local)",
+  "logsEmail.threshold.description":
+    "Choose which backend indicator strengths this page highlights as important.",
+  "logsEmail.threshold.label": "Highlight indicators at or above",
+  "logsEmail.threshold.openNotifications": "Open Notification Center",
+  "logsEmail.threshold.localNote":
+    "This is a local page highlight only. It does not create server-side alerts, email or push notifications. The existing Notification Center continues to show backend notifications.",
 
   "phishingAwareness.title": "Phishing Trap",
   "phishingAwareness.subtitleFamily":

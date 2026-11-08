@@ -32,7 +32,11 @@ export function ReportDownloadButton({
         size={size}
         variant={variant}
         disabled={isDownloading}
-        aria-label={t("report.aria", { id: scanId })}
+        aria-label={
+          isDownloading
+            ? t("report.downloading")
+            : t("report.aria", { id: scanId })
+        }
         onClick={() => {
           void download(scanId);
         }}

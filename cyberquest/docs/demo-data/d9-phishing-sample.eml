@@ -1,0 +1,22 @@
+Return-Path: <bounce@bulk.example.net>
+Received: from unknown (HELO mailer.example.net) (203.0.113.7) by mx.example.org; Mon, 2 Nov 2026 10:00:00 +0000
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=bulk.example.net; dkim=none; dmarc=fail header.from=example-bank.test
+From: "Example Bank" <securitate@example-bank.test>
+Reply-To: <recuperare@example.invalid>
+To: <ion.ionescu@example.org>
+Subject: Urgent: <b>evil</b> account blocked
+Date: Mon, 2 Nov 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1"
+
+--b1
+Content-Type: text/html; charset=utf-8
+
+<p>Contul tau va fi blocat. Verifica imediat datele:</p><p><a href="https://login.example.invalid/x?u=1">example-bank.test</a></p><a href="http://192.0.2.15/plata">Plateste</a>
+--b1
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="factura.pdf.exe"
+Content-Transfer-Encoding: base64
+
+TVotU0VDUkVULVBBWUxPQUQ=
+--b1--
