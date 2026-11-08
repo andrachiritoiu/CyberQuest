@@ -12,6 +12,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "../ui/sheet";
+import { SidebarProfile } from "./SidebarProfile";
 
 function Brand({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useTranslation();
@@ -112,7 +113,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           })}
         </ul>
       </nav>
-
+      <SidebarProfile onNavigate={onNavigate} />
     </div>
   );
 }

@@ -110,9 +110,9 @@ const SENIOR: NavItem = {
 
 const SETTINGS: NavItem = {
   path: "/settings",
-  labelKey: "nav.settings",
+  labelKey: "account.title",
   icon: Settings,
-  comingSoon: true,
+  comingSoon: false,
 };
 
 const CONNECT_AGENT: NavItem = {

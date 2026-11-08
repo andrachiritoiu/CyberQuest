@@ -18,6 +18,28 @@ export const ro: Record<TranslationKey, string> = {
   "nav.history": "Istoric scanări",
   "nav.education": "Educație de securitate",
   "nav.settings": "Setări",
+  "account.title": "Setările contului",
+  "account.subtitle": "Profilul local și preferințele de afișare.",
+  "account.menu": "Meniul contului",
+  "account.myAccount": "Contul meu",
+  "account.editProfile": "Editează profilul",
+  "account.darkMode": "Tema întunecată",
+  "account.logout": "Deconectare",
+  "account.logoutError": "Deconectarea a eșuat. Încearcă din nou.",
+  "account.username": "Nume de utilizator",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Numele de utilizator, emailul și tipul contului sunt gestionate de serviciul local de conturi. Editarea profilului nu este disponibilă fără un endpoint de profil în backend.",
+  "account.preferencesTitle": "Preferințe",
+  "account.preferencesBody":
+    "Tema și limba sunt salvate în acest browser.",
+  "account.theme": "Temă",
+  "account.language": "Limbă",
+  "account.accountTypeNote":
+    "Tipul contului schimbă doar experiența din interfață. Nu acordă roluri sau permisiuni suplimentare în backend.",
+  "account.securityTitle": "Securitatea contului",
+  "account.securityBody":
+    "Parolele sunt salvate ca hash PBKDF2 cu salt. Cookie-ul de sesiune este HttpOnly, iar deconectarea invalidează sesiunea.",
   "nav.soon": "În curând",
   "nav.aria": "Navigare principală",
 

@@ -12,6 +12,7 @@ import {
   PreferencesProvider,
   usePreferences,
 } from "./contexts/PreferencesContext";
+import { AccountSettingsPage } from "./pages/AccountSettingsPage";
 import { AcademyGamePreviewPage } from "./pages/AcademyGamePreviewPage";
 import { AcademyZonePage } from "./pages/AcademyZonePage";
 import { ComingSoonPage } from "./pages/ComingSoonPage";
@@ -112,6 +113,7 @@ function Workspace() {
             element={<PhishingAwarenessPage />}
           />
           <Route path="/logs-email" element={<LogsEmailAnalysisPage />} />
+          <Route path="/settings" element={<AccountSettingsPage />} />
           <Route path="/history" element={<ScanHistoryPage />} />
           <Route path="/notifications" element={<NotificationsPage />} />
 

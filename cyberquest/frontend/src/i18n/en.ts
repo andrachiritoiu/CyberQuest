@@ -14,6 +14,27 @@ export const en = {
   "nav.history": "Scan History",
   "nav.education": "Security Education",
   "nav.settings": "Settings",
+  "account.title": "Account settings",
+  "account.subtitle": "Your local profile and display preferences.",
+  "account.menu": "Account menu",
+  "account.myAccount": "My Account",
+  "account.editProfile": "Edit Profile",
+  "account.darkMode": "Dark mode",
+  "account.logout": "Log out",
+  "account.logoutError": "Sign out failed. Please try again.",
+  "account.username": "Username",
+  "account.email": "Email",
+  "account.readOnlyNote":
+    "Username, email and account type are managed by the local account service. Profile editing is not available without a backend profile endpoint.",
+  "account.preferencesTitle": "Preferences",
+  "account.preferencesBody": "Theme and language are stored in this browser.",
+  "account.theme": "Theme",
+  "account.language": "Language",
+  "account.accountTypeNote":
+    "Account type changes the workspace experience only. It does not grant additional backend roles or permissions.",
+  "account.securityTitle": "Account security",
+  "account.securityBody":
+    "Passwords are stored as salted PBKDF2 hashes. The session cookie is HttpOnly, and sign-out invalidates the session.",
   "nav.soon": "Soon",
   "nav.aria": "Main navigation",
 
