@@ -580,6 +580,36 @@ export const ro: Record<TranslationKey, string> = {
   "nav.phishingAwareness": "Conștientizare phishing",
   "nav.logsEmail": "Jurnale și e-mail",
   "nav.emailFindings": "Constatări e-mail",
+  "networkMap.worldTitle": "Prezentare mondială a rețelei",
+  "networkMap.worldSubtitle":
+    "Prezentare schematică. Rețeaua locală este listată separat pentru că adresele IP private nu conțin coordonate geografice.",
+  "networkMap.schematicBadge": "Prezentare schematică",
+  "networkMap.mapKicker": "Harta lumii",
+  "networkMap.mapTitle": "Nu sunt deduse date geografice",
+  "networkMap.noGeolocation": "Fără geolocalizare",
+  "networkMap.mapAria":
+    "Hartă mondială schematică cu continente abstracte. Rețeaua locală nu este plasată pe hartă.",
+  "networkMap.mapNote":
+    "Doar o schemă decorativă. Nu se face nicio interogare de geolocalizare către terți.",
+  "networkMap.unlocatedTitle": "Rețele nelocalizate",
+  "networkMap.unlocatedCount": "nelocalizate",
+  "networkMap.unlocatedBody":
+    "Adresele IPv4 private nu conțin date de locație. Rețeaua selectată este afișată aici, fără a-i atribui o locație falsă.",
+  "networkMap.myNetwork": "Rețeaua mea",
+  "networkMap.noScanTitle": "Nicio scanare de rețea disponibilă",
+  "networkMap.noScanBody":
+    "Nu există date de scanare. Nu este inventată nicio locație.",
+  "networkMap.deviceCount": "{count} dispozitive",
+  "networkMap.openLocal": "Deschide rețeaua locală",
+  "networkMap.openScanner": "Deschide scanarea",
+  "networkMap.legendTitle": "Legendă",
+  "networkMap.legendSchematic":
+    "Hartă schematică — decorativă, nu o afirmație de locație",
+  "networkMap.legendLocal": "Rețeaua mea — locație indisponibilă",
+  "networkMap.legendLogical": "Apartenență logică la rețea",
+  "networkMap.disclaimer":
+    "Legăturile reprezintă apartenența logică la rețea, nu trafic observat.",
+  "networkMap.backToWorld": "Înapoi la harta lumii",
   "page.notifications": "Notificări",
   "page.academy": "Academia copiilor",
   "page.senior": "Mod senior",

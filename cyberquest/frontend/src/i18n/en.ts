@@ -567,6 +567,36 @@ export const en = {
   "nav.phishingAwareness": "Phishing Awareness",
   "nav.logsEmail": "Logs & Email",
   "nav.emailFindings": "Email Findings",
+  "networkMap.worldTitle": "World network overview",
+  "networkMap.worldSubtitle":
+    "Schematic overview. The local network is listed separately because private IP addresses carry no geographic coordinates.",
+  "networkMap.schematicBadge": "Schematic overview",
+  "networkMap.mapKicker": "World map",
+  "networkMap.mapTitle": "No geographic data is inferred",
+  "networkMap.noGeolocation": "No geolocation",
+  "networkMap.mapAria":
+    "Schematic world map with abstract continents. The local network is not placed on the map.",
+  "networkMap.mapNote":
+    "Decorative schematic only. No third-party geolocation lookup is performed.",
+  "networkMap.unlocatedTitle": "Unlocated networks",
+  "networkMap.unlocatedCount": "unlocated",
+  "networkMap.unlocatedBody":
+    "Private IPv4 addresses do not contain location data. The selected network is shown here instead of being assigned a false location.",
+  "networkMap.myNetwork": "My network",
+  "networkMap.noScanTitle": "No network scan available",
+  "networkMap.noScanBody":
+    "No scan data. No network location is invented.",
+  "networkMap.deviceCount": "{count} devices",
+  "networkMap.openLocal": "Open local network",
+  "networkMap.openScanner": "Open scanner",
+  "networkMap.legendTitle": "Legend",
+  "networkMap.legendSchematic":
+    "Schematic map — decorative, not a location claim",
+  "networkMap.legendLocal": "My network — location unavailable",
+  "networkMap.legendLogical": "Logical network membership",
+  "networkMap.disclaimer":
+    "Connections represent logical network membership, not observed traffic.",
+  "networkMap.backToWorld": "Back to world map",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
