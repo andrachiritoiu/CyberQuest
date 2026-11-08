@@ -543,6 +543,7 @@ export const en = {
   "nav.notifications": "Notifications",
   "nav.academy": "Kids Academy",
   "nav.senior": "Senior Mode",
+  "nav.phishingAwareness": "Phishing Awareness",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -1326,4 +1327,80 @@ export const en = {
     "Ask a trusted person for help if you are unsure.",
   "antiScam.practiceAgain": "Practice again",
   "antiScam.backHome": "Back to Senior Home",
+
+  "phishingAwareness.title": "Phishing Trap",
+  "phishingAwareness.subtitleFamily":
+    "Read four fictional messages, choose the safest response, and get your own phishing awareness score.",
+  "phishingAwareness.subtitleEnterprise":
+    "A short phishing-awareness assessment using fictional messages. It is independent of network security scoring.",
+  "phishingAwareness.backToAcademy": "Back to Kids Academy",
+  "phishingAwareness.backToDashboard": "Back to dashboard",
+  "phishingAwareness.progress": "Scenario {current} of {total}",
+  "phishingAwareness.progressLabel": "Assessment progress",
+  "phishingAwareness.intro.badge": "Awareness assessment",
+  "phishingAwareness.intro.lastScore": "Previous score: {score}%",
+  "phishingAwareness.intro.title": "Can you spot the trap?",
+  "phishingAwareness.intro.body":
+    "Phishing messages often use urgency, fear or a reward to make you act before you check. This short assessment shows four common traps and the safer response.",
+  "phishingAwareness.intro.howTitle": "How it works",
+  "phishingAwareness.intro.how1":
+    "Read the fictional message and check the sender.",
+  "phishingAwareness.intro.how2":
+    "Choose the response you would actually use.",
+  "phishingAwareness.intro.how3":
+    "See the warning signs and practical advice immediately.",
+  "phishingAwareness.intro.fiction":
+    "Every message, sender and organization is fictional. Do not send real personal information or visit any address mentioned here.",
+  "phishingAwareness.intro.separation":
+    "This assessment is separate from your Network Security Score and does not change it. It does not award Kids Academy XP.",
+  "phishingAwareness.intro.statScenarios": "fictional scenarios",
+  "phishingAwareness.intro.statScale": "awareness score",
+  "phishingAwareness.start": "Start assessment",
+  "phishingAwareness.senderLabel": "From",
+  "phishingAwareness.subjectLabel": "Subject",
+  "phishingAwareness.fictionNote":
+    "Fictional message. Do not reply or share personal information.",
+  "phishingAwareness.answerHint": "Choose the safest response.",
+  "phishingAwareness.channel.sms": "SMS",
+  "phishingAwareness.channel.chat": "Chat",
+  "phishingAwareness.channel.email": "Email",
+  "phishingAwareness.category.banking": "Banking scam",
+  "phishingAwareness.category.delivery": "Delivery scam",
+  "phishingAwareness.category.prize": "Prize scam",
+  "phishingAwareness.category.impersonation": "Impersonation scam",
+  "phishingAwareness.feedback.correctTitle": "Good catch.",
+  "phishingAwareness.feedback.incorrectTitle":
+    "That is how a phishing trap works.",
+  "phishingAwareness.feedback.yourChoice": "You chose: {answer}",
+  "phishingAwareness.feedback.correctChoice":
+    "Safest response: {answer}",
+  "phishingAwareness.feedback.indicatorsTitle": "Warning signs",
+  "phishingAwareness.feedback.recommendationTitle": "What to do instead",
+  "phishingAwareness.next": "Next scenario",
+  "phishingAwareness.seeResults": "See my awareness score",
+  "phishingAwareness.results.scoreLabel": "Phishing awareness",
+  "phishingAwareness.results.kicker": "Assessment complete",
+  "phishingAwareness.results.title": "Your Phishing Awareness Score",
+  "phishingAwareness.results.subtitle":
+    "You chose the safest response in {correct} of {total} fictional scenarios.",
+  "phishingAwareness.results.formula":
+    "{correct} correct ÷ {total} scenarios × 100 = {score}%",
+  "phishingAwareness.results.band.start":
+    "This is a starting point. Review the warning signs below and try again when you are ready.",
+  "phishingAwareness.results.band.developing":
+    "You recognised some traps. Review the indicators and repeat the assessment to build confidence.",
+  "phishingAwareness.results.band.good":
+    "A solid result. Look again at the scenarios you missed and practise spotting the warning signs.",
+  "phishingAwareness.results.band.strong":
+    "Strong awareness. Keep verifying unexpected messages through official channels you already trust.",
+  "phishingAwareness.results.band.perfect":
+    "You identified every trap. Stay cautious: no score guarantees protection from phishing.",
+  "phishingAwareness.results.separation":
+    "The Phishing Awareness Score measures only this assessment. It never changes your Network Security Score or Kids Academy XP.",
+  "phishingAwareness.results.notGuarantee":
+    "A 100% score does not guarantee protection. Phishing messages change constantly, so keep verifying unexpected requests.",
+  "phishingAwareness.results.reviewTitle": "Scenario review",
+  "phishingAwareness.results.correct": "Safe response chosen",
+  "phishingAwareness.results.incorrect": "Unsafe response chosen",
+  "phishingAwareness.restart": "Restart assessment",
 } as const;
