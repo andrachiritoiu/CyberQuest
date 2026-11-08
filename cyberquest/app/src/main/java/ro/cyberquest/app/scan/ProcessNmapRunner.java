@@ -2,6 +2,8 @@ package ro.cyberquest.app.scan;
 
 import com.cyberquest.engine.NmapParseException;
 import com.cyberquest.engine.NmapXmlParser;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -18,20 +20,32 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 /**
  * Runs Nmap only after ScopeGuard authorizes the target and confirmation.
  *
  * <p>TCP: top 1000 ports, service/version detection, {@code http-title}, and a
- * 100 packets/s cap. UDP: 53,123,161,1900,5353. The two XML reports are merged
+ * 100 packets/s cap. UDP: 53,123,161,1900,5353. The reports are merged
  * into one saved document. Timeouts and the output directory are configurable
  * through {@code cyberquest.nmap.*} properties.
+ *
+ * <p>Optional host discovery ({@code cyberquest.live.discovery-enabled}, default true): before the official
+ * passes, an ARP-only {@code nmap -sn -PR} pass with more patient retries finds devices whose Wi-Fi power
+ * saving answers ARP late. The TCP and UDP passes run unchanged on the whole target; a host that discovery
+ * found but a pass missed is then scanned by the same pass with {@code -Pn}, only on that address (each
+ * address is checked again by ScopeGuard). The result is the union of all hosts. A failed discovery or
+ * supplementary pass never fails the scan: it becomes an address-free warning.
  */
 @Component
 public class ProcessNmapRunner implements NmapRunner {
 
+    private static final Logger log = LoggerFactory.getLogger(ProcessNmapRunner.class);
     private static final DateTimeFormatter TIMESTAMP =
             DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC);
     private static final String UDP_PORT_SPEC = "U:53,123,161,1900,5353";
@@ -50,10 +64,21 @@ public class ProcessNmapRunner implements NmapRunner {
      * {@code cyberquest.nmap.tcp-version-light=false} for the full default intensity.
      */
     private final boolean tcpVersionLight;
+    private final boolean discoveryEnabled;
+    private final long discoveryTimeoutSeconds;
 
+    /** Without host discovery (previous behaviour). */
     public ProcessNmapRunner(ProcessRunner processRunner, NmapXmlMerger merger, String nmapBinary,
                              long tcpTimeoutSeconds, long udpTimeoutSeconds, String outputDirectory) {
         this(processRunner, merger, nmapBinary, tcpTimeoutSeconds, udpTimeoutSeconds, outputDirectory, true);
+    }
+
+    /** Without host discovery (previous behaviour). */
+    public ProcessNmapRunner(ProcessRunner processRunner, NmapXmlMerger merger, String nmapBinary,
+                             long tcpTimeoutSeconds, long udpTimeoutSeconds, String outputDirectory,
+                             boolean tcpVersionLight) {
+        this(processRunner, merger, nmapBinary, tcpTimeoutSeconds, udpTimeoutSeconds, outputDirectory,
+                tcpVersionLight, false, 60);
     }
 
     @Autowired
@@ -64,7 +89,12 @@ public class ProcessNmapRunner implements NmapRunner {
             @Value("${cyberquest.nmap.tcp-timeout-seconds:360}") long tcpTimeoutSeconds,
             @Value("${cyberquest.nmap.udp-timeout-seconds:180}") long udpTimeoutSeconds,
             @Value("${cyberquest.nmap.output-dir:data/live-scans}") String outputDirectory,
-            @Value("${cyberquest.nmap.tcp-version-light:true}") boolean tcpVersionLight) {
+            @Value("${cyberquest.nmap.tcp-version-light:true}") boolean tcpVersionLight,
+            @Value("${cyberquest.live.discovery-enabled:true}") boolean discoveryEnabled,
+            @Value("${cyberquest.live.discovery-timeout-seconds:60}") long discoveryTimeoutSeconds) {
+        if (discoveryTimeoutSeconds <= 0) {
+            throw new IllegalArgumentException("The host discovery timeout must be positive.");
+        }
         if (processRunner == null || merger == null) {
             throw new IllegalArgumentException("Nmap process runner and XML merger are required.");
         }
@@ -84,6 +114,8 @@ public class ProcessNmapRunner implements NmapRunner {
         this.udpTimeoutSeconds = udpTimeoutSeconds;
         this.outputDirectory = Path.of(outputDirectory);
         this.tcpVersionLight = tcpVersionLight;
+        this.discoveryEnabled = discoveryEnabled;
+        this.discoveryTimeoutSeconds = discoveryTimeoutSeconds;
     }
 
     @Override
@@ -95,32 +127,52 @@ public class ProcessNmapRunner implements NmapRunner {
         String normalizedTarget = decision.normalizedTarget();
 
         Path tempDirectory = null;
-        Path tcpXml = null;
-        Path udpXml = null;
         Path mergedXml = null;
         try {
             Files.createDirectories(outputDirectory);
             harden(outputDirectory, "rwx------");
             tempDirectory = Files.createTempDirectory("cyberquest-nmap-");
-            tcpXml = tempDirectory.resolve("tcp.xml");
-            udpXml = tempDirectory.resolve("udp.xml");
+            Path discoveryXml = tempDirectory.resolve("discovery.xml");
+            Path tcpXml = tempDirectory.resolve("tcp.xml");
+            Path udpXml = tempDirectory.resolve("udp.xml");
             mergedXml = outputDirectory.resolve(
                     "live-" + TIMESTAMP.format(Instant.now()) + "-" + UUID.randomUUID() + ".xml");
 
+            List<String> warnings = new ArrayList<>();
+            DiscoveryOutcome discovery = discover(normalizedTarget, context, confirm, discoveryXml, warnings);
+
             ProcessResult tcp = processRunner.run(
-                    tcpCommand(normalizedTarget, tcpXml),
+                    tcpCommand(List.of(normalizedTarget), tcpXml, false),
                     Duration.ofSeconds(tcpTimeoutSeconds));
             requireSuccess("TCP scan", tcp, tcpTimeoutSeconds);
 
             ProcessResult udp = processRunner.run(
-                    udpCommand(normalizedTarget, udpXml),
+                    udpCommand(List.of(normalizedTarget), udpXml, false),
                     Duration.ofSeconds(udpTimeoutSeconds));
             requireSuccess("UDP scan", udp, udpTimeoutSeconds);
 
-            merger.merge(List.of(tcpXml, udpXml), mergedXml);
+            // TCP first: the merged document keeps the TCP run's nmaprun attributes, as before.
+            List<Path> inputs = new ArrayList<>(List.of(tcpXml, udpXml));
+            int added = 0;
+            if (!discovery.hosts().isEmpty()) {
+                Set<String> seenByPasses = new HashSet<>(upHosts(tcpXml));
+                seenByPasses.addAll(upHosts(udpXml));
+                added = (int) discovery.hosts().stream().filter(ip -> !seenByPasses.contains(ip)).count();
+                supplement("TCP", discovery.hosts(), tcpXml, tempDirectory.resolve("tcp-discovered.xml"),
+                        true, inputs, warnings);
+                supplement("UDP", discovery.hosts(), udpXml, tempDirectory.resolve("udp-discovered.xml"),
+                        false, inputs, warnings);
+                if (discovery.mergeable()) {
+                    // Keeps a discovered host (with its ARP MAC/vendor) even if its supplementary passes failed.
+                    inputs.add(discoveryXml);
+                }
+            }
+
+            merger.merge(inputs, mergedXml);
             harden(mergedXml, "rw-------");
             validateMergedXml(mergedXml);
-            return new NmapScanResult(normalizedTarget, mergedXml);
+            return new NmapScanResult(normalizedTarget, mergedXml, new NmapScanResult.Discovery(
+                    discovery.status(), discovery.hosts().size(), added, warnings));
         } catch (NmapScanException e) {
             deleteQuietly(mergedXml);
             throw e;
@@ -133,9 +185,103 @@ public class ProcessNmapRunner implements NmapRunner {
             throw NmapScanException.failed(
                     "Live scan failed unexpectedly: " + e.getMessage(), e);
         } finally {
-            deleteQuietly(tcpXml);
-            deleteQuietly(udpXml);
-            deleteQuietly(tempDirectory);
+            deleteTree(tempDirectory);
+        }
+    }
+
+    /** Outcome of the discovery stage: up hosts (IPv4, sorted) and whether its XML may join the merge. */
+    private record DiscoveryOutcome(String status, List<String> hosts, boolean mergeable) {
+        static DiscoveryOutcome disabled() {
+            return new DiscoveryOutcome("disabled", List.of(), false);
+        }
+
+        static DiscoveryOutcome failed() {
+            return new DiscoveryOutcome("failed", List.of(), false);
+        }
+    }
+
+    /**
+     * ARP-only host discovery on the already validated target. Never throws: any problem becomes a warning
+     * and the scan continues exactly as without discovery. Logs contain counts and reasons, no addresses.
+     */
+    private DiscoveryOutcome discover(String target, NetworkContext context, boolean confirm, Path xml,
+                                      List<String> warnings) {
+        if (!discoveryEnabled) {
+            return DiscoveryOutcome.disabled();
+        }
+        try {
+            ProcessResult result = processRunner.run(discoveryCommand(target, xml),
+                    Duration.ofSeconds(discoveryTimeoutSeconds));
+            if (result == null || !result.success() || !Files.exists(xml)) {
+                String reason = result == null ? "no process result"
+                        : result.timedOut() ? "timed out after " + discoveryTimeoutSeconds + " s"
+                        : "exit code " + result.exitCode();
+                return discoveryFailed(reason, warnings);
+            }
+            List<String> up = merger.upHostAddresses(xml);
+            List<String> allowed = up.stream()
+                    .filter(ip -> ScopeGuard.check(ip, context, confirm).allowed()).toList();
+            if (allowed.size() != up.size()) {
+                // Defence in depth: the discovery target was validated, so this should not happen.
+                warnings.add("Host discovery reported " + (up.size() - allowed.size())
+                        + " address(es) outside the validated scope; they were ignored.");
+                log.warn("Host discovery: {} address(es) outside the validated scope were ignored",
+                        up.size() - allowed.size());
+                return new DiscoveryOutcome("ok", allowed, false);
+            }
+            log.info("Host discovery: {} host(s) answered ARP", allowed.size());
+            return new DiscoveryOutcome("ok", allowed, true);
+        } catch (RuntimeException e) {
+            return discoveryFailed(e.getClass().getSimpleName(), warnings);
+        }
+    }
+
+    private static DiscoveryOutcome discoveryFailed(String reason, List<String> warnings) {
+        warnings.add("Host discovery did not complete (" + reason + "); the scan continued without it.");
+        log.warn("Host discovery did not complete ({}); continuing with the TCP and UDP passes only", reason);
+        return DiscoveryOutcome.failed();
+    }
+
+    /**
+     * Runs one official pass with {@code -Pn} only on the discovered hosts that this pass did not report.
+     * A failure keeps the scan going and becomes a warning.
+     */
+    private void supplement(String phase, List<String> discovered, Path passXml, Path extraXml, boolean tcp,
+                            List<Path> inputs, List<String> warnings) {
+        Set<String> found = new HashSet<>(upHosts(passXml));
+        List<String> missing = discovered.stream().filter(ip -> !found.contains(ip)).toList();
+        if (missing.isEmpty()) {
+            return;
+        }
+        long timeout = tcp ? tcpTimeoutSeconds : udpTimeoutSeconds;
+        try {
+            ProcessResult result = processRunner.run(
+                    tcp ? tcpCommand(missing, extraXml, true) : udpCommand(missing, extraXml, true),
+                    Duration.ofSeconds(timeout));
+            if (result != null && result.success() && Files.exists(extraXml)) {
+                inputs.add(extraXml);
+                return;
+            }
+            String reason = result == null ? "no process result"
+                    : result.timedOut() ? "timed out" : "exit code " + result.exitCode();
+            warnings.add(phase + " pass for " + missing.size()
+                    + " host(s) found only by discovery did not complete (" + reason + ").");
+            log.warn("{} pass for {} host(s) found only by discovery did not complete ({})",
+                    phase, missing.size(), reason);
+        } catch (RuntimeException e) {
+            warnings.add(phase + " pass for " + missing.size()
+                    + " host(s) found only by discovery did not complete (" + e.getClass().getSimpleName() + ").");
+            log.warn("{} pass for {} host(s) found only by discovery failed ({})",
+                    phase, missing.size(), e.getClass().getSimpleName());
+        }
+    }
+
+    /** Up hosts of one pass; an unreadable report contributes nothing here (merge validates it later). */
+    private List<String> upHosts(Path xml) {
+        try {
+            return Files.exists(xml) ? merger.upHostAddresses(xml) : List.of();
+        } catch (RuntimeException e) {
+            return List.of();
         }
     }
 
@@ -150,33 +296,56 @@ public class ProcessNmapRunner implements NmapRunner {
         }
     }
 
-    private List<String> tcpCommand(String target, Path xml) {
+    /**
+     * ARP-only discovery: no ports are probed. More retries and longer RTT timeouts than the default let a
+     * device in Wi-Fi power saving answer late; the rate stays below the brief's 100 packets/s guideline.
+     */
+    private List<String> discoveryCommand(String target, Path xml) {
+        return List.of(
+                nmapBinary,
+                "-sn",
+                "-PR",
+                "-n",
+                "--max-retries", "4",
+                "--initial-rtt-timeout", "500ms",
+                "--max-rtt-timeout", "2000ms",
+                "--max-rate", "90",
+                "-oX", xml.toString(),
+                target);
+    }
+
+    /** Official TCP pass; {@code assumeUp} adds -Pn for hosts that only the discovery stage found. */
+    private List<String> tcpCommand(List<String> targets, Path xml, boolean assumeUp) {
         List<String> command = new ArrayList<>(List.of(nmapBinary, "-sS", "-n", "-sV"));
         if (tcpVersionLight) {
             command.add("--version-light");
+        }
+        if (assumeUp) {
+            command.add("-Pn");
         }
         command.addAll(List.of(
                 "--top-ports", "1000",
                 "--script", "http-title",
                 "--max-rate", "100",
                 "--max-retries", "2",
-                "-oX", xml.toString(),
-                target));
+                "-oX", xml.toString()));
+        command.addAll(targets);
         return List.copyOf(command);
     }
 
-    private List<String> udpCommand(String target, Path xml) {
-        return List.of(
-                nmapBinary,
-                "-sU",
-                "-n",
-                "-sV",
-                "--version-light",
+    /** Official UDP pass; {@code assumeUp} adds -Pn for hosts that only the discovery stage found. */
+    private List<String> udpCommand(List<String> targets, Path xml, boolean assumeUp) {
+        List<String> command = new ArrayList<>(List.of(nmapBinary, "-sU", "-n", "-sV", "--version-light"));
+        if (assumeUp) {
+            command.add("-Pn");
+        }
+        command.addAll(List.of(
                 "-p", UDP_PORT_SPEC,
                 "--max-rate", "100",
                 "--max-retries", "1",
-                "-oX", xml.toString(),
-                target);
+                "-oX", xml.toString()));
+        command.addAll(targets);
+        return List.copyOf(command);
     }
 
     private static void requireSuccess(String phase, ProcessResult result, long timeoutSeconds) {
@@ -259,6 +428,18 @@ public class ProcessNmapRunner implements NmapRunner {
         } catch (NmapParseException e) {
             throw NmapScanException.failed(
                     "Merged Nmap XML is invalid: " + e.getMessage(), e);
+        }
+    }
+
+    /** Removes the temporary directory and every report in it (discovery, passes, supplementary passes). */
+    private static void deleteTree(Path directory) {
+        if (directory == null || !Files.exists(directory)) {
+            return;
+        }
+        try (Stream<Path> paths = Files.walk(directory)) {
+            paths.sorted(Comparator.reverseOrder()).forEach(ProcessNmapRunner::deleteQuietly);
+        } catch (IOException ignored) {
+            // Temporary cleanup is best-effort.
         }
     }
 

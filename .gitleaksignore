@@ -1,0 +1,21 @@
+# Fingerprint-uri exacte pentru constatari confirmate ca false pozitive.
+# Nu adauga regex-uri sau directoare intregi aici; doar fingerprint-uri verificate.
+
+# --- Scanare istoric (gitleaks detect --source .) ---
+
+# AgentTest: token sintetic de test, nu e folosit în producție
+e43cc31a21131fed5b99904ebe33c7dd054a8c25:cyberquest/agent/src/test/java/ro/cyberquest/agent/AgentTest.java:generic-api-key:24
+e43cc31a21131fed5b99904ebe33c7dd054a8c25:cyberquest/agent/src/test/java/ro/cyberquest/agent/AgentTest.java:generic-api-key:31
+76691da3503c084ea7f59ab8215bea23b560f86d:cyberquest/agent/src/test/java/ro/cyberquest/agent/AgentTest.java:generic-api-key:25
+# Nume de cheie localStorage, nu secret
+17875c2c9085bba04f7fa8737b45644889c9cca3:cyberquest/frontend/src/contexts/MissionProgressContext.tsx:generic-api-key:19
+54be5a1570d561a3866fbc0c48a0dc7763a586f5:cyberquest/frontend/src/lib/phishingAwareness/storage.ts:generic-api-key:4
+
+# --- Scanare working tree (gitleaks detect --source . --no-git), linii curente ---
+
+# AgentTest: token sintetic de test, nu e folosit în producție (proprietatea agent.token și constanta TOKEN)
+cyberquest/agent/src/test/java/ro/cyberquest/agent/AgentTest.java:generic-api-key:25
+cyberquest/agent/src/test/java/ro/cyberquest/agent/AgentTest.java:generic-api-key:34
+# Nume de cheie localStorage, nu secret
+cyberquest/frontend/src/contexts/MissionProgressContext.tsx:generic-api-key:19
+cyberquest/frontend/src/lib/phishingAwareness/storage.ts:generic-api-key:4

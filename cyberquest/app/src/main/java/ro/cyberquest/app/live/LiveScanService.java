@@ -92,7 +92,11 @@ public class LiveScanService {
             // Reteaua se detecteaza din nou: guardrail-ul din NmapRunner vede starea de acum, nu cea de la cerere.
             NmapScanResult result = nmap.scan(target, team.currentContext(), true);
             byte[] xml = Files.readAllBytes(result.xmlFile());
-            importer.completeLive(id, result.xmlFile().getFileName().toString(), xml, start, result.target());
+            for (String warning : result.discovery().warnings()) {
+                log.warn("Scanarea live {}: {}", id, warning);
+            }
+            importer.completeLive(id, result.xmlFile().getFileName().toString(), xml, start, result.target(),
+                    result.discovery().toDetail());
         } catch (NmapScanException e) {
             // NMAP_FAILED, NMAP_NOT_FOUND sau NMAP_PERMISSION (vezi ProcessNmapRunner.classify)
             String code = e.isGuardDenial() ? e.decision().code().name() : e.errorCode();
