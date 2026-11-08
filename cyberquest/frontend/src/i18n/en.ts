@@ -544,6 +544,7 @@ export const en = {
   "nav.academy": "Kids Academy",
   "nav.senior": "Senior Mode",
   "nav.phishingAwareness": "Phishing Awareness",
+  "nav.logsEmail": "Logs & Email",
   "page.notifications": "Notifications",
   "page.academy": "Kids Academy",
   "page.senior": "Senior Mode",
@@ -1327,6 +1328,115 @@ export const en = {
     "Ask a trusted person for help if you are unsure.",
   "antiScam.practiceAgain": "Practice again",
   "antiScam.backHome": "Back to Senior Home",
+
+  "logsEmail.title": "Logs & Email Analysis",
+  "logsEmail.subtitle":
+    "Inspect a suspicious .eml file with the local backend analyzer. System log analysis is not available in the current API.",
+  "logsEmail.badges.emailAvailable": "EML analysis available",
+  "logsEmail.badges.logsUnavailable": "Log analysis unavailable",
+  "logsEmail.tabs.logs": "System Logs",
+  "logsEmail.tabs.email": "Email Analysis",
+  "logsEmail.tabs.aria": "Analysis sections",
+  "logsEmail.logs.title": "System log analysis is not available",
+  "logsEmail.logs.body":
+    "The current backend contract documents no Windows or Linux log-analysis endpoint. CyberQuest will not upload, parse, or invent log results.",
+  "logsEmail.logs.point1":
+    "Only POST /api/eml/analyze is documented for file analysis.",
+  "logsEmail.logs.point2":
+    "No log file is read, uploaded, or interpreted on this page.",
+  "logsEmail.logs.point3":
+    "This section will remain unavailable until an endpoint is documented in docs/api.md.",
+  "logsEmail.logs.openEmail": "Open email analysis",
+  "logsEmail.email.panelTitle": "Suspicious email analysis",
+  "logsEmail.email.panelSubtitle":
+    "Upload a saved .eml file. The backend returns indicators and limitations, not a verdict.",
+  "logsEmail.email.dropTitle": "Drop a .eml file here",
+  "logsEmail.email.dropHint": "Saved email message · maximum {size}",
+  "logsEmail.email.choose": "Choose .eml file",
+  "logsEmail.email.remove": "Remove selected file",
+  "logsEmail.email.fileError.invalidType":
+    "Choose a file saved with the .eml extension.",
+  "logsEmail.email.fileError.empty": "The selected file is empty.",
+  "logsEmail.email.fileError.tooLarge":
+    "The file is larger than the 1 MB limit for email analysis.",
+  "logsEmail.email.fileError.invalidContent":
+    "The backend could not read this file as an email. Save the message from your email app as an .eml file.",
+  "logsEmail.email.fileError.required":
+    "Choose an .eml file (a saved email).",
+  "logsEmail.email.analyze": "Analyze email",
+  "logsEmail.email.analyzing": "Analyzing…",
+  "logsEmail.email.analyzingStatus":
+    "Sending the file to the local backend analyzer.",
+  "logsEmail.email.analyzeAnother": "Analyze another file",
+  "logsEmail.email.errorTitle": "The email could not be analyzed",
+  "logsEmail.email.errorBody":
+    "The analysis request failed. The file was not interpreted on this page.",
+  "logsEmail.email.privacyNote":
+    "The file is sent only to the local CyberQuest backend. This page does not render the email body or HTML, open links, or execute attachments.",
+  "logsEmail.email.noResultTitle": "No analysis yet",
+  "logsEmail.email.noResultBody":
+    "Choose a .eml file and run the analysis. Backend-returned fields will appear here.",
+  "logsEmail.email.disclaimerTitle": "Review indicators in context",
+  "logsEmail.email.disclaimerBody":
+    "Detected indicators are not proof of compromise. Results should be reviewed in context.",
+  "logsEmail.email.partialTitle": "Partial analysis response",
+  "logsEmail.email.partialBody":
+    "Some documented sections were missing from the response. Missing fields are shown as not provided and are not inferred.",
+  "logsEmail.email.resultsKicker": "Backend EML analysis",
+  "logsEmail.email.resultsTitle": "Email analysis results",
+  "logsEmail.email.resultsSummary":
+    "Indicators returned by the backend: {count}",
+  "logsEmail.email.thresholdStatus":
+    "{count} indicators are at or above your local {threshold} threshold.",
+  "logsEmail.email.thresholdNone":
+    "No indicators are at or above your local {threshold} threshold.",
+  "logsEmail.email.cluesTitle": "Indicators",
+  "logsEmail.email.cluesSubtitle":
+    "Backend-provided clues, shown as inert text in the order returned.",
+  "logsEmail.email.resultsCount": "{count} of {total} indicators",
+  "logsEmail.email.filterStrength": "Strength",
+  "logsEmail.email.allStrengths": "All strengths",
+  "logsEmail.email.filterSearch": "Search",
+  "logsEmail.email.searchPlaceholder": "Code, evidence or explanation",
+  "logsEmail.email.noMatches": "No indicators match these filters.",
+  "logsEmail.email.strength.high": "High",
+  "logsEmail.email.strength.medium": "Medium",
+  "logsEmail.email.strength.low": "Low",
+  "logsEmail.email.aboveThreshold": "At or above local threshold",
+  "logsEmail.email.noCluesTitle":
+    "No indicators identified by this analysis",
+  "logsEmail.email.noCluesBody":
+    "The absence of a clue does not mean the message is safe. Review the limitations below and verify unexpected messages through another channel.",
+  "logsEmail.email.headersTitle": "Email headers",
+  "logsEmail.email.from": "From",
+  "logsEmail.email.replyTo": "Reply-To",
+  "logsEmail.email.returnPath": "Return-Path",
+  "logsEmail.email.subject": "Subject",
+  "logsEmail.email.date": "Date",
+  "logsEmail.email.receivedHops": "Received hops",
+  "logsEmail.email.authTitle": "Authentication header claims",
+  "logsEmail.email.authNote":
+    "These are values written in the message headers. CyberQuest does not perform DNS or signature verification.",
+  "logsEmail.email.linksTitle": "Detected links",
+  "logsEmail.email.linksNote":
+    "Shown as inert, defanged text. No link was opened or made clickable.",
+  "logsEmail.email.displayDomain": "Display text",
+  "logsEmail.email.mismatch": "Mismatch",
+  "logsEmail.email.noLinks": "No links were returned.",
+  "logsEmail.email.attachmentsTitle": "Attachments",
+  "logsEmail.email.attachmentsNote":
+    "Attachments were not opened, decoded, downloaded or executed.",
+  "logsEmail.email.noAttachments": "No attachments were returned.",
+  "logsEmail.email.limitationsTitle": "Analysis limitations",
+  "logsEmail.email.limitationsUnavailable":
+    "The backend did not return limitation text for this analysis.",
+  "logsEmail.threshold.title": "Notification threshold (local)",
+  "logsEmail.threshold.description":
+    "Choose which backend indicator strengths this page highlights as important.",
+  "logsEmail.threshold.label": "Highlight indicators at or above",
+  "logsEmail.threshold.openNotifications": "Open Notification Center",
+  "logsEmail.threshold.localNote":
+    "This is a local page highlight only. It does not create server-side alerts, email or push notifications. The existing Notification Center continues to show backend notifications.",
 
   "phishingAwareness.title": "Phishing Trap",
   "phishingAwareness.subtitleFamily":

@@ -1,6 +1,7 @@
 import {
   Accessibility,
   Bell,
+  FileSearch,
   Gamepad2,
   History,
   LayoutDashboard,
@@ -73,6 +74,13 @@ const PHISHING_AWARENESS: NavItem = {
   comingSoon: false,
 };
 
+const LOGS_EMAIL: NavItem = {
+  path: "/logs-email",
+  labelKey: "nav.logsEmail",
+  icon: FileSearch,
+  comingSoon: false,
+};
+
 const HISTORY: NavItem = {
   path: "/history",
   labelKey: "nav.history",
@@ -123,6 +131,7 @@ const ENTERPRISE_NAV: NavItem[] = [
   TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
+  LOGS_EMAIL,
   PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
@@ -151,6 +160,7 @@ export const NAV_ITEMS: NavItem[] = [
   TOPOLOGY,
   NETWORK_MAP,
   FINDINGS,
+  LOGS_EMAIL,
   PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
