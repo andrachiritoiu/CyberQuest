@@ -18,7 +18,6 @@ import type { TranslationKey } from "../i18n";
 import type { AppMode } from "../types";
 
 export interface NavItem {
-  group?: "management";
   path: string;
   labelKey: TranslationKey;
   icon: LucideIcon;
@@ -121,7 +120,6 @@ const CONNECT_AGENT: NavItem = {
   labelKey: "nav.connectAgent",
   icon: Plug,
   comingSoon: false,
-  group: "management",
 };
 
 const ENTERPRISE_NAV: NavItem[] = [
@@ -135,7 +133,6 @@ const ENTERPRISE_NAV: NavItem[] = [
   PHISHING_AWARENESS,
   HISTORY,
   NOTIFICATIONS,
-  SETTINGS,
   CONNECT_AGENT,
 ];
 
@@ -148,7 +145,6 @@ const FAMILY_NAV: NavItem[] = [
   ACADEMY,
   SENIOR,
   PHISHING_AWARENESS,
-  SETTINGS,
   CONNECT_AGENT,
 ];
 
