@@ -47,8 +47,9 @@ class ProcessNmapRunnerTest {
         List<String> tcp = process.commands.get(0);
         assertEquals("nmap", tcp.get(0));
         assertTrue(tcp.containsAll(List.of(
-                "-sS", "-sV", "--top-ports", "1000",
+                "-sS", "-sV", "--version-light", "--top-ports", "1000",
                 "--script", "http-title", "--max-rate", "100")));
+        assertEquals(tcp.indexOf("-sV") + 1, tcp.indexOf("--version-light"));
         assertFalse(tcp.contains("sh"));
         assertFalse(tcp.contains("bash"));
         assertEquals("192.168.1.5/32", tcp.get(tcp.size() - 1));
@@ -262,6 +263,19 @@ class ProcessNmapRunnerTest {
                 ProcessNmapRunner.classify(ProcessResult.failed(1, "Failed to resolve \"x\".")));
         assertEquals(NmapScanException.NMAP_FAILED, ProcessNmapRunner.classify(ProcessResult.failed(-1,
                 "Cannot run program \"nmap\": CreateProcess error=193, %1 is not a valid Win32 application")));
+    }
+
+    @Test
+    void tcpVersionLightCanBeTurnedOffWithoutTouchingTheOtherOptions() throws Exception {
+        Recorder process = Recorder.success();
+        new ProcessNmapRunner(process, new NmapXmlMerger(), "nmap", 30, 20, outputDir.toString(), false)
+                .scan("192.168.1.5", HOTSPOT, true);
+
+        List<String> tcp = process.commands.get(0);
+        assertFalse(tcp.contains("--version-light"));
+        assertTrue(tcp.containsAll(List.of("-sS", "-sV", "--top-ports", "1000", "--max-rate", "100",
+                "--max-retries", "2")));
+        assertTrue(process.commands.get(1).contains("--version-light"), "UDP keeps its light version scan");
     }
 
     private ProcessNmapRunner runner(Recorder process) {

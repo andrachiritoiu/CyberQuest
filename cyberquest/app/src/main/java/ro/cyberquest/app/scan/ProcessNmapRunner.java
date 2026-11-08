@@ -17,6 +17,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -42,6 +43,18 @@ public class ProcessNmapRunner implements NmapRunner {
     private final long tcpTimeoutSeconds;
     private final long udpTimeoutSeconds;
     private final Path outputDirectory;
+    /**
+     * {@code --version-light} on the TCP pass (intensity 2, as already used for UDP). The version probes that
+     * never get an answer (e.g. tcpwrapped phone ports) took most of a live scan; common banners such as
+     * OpenSSH, vsftpd and Apache httpd are still identified. Set
+     * {@code cyberquest.nmap.tcp-version-light=false} for the full default intensity.
+     */
+    private final boolean tcpVersionLight;
+
+    public ProcessNmapRunner(ProcessRunner processRunner, NmapXmlMerger merger, String nmapBinary,
+                             long tcpTimeoutSeconds, long udpTimeoutSeconds, String outputDirectory) {
+        this(processRunner, merger, nmapBinary, tcpTimeoutSeconds, udpTimeoutSeconds, outputDirectory, true);
+    }
 
     @Autowired
     public ProcessNmapRunner(
@@ -50,7 +63,8 @@ public class ProcessNmapRunner implements NmapRunner {
             @Value("${cyberquest.nmap.binary:nmap}") String nmapBinary,
             @Value("${cyberquest.nmap.tcp-timeout-seconds:360}") long tcpTimeoutSeconds,
             @Value("${cyberquest.nmap.udp-timeout-seconds:180}") long udpTimeoutSeconds,
-            @Value("${cyberquest.nmap.output-dir:data/live-scans}") String outputDirectory) {
+            @Value("${cyberquest.nmap.output-dir:data/live-scans}") String outputDirectory,
+            @Value("${cyberquest.nmap.tcp-version-light:true}") boolean tcpVersionLight) {
         if (processRunner == null || merger == null) {
             throw new IllegalArgumentException("Nmap process runner and XML merger are required.");
         }
@@ -69,6 +83,7 @@ public class ProcessNmapRunner implements NmapRunner {
         this.tcpTimeoutSeconds = tcpTimeoutSeconds;
         this.udpTimeoutSeconds = udpTimeoutSeconds;
         this.outputDirectory = Path.of(outputDirectory);
+        this.tcpVersionLight = tcpVersionLight;
     }
 
     @Override
@@ -136,17 +151,18 @@ public class ProcessNmapRunner implements NmapRunner {
     }
 
     private List<String> tcpCommand(String target, Path xml) {
-        return List.of(
-                nmapBinary,
-                "-sS",
-                "-n",
-                "-sV",
+        List<String> command = new ArrayList<>(List.of(nmapBinary, "-sS", "-n", "-sV"));
+        if (tcpVersionLight) {
+            command.add("--version-light");
+        }
+        command.addAll(List.of(
                 "--top-ports", "1000",
                 "--script", "http-title",
                 "--max-rate", "100",
                 "--max-retries", "2",
                 "-oX", xml.toString(),
-                target);
+                target));
+        return List.copyOf(command);
     }
 
     private List<String> udpCommand(String target, Path xml) {

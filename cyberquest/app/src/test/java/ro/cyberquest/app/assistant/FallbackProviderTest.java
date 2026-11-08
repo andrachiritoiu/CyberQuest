@@ -208,7 +208,7 @@ class FallbackProviderTest {
         var resolved = IntStream.range(0, EvidenceContext.MAX_CHANGES + 1)
                 .mapToObj(i -> new ScanDiff.FindingRef("192.168.1.1", i + 1000, "tcp", "FTP_CLEARTEXT", "medium", 10)).toList();
         var diff = new ScanDiff(6, 7, 50, 85, 35, "up", List.of(), List.of(), List.of(), List.of(), List.of(),
-                resolved, List.of(), List.of());
+                List.of(), List.of(), List.of(), resolved, List.of(), List.of(), List.of());
         var context = EvidenceContext.of(AssistantTestData.scan(7), diff);
         assertFalse(context.previous().complete());
         var response = fallback.answer(context, question, language).text();
