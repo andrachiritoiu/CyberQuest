@@ -145,7 +145,10 @@ export function DashboardOverview({
         <ScanStatusView scan={scan} mode={mode} />
       )}
 
-      <ScanTracePanel scanId={scan.scan_id} />
+      <ScanTracePanel
+        key={`${scan.scan_id}:${scan.status}`}
+        scanId={scan.scan_id}
+      />
     </div>
   );
 }
